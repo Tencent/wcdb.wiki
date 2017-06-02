@@ -41,7 +41,7 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
 
 ### 使用教程
 
-使用教程请参考 TODO。
+使用教程请参考：https://github.com/Tencent/wcdb/wiki/iOS_tutorial
 
 ### 相关文档
 
