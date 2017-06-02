@@ -9,7 +9,7 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
 - **WINQ**(WCDB语言集成查询): 通过WINQ，开发者无须为了拼接SQL的字符串而写一大坨胶水代码。
 - **ORM**(Object Relational Mapping): WCDB支持灵活、易用的ORM。开发者可以很便捷地定义表、索引、约束，并进行增删改查操作。
 - **多线程高并发**: WCDB支持多线程读与读、读与写并发执行，写与写串行执行。
-- **加密**：WCDB提供基于[sqlcipher][sqlcipher]的数据库加密。
+- **加密**：WCDB提供基于[SQLCipher][sqlcipher]的数据库加密。
 - **损坏修复**: WCDB内建了Repair Kit用于修复损坏的数据库。
 - **反注入**: WCDB内建了对SQL注入的保护。
 - ...
@@ -41,23 +41,23 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
 
 ### 使用教程
 
-使用教程请参考：https://github.com/Tencent/wcdb/wiki/iOS_tutorial
+使用教程请参考[这里][iOS-tutorial]
 
 ### 相关文档
 
-- 文档： https://github.com/Tencent/wcdb/wiki 
-- API reference：https://tencent.github.io/wcdb/references/ios/index.html 
+- 文档请参考[wiki][wcdb-wiki]. 
+- 接口请参考[API reference][API-reference]
 
 # WCDB for Android
 
 ## 基本功能
 
-  * 基于[SQLCipher][sqlcipher]的数据库加密
-  * 使用连接池实现并发读写
-  * 内建 Repair Kit 可用于修复损坏数据库
-  * 针对占用空间大小优化的数据库备份/恢复功能
-  * 日志输出重定向以及性能跟踪接口
-  * 内建用于全文搜索的 `mmicu` FTS3/4 分词器
+* 基于[SQLCipher][sqlcipher]的数据库加密
+* 使用连接池实现并发读写
+* 内建 Repair Kit 可用于修复损坏数据库
+* 针对占用空间大小优化的数据库备份/恢复功能
+* 日志输出重定向以及性能跟踪接口
+* 内建用于全文搜索的 `mmicu` FTS3/4 分词器
 
 ## 入门
 
@@ -110,3 +110,6 @@ API 文档请参看 [这里][wcdb-docs-android] （英文）。
 [android-migrate]: Android%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%BF%81%E7%A7%BB
 [android-repair]: Android%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BF%AE%E5%A4%8D
 [wcdb-docs-android]: https://tencent.github.io/wcdb/references/android/index.html
+[iOS-tutorial]: https://github.com/Tencent/wcdb/wiki/iOS_tutorial
+[wcdb-wiki]: https://github.com/Tencent/wcdb/wiki
+[API-reference]: https://tencent.github.io/wcdb/references/ios/index.html

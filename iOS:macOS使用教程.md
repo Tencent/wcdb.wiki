@@ -1,8 +1,6 @@
-# iOS/macOS使用教程
-
 ## 安装
 
-WCDB提供了多种安装方式，请参考 https://github.com/Tencent/wcdb/blob/master/README.md
+WCDB提供了多种安装方式，请参考 [README][README]
 
 ## 类字段绑定（ORM）
 
@@ -387,3 +385,5 @@ dispatch_async(DISPATCH_QUEUE_PRIORITY_BACKGROUND, ^{
 ```
 
 **更多关于损坏修复的使用、原理以及修复工具2.0，请参考：TODO**
+
+[README]: https://github.com/Tencent/wcdb/blob/master/README.md
