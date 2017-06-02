@@ -110,6 +110,6 @@ API 文档请参看 [这里][wcdb-docs-android] （英文）。
 [android-migrate]: Android%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%BF%81%E7%A7%BB
 [android-repair]: Android%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BF%AE%E5%A4%8D
 [wcdb-docs-android]: https://tencent.github.io/wcdb/references/android/index.html
-[iOS-tutorial]: https://github.com/Tencent/wcdb/wiki/iOS_tutorial
+[iOS-tutorial]: iOS_macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
 [wcdb-wiki]: https://github.com/Tencent/wcdb/wiki
 [API-reference]: https://tencent.github.io/wcdb/references/ios/index.html
