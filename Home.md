@@ -47,6 +47,65 @@ WCDB是一个高效、完整、易用的移动数据库框架，支持iOS, macOS
 - 文档： https://github.com/Tencent/wcdb/wiki 
 - API reference：https://tencent.github.io/wcdb/references/ios/index.html 
 
-## WCDB for Android
+# WCDB for Android
 
-TODO
+## 基本功能
+
+  * 基于[SQLCipher][sqlcipher]的数据库加密
+  * 使用连接池实现并发读写
+  * 内建 Repair Kit 可用于修复损坏数据库
+  * 针对占用空间大小优化的数据库备份/恢复功能
+  * 日志输出重定向以及性能跟踪接口
+  * 内建用于全文搜索的 `mmicu` FTS3/4 分词器
+
+## 入门
+
+### 接入与迁移
+
+WCDB for Android 可通过 Maven 或 AAR 包引用，API 接口与 Android SDK 非常相近，
+所以将已有的 App 迁移到 WCDB 是相当容易的。
+
+详细请参看 [Android 接入与迁移][android-migrate] 与 `sample-encryptdb` 示例。
+
+### 数据库修复
+
+WCDB 可以使用 Repair Kit 或备份恢复来修复损坏的数据库，请参看 [Android 数据库修复][android-repair]
+与 `sample-repairdb` 示例。
+
+## 从源码编译
+
+### 编译 WCDB
+
+你可以使用预编译的依赖库（OpenSSL crypto 和 SQLCipher）来编译 WCDB for Android，
+使用 Gradle 或 Android Studio 皆可。
+
+```bash
+cd android
+./gradlew build
+```
+
+Android Studio 请导入 `android` 目录作为 Root Project。
+
+编译 WCDB 需要安装 Android NDK r11c 或以上，并在 `android/local.properties` 上配置好
+SDK 与 NDK 路径。Android Studio 一般会帮你配置好。
+
+### 编译依赖项
+
+如果你需要自己编译 OpenSSL 等依赖项，你需要一个 Bash 环境（Windows 可以安装 Cygwin 或
+MSys）、target 为本机的 C 编译器（如 GCC）、Perl 5 以及 Tcl。之后执行下面命令即可编译依赖项。
+
+```bash
+export ANDROID_NDK_ROOT='/path/to/ndk'
+./build-depends-android.sh
+```
+
+编译依赖项不是必要的，你完全可以使用预先编译好的库。
+
+## 文档
+
+API 文档请参看 [这里][wcdb-docs-android] （英文）。
+
+[sqlcipher]: https://github.com/sqlcipher/sqlcipher
+[android-migrate]: Android%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%BF%81%E7%A7%BB
+[android-repair]: Android%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BF%AE%E5%A4%8D
+[wcdb-docs-android]: https://tencent.github.io/wcdb/references/android/index.html
