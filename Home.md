@@ -1,6 +1,6 @@
 # WCDB
 
-WCDB是一个高效、完整、易用的移动数据库框架，支持iOS, macOS和Android。
+WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher][sqlcipher]，支持iOS, macOS和Android。
 
 # WCDB for iOS/macOS
 
@@ -9,6 +9,7 @@ WCDB是一个高效、完整、易用的移动数据库框架，支持iOS, macOS
 - **WINQ**(WCDB语言集成查询): 通过WINQ，开发者无须为了拼接SQL的字符串而写一大坨胶水代码。
 - **ORM**(Object Relational Mapping): WCDB支持灵活、易用的ORM。开发者可以很便捷地定义表、索引、约束，并进行增删改查操作。
 - **多线程高并发**: WCDB支持多线程读与读、读与写并发执行，写与写串行执行。
+- **加密**：WCDB提供基于[sqlcipher][sqlcipher]的数据库加密。
 - **损坏修复**: WCDB内建了Repair Kit用于修复损坏的数据库。
 - **反注入**: WCDB内建了对SQL注入的保护。
 - ...
