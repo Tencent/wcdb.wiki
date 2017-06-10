@@ -39,6 +39,11 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
 
 在你的代码文件头引入头文件`#import <WCDB/WCDB.h>`，就可以开始使用WCDB了。
 
+注：
+
+* 由于WCDB是Objective-C++库，因此，对于引入WCDB的代码文件，需要修改其文件名后缀.m为.mm
+* 关于Cocoapods - WCDB依赖于SQLCipher，而且是逐文件链入，而不是整一个大的sqlite.c。这在调试上会更方便，但对应的cocoapods配置就会更复杂。我们会在最近完成cocoapods的接入。
+
 ### 使用教程
 
 使用教程请参考[这里][iOS-tutorial]
