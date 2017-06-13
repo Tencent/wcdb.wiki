@@ -71,9 +71,9 @@ WCDB_INDEX(Message, "_index", createTime)
 WCTDatabase *database = [[WCTDatabase alloc] initWithPath:path];
 /*
  CREATE TABLE messsage (localID INTEGER PRIMARY KEY,
- content TEXT,
- createTime BLOB,
- modifiedTime BLOB)
+ 						content TEXT,
+ 						createTime BLOB,
+	 					modifiedTime BLOB)
  */
 BOOL result = [database createTableAndIndexesOfName:@"message"
                                           withClass:Message.class];
@@ -186,8 +186,8 @@ WINQ（**W**CDB **In**tegrated **Q**uery，音'wink'），是将自然查询�
  WHERE localID>0 AND content IS NOT NULL
  */
 [database getObjectsOnResults:{Message.createTime.max(), Message.createTime.min()}
-                        fromTable:@"message"
-                            where:Message.localID > 0 && Message.content.isNotNull()];
+                    fromTable:@"message"
+                        where:Message.localID > 0 && Message.content.isNotNull()];
 ```
 
 ```objective-c
@@ -319,7 +319,7 @@ WCDB同样提供了对应的接口，并在ORM的支持下，通过WCTMultiSelec
 WCTMultiSelect *multiSelect = [[database prepareSelectMultiObjectsOnResults:{
     Contact.nickname.inTable(@"contact"),
 	ContactExt.nickname.inTable(@"contact_ext")
-} fromTables:@[ @"contact", @"contact_ext" ]] where:Contact.name == ContactExt.name];
+} fromTables:@[ @"contact", @"contact_ext" ]] where:Contact.name.inTable(@"contact") == ContactExt.name.inTable(@"contact_ext")];
 
 while ((multiObject = [multiSelect nextMultiObject])) {
     Contact *contact = (Contact *) [multiObject objectForKey:@"contact"];
@@ -386,4 +386,4 @@ dispatch_async(DISPATCH_QUEUE_PRIORITY_BACKGROUND, ^{
 
 **更多关于损坏修复的使用、原理以及修复工具2.0，请参考：TODO**
 
-[README]: https://github.com/Tencent/wcdb/blob/master/README.md
+[README]: Home.md

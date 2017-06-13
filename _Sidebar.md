@@ -3,7 +3,10 @@
 
 iOS
 ---------
-* [iOS/macOS使用教程][iOS-tutorial]
+* 中文
+  * [iOS/macOS使用教程][iOS-tutorial]
+* In English
+  * [iOS/macOS Tutorial](iOS-tutorial-English)
 
 
 
@@ -20,4 +23,5 @@ API 文档
 * [Android API](https://tencent.github.io/wcdb/references/android/)
 
 [iOS-tutorial]: iOS+macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
+[iOS-tutorial-English]: iOS+macOS_Tutorial
 
