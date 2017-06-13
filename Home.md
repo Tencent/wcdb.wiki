@@ -24,25 +24,24 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
 
 ### 安装
 
-- **通过Carthage安装:** 
+- **通过Carthage安装**: 
   1. 先安装[Carthage](https://github.com/Carthage/Carthage#installing-carthage)；
   2. 在Cartfile中添加 `github "Tencent/WCDB"`，并执行`carthage update`；
   3. 将 `Carthage/Build/`目录下iOS或Mac的 `WCDB.framework` 添加到你的项目工程配置的"Build Phases"->"Linked Binary and Libraries"中。
   4. 点击你的项目工程配置的"Build Phases"中的"+"选项，在弹出菜单中选择"New Run Script Phase"。在创建的脚本中添加 `carthage copy-frameworks` ，并在"Input Files"中添加对应平台的路径`$(SRCROOT)/Carthage/Build/iOS/WCDB.framework` 或 `$(SRCROOT)/Carthage/Build/Mac/WCDB.framework`。
+- **通过cocoapods安装**：
+  1. 先安装[Cocoapods](https://guides.cocoapods.org/using/getting-started.html)；
+  2. 通过 `pod repo update` 更新WCDB的cocoapods版本。
+  3. 在Podfile对应的target中，添加`pod 'WCDB`，并执行`pod install`。
+  4. 在项目中使用CocoaPods生成的`.xcworkspace`运行工程。
 - **通过源码安装**: 
-  1. 获取源码
-     - 通过git clone时，需指定recursive参数： `git clone https://github.com/Tencent/wcdb.git --recursive` 。
-     - 若clone时未指定recursive参数，则可以通过`git submodule update --init --recursive`拉取submodule。
-  2. 将`WCDB.xcodeproj添加到你的工程中.
-  3. 在你的项目工程配置的"Build Phases"->"Target Dependencies"和"Build Phases"->"Linked Binary and Libraries"中添加`WCDB.framework`。
-  4. 在你的项目工程配置的"General"->"Enbedded Binaries"中添加`WCDB.framework`。
+  1. 获取源码。如果是通过git clone，需指定recursive参数： `git submodule update --init --recursive` 。
+  2. 将`WCDB.xcodeproj·添加到你的工程中.
+  3. 在你的项目工程配置的`Build Phases`->`Target Dependencies`和`Build Phases`->`Linked Binary and Libraries`中添加`WCDB.framework`。
+  4. 在你的项目工程配置的`General`->`Enbedded Binaries`中添加`WCDB.framework`。
 
 在你的代码文件头引入头文件`#import <WCDB/WCDB.h>`，就可以开始使用WCDB了。
-
-注：
-
-* 由于WCDB是Objective-C++库，因此，对于引入WCDB的代码文件，需要修改其文件名后缀.m为.mm
-* 关于Cocoapods - WCDB依赖于SQLCipher，而且是逐文件链入，而不是整一个大的sqlite.c。这在调试上会更方便，但对应的cocoapods配置就会更复杂。我们会在最近完成cocoapods的接入。
+**注：由于WCDB是基于Objective-C++，因此需要将源文件对应的后缀`.m`改为`.mm`。**
 
 ### 使用教程
 
