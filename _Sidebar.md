@@ -6,7 +6,7 @@ iOS
 * 中文
   * [iOS/macOS使用教程][iOS-tutorial]
 * In English
-  * [iOS/macOS Tutorial](iOS-tutorial-English)
+  * [iOS/macOS Tutorial][iOS-tutorial-English]
 
 
 
