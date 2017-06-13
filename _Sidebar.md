@@ -22,6 +22,6 @@ API 文档
 * [iOS API](https://tencent.github.io/wcdb/references/ios/)
 * [Android API](https://tencent.github.io/wcdb/references/android/)
 
-[iOS-tutorial]: iOS_macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
-[iOS-tutorial-English]: iOS_macOS_Tutorial
+[iOS-tutorial]: iOS-macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
+[iOS-tutorial-English]: iOS-macOS-Tutorial
 
