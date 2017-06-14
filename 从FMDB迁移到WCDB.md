@@ -114,7 +114,7 @@ WCDB的连接池会根据数据库访问所在的线程、是否处于事务、�
 [FMDB-tutorial]: https://github.com/ccgus/fmdb#usage
 [iOS-tutorial]: iOS-macOS-Tutorial
 [Issue]: https://github.com/Tencent/wcdb/issues
-[Installation-tutorial]: Home.md#%e5%ae%89%e8%a3%85
+[Installation-tutorial]: Home#%e5%ae%89%e8%a3%85
 [iOS-tutorial-ORM]: iOS+macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b#%e7%b1%bb%e5%ad%97%e6%ae%b5%e7%bb%91%e5%ae%9a%ef%bc%88ORM%ef%bc%89
 [iOS-tutorial-WINQ]: iOS+macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b#WINQ%ef%bc%88WCDB%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2%ef%bc%89
 [iOS-tutorial-Transaction]: iOS+macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b#%e4%ba%8b%e5%8a%a1%ef%bc%88Transaction%ef%bc%89
