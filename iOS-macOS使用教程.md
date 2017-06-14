@@ -226,7 +226,7 @@ WINQ的接口包括但不限于：
 
 凡是SQLite支持的语法规则，WINQ基本都有其对应的接口。且接口名称与SQLite的语法规则基本保持一致。使用上接近于C函数调用。**对于熟悉SQL的开发者，无须特别学习即可立刻上手使用。**
 
-**更多关于WINQ的接口，请参考：TODO**
+**更多WINQ的具体实现，请参考：[WINQ原理][WINQ]]**
 
 ## 高级用法
 
@@ -386,4 +386,5 @@ dispatch_async(DISPATCH_QUEUE_PRIORITY_BACKGROUND, ^{
 
 **更多关于损坏修复的使用、原理以及修复工具2.0，请参考：TODO**
 
-[README]: Home.md
+[README]: Home
+[WINQ]: WINQ%e5%8e%9f%e7%90%86
