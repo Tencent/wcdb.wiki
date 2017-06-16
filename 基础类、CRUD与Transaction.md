@@ -339,7 +339,7 @@ while ((multiObject = [multiSelect nextMultiObject])) {
 
 [iOS-tutorial]: iOS+macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
 [Sample-file]: https://github.com/Tencent/wcdb/blob/master/apple/sample/file/sample_file_main.mm
-[WCTTransaction]: #WCTTransaction
+[WCTTransaction]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction#WCTTransaction
 [Sample-transaction]: https://github.com/Tencent/wcdb/blob/master/apple/sample/transaction/sample_transaction_main.mm
 [Sample-table]: https://github.com/Tencent/wcdb/blob/master/apple/sample/table/sample_table_main.mm
 [Sample-convenience]: https://github.com/Tencent/wcdb/blob/master/apple/sample/convenient/sample_convenient_main.mm
