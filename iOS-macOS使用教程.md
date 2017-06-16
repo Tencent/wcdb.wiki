@@ -167,7 +167,7 @@ if (!result) {
 
 `WCTTransaction`对象可以在类或函数间传递，因此这种方式也更具灵活性。
 
-**更多关于事务的注意事项，请参考：TODO**
+**更多关于事务的注意事项，请参考：[ORM使用教程][ORM]。**
 
 ## WINQ（WCDB语言集成查询）
 
@@ -388,3 +388,4 @@ dispatch_async(DISPATCH_QUEUE_PRIORITY_BACKGROUND, ^{
 
 [README]: Home
 [WINQ]: WINQ%e5%8e%9f%e7%90%86
+[ORM]: ORM%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
