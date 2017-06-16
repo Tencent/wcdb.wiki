@@ -8,7 +8,7 @@ WCDB使用内置的宏来连接类、属性与表、字段。共有三类宏，�
 
 关于字段、索引、约束的具体描述及用法，请参考SQLite的相关文档：[Create Table][SQLite-CreateTable]和[Create Index][SQLite-CreateIndex]。
 
-### 字段宏
+## 字段宏
 
 字段宏以`WCDB_SYNTHESIZE`开头，定义了类属性与字段之间的联系。支持自定义字段名和默认值。
 
@@ -19,7 +19,7 @@ WCDB使用内置的宏来连接类、属性与表、字段。共有三类宏，�
 
 关于字段宏的例子，请参考[WCTSampleORM][WCTSampleORM]。
 
-### 索引宏
+## 索引宏
 
 索引宏以`WCDB_INDEX`开头，定义了数据库的索引属性。支持定义索引的排序方式。
 
@@ -27,7 +27,7 @@ WCDB使用内置的宏来连接类、属性与表、字段。共有三类宏，�
 * `WCDB_INDEX_ASC(className, indexSubfixName, propertyName)`定义索引为升序。
 * `WCDB_INDEX_DESC(className, indexSubfixName, propertyName)`定义索引为降序。
 
-#### 多字段索引
+### 多字段索引
 
 WCDB通过`indexSubfixName`匹配多索引。相同的`indexSubfixName`会被组合为多字段索引。
 
@@ -38,11 +38,11 @@ WCDB_INDEX(WCTSampleORMIndex, "_multiIndexSubfix", multiIndexPart2)
 
 关于索引宏的例子，请参考[WCTSampleORMIndex][WCTSampleORMIndex]。
 
-### 约束宏
+## 约束宏
 
 约束宏包括字段约束和表约束。
 
-#### 字段约束
+### 字段约束
 
 * 主键约束以`WCDB_PRIMARY`开头，定义了数据库的主键，支持自定义主键的排序方式、是否自增。
   * `WCDB_PRIMARY(className, propertyName)`是最基本的用法，它直接使用`propertyName`作为数据库主键。
@@ -56,7 +56,7 @@ WCDB_INDEX(WCTSampleORMIndex, "_multiIndexSubfix", multiIndexPart2)
 
 关于字段约束的例子，请参考[WCTSampleORMColumnConstraint][WCTSampleORMColumnConstraint]
 
-#### 表约束
+### 表约束
 
 * 多主键约束以`WCDB_MULTI_PRIMARY`开头，定义了数据库的多主键，支持自定义每个主键的排序方式。
   * `WCDB_MULTI_PRIMARY(className, constraintName, propertyName)`是最基本的用法，与索引类似，多个主键通过`constraintName`匹配。
@@ -68,6 +68,8 @@ WCDB_INDEX(WCTSampleORMIndex, "_multiIndexSubfix", multiIndexPart2)
   * `WCDB_MULTI_UNIQUE_DESC(className, constraintName, propertyName)`定义了多字段中`propertyName`对应的字段降序。
 
 关于表约束的例子，请参考[WCTSampleORMTableConstraint][WCTSampleORMTableConstraint]
+
+
 
 # 类型
 
@@ -96,7 +98,7 @@ SQLite数据库的字段有整型、浮点数、字符串、二进制数据等�
     * `NSValue`
     * `NSURL`
 
-#### 自定义类型
+## 自定义类型
 
 内置支持的类型再多，也不可能完全覆盖开发者所有的需求。因此WCDB支持开发者自定义绑定类型。
 
@@ -115,7 +117,7 @@ SQLite数据库的字段有整型、浮点数、字符串、二进制数据等�
 * `unarchiveWithWCTValue:`接口定义从数据库类型反序列化到类的转换方式。
 * `archivedWCTValue`接口定义从类序列化到数据库类型的转换方式。
 
-##### 文件模版
+## 文件模版
 
 为了简化定义，WCDB提供了Xcode文件模版来创建类字段绑定。
 
@@ -198,7 +200,7 @@ SQLite数据库的字段有整型、浮点数、字符串、二进制数据等�
    @end
    ```
 
-##### 取消内置类型
+## 取消内置类型
 
 上面提到WCDB内置对`NSData`、`NSArray`等等常用的Objective-C类型的支持，并且基于`NSCoding`协议进行序列化和反序列化。这些内置绑定的实现都在 [builtin][builtin] 目录下，这些实现也可以作为例子参考。
 
@@ -206,11 +208,13 @@ SQLite数据库的字段有整型、浮点数、字符串、二进制数据等�
 
 关于自定义类型的例子，请参考[sample_advance][sample_advance]。
 
+
+
 # 修改字段
 
 SQLite支持增加字段，但不支持删除、重命名字段。因此WCDB在修改字段方面的能力也有限。
 
-##### 增加字段
+## 增加字段
 
 对于需要增加的字段，只需在定义的**末尾**添加，并再次执行`createTableAndIndexesOfName:withClass:`即可。
 
@@ -220,7 +224,7 @@ WCDB_SYNTHESIZE(WCTSampleAddColumn, identifier)
 WCDB_SYNTHESIZE(WCTSampleAddColumn, newColumn)// Add a new column
 ```
 
-##### 删除字段
+## 删除字段
 
 对于需要删除字段，只需将其定义删除即可。
 
@@ -232,7 +236,7 @@ WCDB_SYNTHESIZE(WCTSampleAddColumn, identifier)
 
 由于SQLite不支持删除字段，因此，删除定义后，WCDB只是将该字段忽略，其旧数据依然存在在数据库内，但新增加的数据基本不会因为该字段产生额外的性能和空间损耗。
 
-##### 修改字段
+## 修改字段
 
 由于SQLite不支持修改字段名称，因此WCDB使用`WCDB_SYNTHESIZE_COLUMN(className, propertyName, columnName)`重新映射宏。
 
