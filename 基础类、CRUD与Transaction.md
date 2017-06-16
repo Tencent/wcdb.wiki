@@ -80,7 +80,7 @@ WCDB提供了删除数据库、移动数据库、获取数据库占用空间和�
 }];
 ```
 
-关于文件操作的例子，可以参考[sample-file][Sample-file]。
+关于文件操作的例子，可以参考[Sample-file][Sample-file]。
 
 ### 事务
 
@@ -306,8 +306,7 @@ message.createTime = [NSDate dateWithTimeIntervalSince1970:maxModifiedTime.doubl
 as重定向，它可以将一个查询结果重定向到某一个字段，如下：
 
 ```objective-c
-Message *message = [database getOneObjectOnResults:Message.modifiedTime.max()
-                    							   .as(Message.createTime)
+Message *message = [database getOneObjectOnResults:Message.modifiedTime.max().as(Message.createTime)
                                          fromTable:@"message"];
 ```
 
