@@ -2,7 +2,7 @@
 
 阅读本教程前，建议先阅读[iOS-macOS使用教程][iOS-tutorial]。
 
-# 用法
+# ORM宏
 
 WCDB使用内置的宏来连接类、属性与表、字段。共有三类宏，分别对应数据库的字段、索引和约束。所有宏都定义在[WCTCodingMacro.h][WCTCodingMacro]中。
 
@@ -68,8 +68,6 @@ WCDB_INDEX(WCTSampleORMIndex, "_multiIndexSubfix", multiIndexPart2)
   * `WCDB_MULTI_UNIQUE_DESC(className, constraintName, propertyName)`定义了多字段中`propertyName`对应的字段降序。
 
 关于表约束的例子，请参考[WCTSampleORMTableConstraint][WCTSampleORMTableConstraint]
-
-
 
 # 类型
 
@@ -290,6 +288,10 @@ WCDB_SYNTHESIZE(WCTSampleAddColumn, identifier)
    ```
 
 3. 基于2. ，由于`WCDB_SYNTHESIZE(className, propertyName)`宏默认使用`propertyName`作为字段名，因此在修改propertyName后，会导致错误，需用`WCDB_SYNTHESIZE_COLUMN(className, newPropertyName, "oldPropertyName")`重新映射。
+
+4. **每个进行ORM的property，都必须实现getter/setter**。因为ORM会在初始化时通过objc-runtime获取property的getter/setter的`IMP` ，以此实现通过object存取数据库的特性。getter/setter不必须是公开的，也可以是私有接口。
+
+5. 基于4. ，不要在property的getter/setter内执行过于耗时的操作。同理，也不要在`init`函数内执行过于耗时的操作。
 
 
 
