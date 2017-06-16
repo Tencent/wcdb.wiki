@@ -244,7 +244,7 @@ WCDB_SYNTHESIZE(WCTSampleAddColumn, identifier)
 
 # 更多扩展性
 
-由于ORM不可能覆盖所有用法，因此WCDB提供了 core 接口，开发者可以根据自己的需求执行SQL。请参考： TODO
+由于ORM不可能覆盖所有用法，因此WCDB提供了 core 接口，开发者可以根据自己的需求执行SQL。请参考 [核心层接口][Core]
 
 如果这些接口仍不满足你的需求，欢迎给我们[提 Issue ][issue]。
 
@@ -309,3 +309,4 @@ WCDB_SYNTHESIZE(WCTSampleAddColumn, identifier)
 [builtin]: https://github.com/Tencent/wcdb/tree/master/apple/WCDB/interface/builtin
 [sample_advance]: https://github.com/Tencent/wcdb/blob/master/apple/sample/advance/sample_advance_main.mm
 [issue]: https://github.com/Tencent/wcdb/issues
+[Core]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction#%e6%a0%b8%e5%bf%83%e5%b1%82%e6%8e%a5%e5%8f%a3

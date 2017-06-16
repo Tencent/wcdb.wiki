@@ -137,7 +137,7 @@ WCTTable *table = [database getTableOfName:@"message"
 NSArray<Message *> *message = [table getObjectsOrderBy:Message.localID.order()];
 ```
 
-**更多关于增删改查的接口，请参考：TODO**
+**更多关于增删改查的接口，请参考：[基础类、CRUD与Transaction][Basic-CURD-transaction]**
 
 ## 事务（Transaction）
 
@@ -167,7 +167,7 @@ if (!result) {
 
 `WCTTransaction`对象可以在类或函数间传递，因此这种方式也更具灵活性。
 
-**更多关于事务的注意事项，请参考：TODO。**
+**更多关于事务的注意事项，请参考：[基础类、CRUD与Transaction][Basic-CURD-transaction]。**
 
 ## WINQ（WCDB语言集成查询）
 
@@ -228,9 +228,7 @@ WINQ的接口包括但不限于：
 
 **更多WINQ的具体实现，请参考：[WINQ原理][WINQ]。**
 
-## 高级用法
-
-### 加密
+## 加密
 
 WCDB提供基于sqlcipher的数据库加密功能，如下：
 
@@ -240,95 +238,7 @@ NSData *password = [@"MyPassword" dataUsingEncoding:NSASCIIStringEncoding];
 [database setCipherKey:password];
 ```
 
-### as重定向
-
-基于ORM的支持，我们可以从数据库直接取出一个Object。然而，有时候需要取出并非是某个字段，而是有一些组合。例如：
-
-```objective-c
-NSNumber *maxModifiedTime = [database getOneValueOnResult:Message.modifiedTime.max()
-                                                fromTable:@"message"];
-Message *message = [[Message alloc] init];
-message.createTime = [NSDate dateWithTimeIntervalSince1970:maxModifiedTime.doubleValue];
-```
-
-这段代码从数据库中取出了消息的最新的修改时间，并以此将此时间作为消息的创建时间，新建了一个message。这种情况下，就可以使用as重定向。
-
-as重定向，它可以将一个查询结果重定向到某一个字段，如下：
-
-```objective-c
-Message *message = [database getOneObjectOnResults:Message.modifiedTime.max()
-                    							   .as(Message.createTime)
-                                         fromTable:@"message"];
-```
-
-通过`as(Message.createTime)`的语法，将查询结果重新指向了createTime。因此只需一行代码便可完成原来的任务。
-
-### 链式调用
-
-链式调用是指对象的接口返回一个对象，从而允许在单个语句中将调用链接在一起，而不需要变量来存储中间结果。
-
-WCDB对于增删改查操作，都提供了对应的类以实现链式调用
-
-- `WCTInsert`
-- `WCTDelete`
-- `WCTUpdate`
-- `WCTSelect`
-- `WCTRowSelect`
-- `WCTMultiSelect`
-
-```objective-c
-WCTSelect *select = [database prepareSelectObjectsOfClass:Message.class
-                                                fromTable:@"message"];
-NSArray<Message *> *objects = [[[select where:Message.localID > 0] 
-                                	  orderBy:Message.createTime.order()] 
-                               			limit:10].allObjects;
-```
-
-`where`、`orderBy`、`limit`等接口的返回值均为`self`，因此可以通过链式调用，更自然更灵活的写出对应的查询。
-
-传统的接口方便快捷，可以直接获得操作结果；链式接口则更具灵活性，开发者可以获取数据库操作的耗时、错误信息；也可以通过遍历逐个生成object。
-
-```objective-c
-//Error message
-WCTError *error = select.error;
-//Performance
-int cost = select.cost;
-//Iteration
-Message *message;
-while ((message = [select nextObject])) {
-    //...
-}
-```
-
-WCDB内同时支持这两种接口，优势互补，开发者可以根据需求，选择使用。
-
-**链式类不支持多线程调用，更多使用技巧和注意事项，请参考：TODO**
-
-### 多表查询
-
-SQLite支持联表查询，在某些特定的场景下，可以起到优化性能、简化表结构的作用。
-
-WCDB同样提供了对应的接口，并在ORM的支持下，通过WCTMultiSelect的链式接口，可以同时从表中取出多个类的对象。
-
-```objective-c
-/*
- SELECT contact.nickname, contact_ext.headImg
- FROM contact, contact_ext
- WHERE contact.name==contact_ext.name
- */
-WCTMultiSelect *multiSelect = [[database prepareSelectMultiObjectsOnResults:{
-    Contact.nickname.inTable(@"contact"),
-	ContactExt.nickname.inTable(@"contact_ext")
-} fromTables:@[ @"contact", @"contact_ext" ]] where:Contact.name.inTable(@"contact") == ContactExt.name.inTable(@"contact_ext")];
-
-while ((multiObject = [multiSelect nextMultiObject])) {
-    Contact *contact = (Contact *) [multiObject objectForKey:@"contact"];
-    ContactExt *contact = (ContactExt *) [multiObject objectForKey:@"contact_ext"];
-    //...
-}
-```
-
-### 全局监控
+## 全局监控
 
 WCDB提供了对错误和性能的全局监控，可用于调试错误和性能。
 
@@ -353,7 +263,7 @@ WCDB提供了对错误和性能的全局监控，可用于调试错误和性能�
 
 **更多全局监控的细节，请参考：TODO**
 
-### 损坏修复
+## 损坏修复
 
 WCDB内建了修复工具，以应对数据库损坏，无法使用的情况。
 
@@ -389,3 +299,4 @@ dispatch_async(DISPATCH_QUEUE_PRIORITY_BACKGROUND, ^{
 [README]: Home
 [WINQ]: WINQ%e5%8e%9f%e7%90%86
 [ORM]: ORM%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
+[Basic-CURD-transaction]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction

@@ -8,6 +8,7 @@ iOS
   * [从FMDB迁移到WCDB][Porting-FMDB-to-WCDB]
   * [WINQ原理][WINQ]
   * [ORM使用教程][ORM]
+  * [基础类、CRUD与Transaction][Basic-CURD-transaction]
 * In English
   * [iOS/macOS Tutorial][iOS-tutorial-English]
 
@@ -30,4 +31,5 @@ API 文档
 [Porting-FMDB-to-WCDB]: %e4%bb%8eFMDB%e8%bf%81%e7%a7%bb%e5%88%b0WCDB
 [WINQ]: WINQ%e5%8e%9f%e7%90%86
 [ORM]: ORM%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
+[Basic-CURD-transaction]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction
 
