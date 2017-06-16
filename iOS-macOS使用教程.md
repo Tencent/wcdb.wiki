@@ -81,7 +81,7 @@ BOOL result = [database createTableAndIndexesOfName:@"message"
 
 接口会根据ORM的定义，创建对应表和索引。
 
-**更多关于ORM定义，请参考：TODO**
+**更多关于ORM定义，请参考：[ORM使用教程][ORM]**
 
 ## 增删改查（CRUD）
 
@@ -167,7 +167,7 @@ if (!result) {
 
 `WCTTransaction`对象可以在类或函数间传递，因此这种方式也更具灵活性。
 
-**更多关于事务的注意事项，请参考：[ORM使用教程][ORM]。**
+**更多关于事务的注意事项，请参考：TODO。**
 
 ## WINQ（WCDB语言集成查询）
 
