@@ -1,6 +1,6 @@
 本教程主要介绍WCDB-iOS/macOS中的基础类、CRUD（增删改查）与transaction（事务）的用法。
 
-阅读本教程前，建议先阅读[iOS-macOS使用教程][iOS-tutorial]。
+阅读本教程前，建议先阅读[iOS/macOS使用教程][iOS-tutorial]。
 
 # 基础类
 
