@@ -18,7 +18,7 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
 
 ### 基本要求
 
-- WCDB支持iOS 8、macOS 10.10以上。
+- WCDB支持iOS 7、macOS 10.9以上。
 - WCDB需使用Xcode 8.0以上版本进行编译。
 - 需使用Objective-C++。
 
@@ -38,11 +38,19 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
   4. 在项目中使用CocoaPods生成的`.xcworkspace`运行工程。
   5. 在你的代码文件头引入头文件`#import <WCDB/WCDB.h>`。
   6. **由于WCDB是基于Objective-C++，因此需要将引用WCDB的源文件后缀`.m`改为`.mm`**。
-* **通过源码安装**：
+* **通过动态库安装**：
+  **动态库与iOS 7不兼容，因此需支持iOS 7的需要通过静态库安装。**
   1. 获取源码。如果是通过git clone，需指定recursive参数： `git submodule update --init --recursive` 。
   2. 将`WCDB.xcodeproj`添加到你的工程中.
   3. 在你的项目工程配置的`Build Phases`->`Target Dependencies`和`Build Phases`->`Linked Binary and Libraries`中添加`WCDB.framework`。
   4. 在你的项目工程配置的`General`->`Enbedded Binaries`中添加`WCDB.framework`。
+  5. 在你的代码文件头引入头文件`#import <WCDB/WCDB.h>`。
+  6. **由于WCDB是基于Objective-C++，因此需要将引用WCDB的源文件后缀`.m`改为`.mm`**。
+* **通过静态库安装：**
+  1. 获取源码。如果是通过git clone，需指定recursive参数： `git submodule update --init --recursive` 。
+  2. 将`WCDB.xcodeproj`添加到你的工程中.
+  3. 在你的项目工程配置的`Build Phases`->`Target Dependencies`中添加`WCDB iOS Static.framework`。
+  4. 在你的项目工程配置的`Build Phases`->`Linked Binary and Libraries`中添加`WCDB.framework`。这里有两个`WCDB.framework`，需要添加`WCDB iOS Static`的`target`下的`WCDB.framework`。
   5. 在你的代码文件头引入头文件`#import <WCDB/WCDB.h>`。
   6. **由于WCDB是基于Objective-C++，因此需要将引用WCDB的源文件后缀`.m`改为`.mm`**。
 
