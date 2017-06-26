@@ -1,3 +1,5 @@
+**WCDB相关讨论可以加我们的QQ群： [190485752](https://jq.qq.com/?_wv=1027&k=4AwYhpm)**
+
 # WCDB
 
 WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher][sqlcipher]，支持iOS, macOS和Android。
