@@ -41,13 +41,11 @@ Benchmark基于以下原则进行：
 
 ![](assets/benchmark/baseline_batch_write.png)
 
-WCDB写操作和批量写操作的性能分别优于FMDB **28%**和 **180%**，而读操作则劣于FMDB **5%**。
+WCDB写操作和批量写操作的性能分别优于FMDB **28%** 和 **180%** ，而读操作则劣于FMDB **5%** 。
 
 对于读操作，SQLite速度很快，因此封装层的消耗会占比较多。FMDB只做了最简单的封装， 而WCDB还包括ORM、WINQ等操作，因此执行的指令会比FMDB多，从而导致性能稍差于FMDB。但WCDB也通过一些优化手段减少这种差距。例如，通过IMP指针调用函数、部分操作No-ARC等等。
 
 而写操作，WCDB也做了许多针对性的优化。例如，WAL模式下写入操作触发checkpoint时，不立即执行checkpoint，而是由一个checkpoint线程来完成，从而减少单次操作的耗时等等。
-
-
 
 ## 2. Multithread
 
@@ -69,11 +67,9 @@ WCDB写操作和批量写操作的性能分别优于FMDB **28%**和 **180%**，�
 
 ![](assets/benchmark/multithread_write_write.png)
 
-WCDB的多线程读写操作性能优于FMDB **62%**，而多线程读操作基本与FMDB持平。
+WCDB的多线程读写操作性能优于FMDB **62%** ，而多线程读操作基本与FMDB持平。
 
 FMDB在多线程写测试中，直接返回错误SQLITE_BUSY，因此无法比较。而基于SQLite的机制，WCDB的多线程写操作实质也是串行执行，但不会出错导致操作中断。
-
-
 
 ## 3. Initialization
 
@@ -81,9 +77,7 @@ FMDB在多线程写测试中，直接返回错误SQLITE_BUSY，因此无法比�
 
 ![](assets/benchmark/initialization.png)
 
-WCDB通过针对性的优化，使得初始化性能优于FMDB **107%。**
-
-
+WCDB通过针对性的优化，使得初始化性能优于FMDB **107%** 。
 
 ## 4. Different Configurations
 
@@ -99,7 +93,7 @@ WCDB通过针对性的优化，使得初始化性能优于FMDB **107%。**
 
 ![](assets/benchmark/cipher_write.png)
 
-加密操作分别会对读和写增加 **28%**和**26%**的性能损耗。
+加密操作分别会对读和写增加 **28%** 和 **26%** 的性能损耗。
 
 #### 4.3 Sync Write
 
@@ -111,7 +105,7 @@ WCDB通过针对性的优化，使得初始化性能优于FMDB **107%。**
 
 ![](assets/benchmark/sync_write.png)
 
-同步写操作会大幅降低写操作的性能，但对于数据稳定有很强的保护作用，能够降低50%的数据库损坏率。推荐对重要的数据库开启。
+同步写操作会大幅降低写操作的性能，但对于数据稳定有很强的保护作用，能够降低 **50%** 的数据库损坏率。推荐对重要的数据库开启。
 
 ## 自定义benchmark
 
