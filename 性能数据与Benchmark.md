@@ -29,25 +29,19 @@ Benchmark基于以下原则进行：
 
 **读操作性能测试**：该测试为从数据库中取出所有数据，并拼装为object。
 
-<div style="float:left; width:150px; font-weight:bold">WCDB</div><div style="float:left; width:200px; text-align:right; padding:4px">1,160,000 ops/sec</div><div style="float:left; width:383px; background-color:#42A938"> </div><div style="float:none"> </div>
-
-<div style="float:left; width:150px; font-weight:bold">FMDB</div><div style="float:left; width:200px; text-align:right; padding:4px">1,210,000 ops/sec</div><div style="float:left; width:400px; background-color:#E3C623"> </div><div style="float:none"> </div>
+![](assets/benchmark/baseline_read.png)
 
 #### 1.2 Write
 
 **写操作性能测试**：该测试为将object的数据不断插入到数据库中（不使用事务）。
 
-<div style="float:left; width:150px; font-weight:bold">WCDB</div><div style="float:left; width:200px; text-align:right; padding:4px">17,800 ops/sec</div><div style="float:left; width:400px; background-color:#42A938"> </div><div style="float:none"> </div>
-
-<div style="float:left; width:150px; font-weight:bold">FMDB</div><div style="float:left; width:200px; text-align:right; padding:4px">13,900 ops/sec</div><div style="float:left; width:312px; background-color:#E3C623"> </div><div style="float:none"> </div>
+![](assets/benchmark/baseline_write.png)
 
 #### 1.3 Batch Write
 
 **批量写操作性能测试**：该测试为将object的数据批量插入数据库（使用事务）。
 
-<div style="float:left; width:150px; font-weight:bold">WCDB</div><div style="float:left; width:200px; text-align:right; padding:4px">458,000 ops/sec</div><div style="float:left; width:400px; background-color:#42A938"> </div><div style="float:none"> </div>
-
-<div style="float:left; width:150px; font-weight:bold">FMDB</div><div style="float:left; width:200px; text-align:right; padding:4px">161,000 ops/sec</div><div style="float:left; width:141px; background-color:#E3C623"> </div><div style="float:none"> </div>
+![](assets/benchmark/baseline_batch_write.png)
 
 WCDB写操作和批量写操作的性能分别优于FMDB **28%**和 **180%**，而读操作则劣于FMDB **5%**。
 
@@ -63,23 +57,19 @@ WCDB写操作和批量写操作的性能分别优于FMDB **28%**和 **180%**，�
 
 **多线程读操作性能测试**：该测试同时启动两个线程，分别从数据库中取出所有数据，并拼装为object。
 
-<div style="float:left; width:150px; font-weight:bold">WCDB</div><div style="float:left; width:200px; text-align:right; padding:4px">1,830,000 ops/sec</div><div style="float:left; width:400px; background-color:#42A938"> </div><div style="float:none"> </div>
-
-<div style="float:left; width:150px; font-weight:bold">FMDB</div><div style="float:left; width:200px; text-align:right; padding:4px">1,800,000 ops/sec</div><div style="float:left; width:393px; background-color:#E3C623"> </div><div style="float:none"> </div>
+![](assets/benchmark/multithread_read_read.png)
 
 #### 2.2 Multithread Read-Write
 
 **多线程读写操作性能测试**：该测试同时启动两个线程，一个线程从数据库中取出所有数据，并拼装为object；另一个将object的数据批量插入到数据库中。
 
-<div style="float:left; width:150px; font-weight:bold">WCDB</div><div style="float:left; width:200px; text-align:right; padding:4px">759,000 ops/sec</div><div style="float:left; width:400px; background-color:#42A938"> </div><div style="float:none"> </div>
-
-<div style="float:left; width:150px; font-weight:bold">FMDB</div><div style="float:left; width:200px; text-align:right; padding:4px">469,000 ops/sec</div><div style="float:left; width:247px; background-color:#E3C623"> </div><div style="float:none"> </div>
+![](assets/benchmark/multithread_read_write.png)
 
 #### 2.3 Multithread Write-Write
 
 **多线程写操作性能测试**：该测试同时启动两个线程，分别将object的数据批量插入数据库。
 
-<div style="float:left; width:150px; font-weight:bold">WCDB</div><div style="float:left; width:200px; text-align:right; padding:4px">417,000 ops/sec</div><div style="float:left; width:400px; background-color:#42A938"> </div><div style="float:none"> </div>
+![](assets/benchmark/multithread_write_write.png)
 
 WCDB的多线程读写操作性能优于FMDB **62%**，而多线程读操作基本与FMDB持平。
 
@@ -91,9 +81,7 @@ FMDB在多线程写测试中，直接返回错误SQLITE_BUSY，因此无法比�
 
 **初始化性能测试**：该测试针对创建SQLite连接的初始化过程，即创建SQLite连接，并设置最基本的配置。SQLite的初始化速度会根据表的数量而增加。
 
-<div style="float:left; width:150px; font-weight:bold">WCDB</div><div style="float:left; width:200px; text-align:right; padding:4px">90,200 ops/sec</div><div style="float:left; width:400px; background-color:#42A938"> </div><div style="float:none"> </div>
-
-<div style="float:left; width:150px; font-weight:bold">FMDB</div><div style="float:left; width:200px; text-align:right; padding:4px">43,500 ops/sec</div><div style="float:left; width:192px; background-color:#E3C623"> </div><div style="float:none"> </div>
+![](assets/benchmark/initialization.png)
 
 WCDB通过针对性的优化，使得初始化性能优于FMDB **107%。**
 
@@ -105,17 +93,13 @@ WCDB通过针对性的优化，使得初始化性能优于FMDB **107%。**
 
 **加密数据库读操作测试**：该测试基于Baseline Read，并将数据库改为加密数据库。
 
-<div style="float:left; width:150px; font-weight:bold">Cipher Read</div><div style="float:left; width:200px; text-align:right; padding:4px">832,000 ops/sec</div><div style="float:left; width:287px; background-color:#E3C623"> </div>(0.72x baseline)<div style="float:none"> </div>
-
-<div style="float:left; width:150px; font-weight:bold">Baseline Read</div><div style="float:left; width:200px; text-align:right; padding:4px">1,160,000 ops/sec</div><div style="float:left; width:400px; background-color:#42A938"> </div><div style="float:none"> </div>
+![](assets/benchmark/cipher_read.png)
 
 #### 4.2 Cipher Write
 
 **加密数据库写操作测试**：该测试基于Baseline Write，并将数据库改为加密数据库。
 
-<div style="float:left; width:130px; font-weight:bold">Cipher Write</div><div style="float:left; width:200px; text-align:right; padding:4px">340,000 ops/sec</div><div style="float:left; width:297px; background-color:#E3C623"> </div>(0.74x baseline)<div style="float:none"> </div>
-
-<div style="float:left; width:130px; font-weight:bold">Baseline Write</div><div style="float:left; width:200px; text-align:right; padding:4px">458,000 ops/sec</div><div style="float:left; width:400px; background-color:#42A938"> </div><div style="float:none"> </div>
+![](assets/benchmark/cipher_write.png)
 
 加密操作分别会对读和写增加 **28%**和**26%**的性能损耗。
 
@@ -127,9 +111,7 @@ WCDB通过针对性的优化，使得初始化性能优于FMDB **107%。**
 * `PRAGMA checkpoint_fullfsync=1`
 * `PRAGMA fullfsync=1`
 
-<div style="float:left; width:130px; font-weight:bold">Sync Write</div><div style="float:left; width:200px; text-align:right; padding:4px">215 ops/sec</div><div style="float:left; width:1px; background-color:#E3C623"> </div>(0.05x baseline)<div style="float:none"> </div>
-
-<div style="float:left; width:130px; font-weight:bold">Baseline Write</div><div style="float:left; width:200px; text-align:right; padding:4px">458,000 ops/sec</div><div style="float:left; width:400px; background-color:#42A938"> </div><div style="float:none"> </div>
+![](assets/benchmark/sync_write.png)
 
 同步写操作会大幅降低写操作的性能，但对于数据稳定有很强的保护作用，能够降低50%的数据库损坏率。推荐对重要的数据库开启。
 
