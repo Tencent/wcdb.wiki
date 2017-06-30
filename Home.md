@@ -65,6 +65,7 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
 
 - 文档请参考[wiki][wcdb-wiki]. 
 - 接口请参考[API reference][API-reference]
+- 性能数据请参考[Benchmark][Benchmark-iOS]
 
 # WCDB for Android
 
@@ -131,3 +132,4 @@ API 文档请参看 [这里][wcdb-docs-android] （英文）。
 [iOS-tutorial]: iOS+macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
 [wcdb-wiki]: https://github.com/Tencent/wcdb/wiki
 [API-reference]: https://tencent.github.io/wcdb/references/ios/index.html
+[Benchmark-iOS]: %e6%80%a7%e8%83%bd%e6%95%b0%e6%8d%ae%e4%b8%8eBenchmark
