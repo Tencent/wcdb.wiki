@@ -88,7 +88,7 @@ SQLite数据库的字段有整型、浮点数、字符串、二进制数据等�
     * `NSNumber`
   * 字符串
     * `NSString`、`NSMutableString`
-  * 二进制（以下二进制均使用`NSCoding`进行序列化/反序列化）
+  * 二进制
     * `NSData`、`NSMutableData`
     * `NSArray`、`NSMutableArray`
     * `NSDictionary`、`NSMutableDictionary`
@@ -214,7 +214,7 @@ SQLite支持增加字段，但不支持删除、重命名字段。因此WCDB在�
 
 ## 增加字段
 
-对于需要增加的字段，只需在定义的**末尾**添加，并再次执行`createTableAndIndexesOfName:withClass:`即可。
+对于需要增加的字段，只需在定义处添加，并再次执行`createTableAndIndexesOfName:withClass:`即可。
 
 ```objective-c
 WCDB_IMPLEMENTATION(WCTSampleAddColumn)
@@ -250,48 +250,11 @@ WCDB_SYNTHESIZE(WCTSampleAddColumn, identifier)
 
 # 其他注意事项
 
-1. WCDB根据ORM的顺序进行绑定，对于已经创建的ORM
+1. 由于`WCDB_SYNTHESIZE(className, propertyName)`宏默认使用`propertyName`作为字段名，因此在修改propertyName后，会导致错误，需用`WCDB_SYNTHESIZE_COLUMN(className, newPropertyName, "oldPropertyName")`重新映射。
 
-   ```objective-c
-   WCDB_IMPLEMENTATION(WCTSampleColumnOrder)
-   WCDB_SYNTHESIZE(WCTSampleColumnOrder, first)
-   WCDB_SYNTHESIZE(WCTSampleColumnOrder, last)
-   ```
+2. **每个进行ORM的property，都必须实现getter/setter**。因为ORM会在初始化时通过objc-runtime获取property的getter/setter的`IMP` ，以此实现通过object存取数据库的特性。getter/setter不必须是公开的，也可以是私有接口。
 
-   将其修改为
-
-   ```objective-c
-   //error code. You can't change the ORM order.
-   WCDB_IMPLEMENTATION(WCTSampleColumnOrder)
-   WCDB_SYNTHESIZE(WCTSampleColumnOrder, last)
-   WCDB_SYNTHESIZE(WCTSampleColumnOrder, first)
-   ```
-
-   会导致错误
-
-2. 基于1. 和SQLite不能插入新字段的特性，对于已经创建的ORM
-
-   ```objective-c
-   WCDB_IMPLEMENTATION(WCTSampleAddColumn)
-   WCDB_SYNTHESIZE(WCTSampleAddColumn, first)
-   WCDB_SYNTHESIZE(WCTSampleAddColumn, last)
-   ```
-
-   在其中间插入新字段也会导致错误，新增字段需添加到最后
-
-   ```objective-c
-   ////error code. You should append a new column instead of inserting.
-   WCDB_IMPLEMENTATION(WCTSampleAddColumn)
-   WCDB_SYNTHESIZE(WCTSampleAddColumn, first)
-   WCDB_SYNTHESIZE(WCTSampleAddColumn, second) //error
-   WCDB_SYNTHESIZE(WCTSampleAddColumn, last)
-   ```
-
-3. 基于2. ，由于`WCDB_SYNTHESIZE(className, propertyName)`宏默认使用`propertyName`作为字段名，因此在修改propertyName后，会导致错误，需用`WCDB_SYNTHESIZE_COLUMN(className, newPropertyName, "oldPropertyName")`重新映射。
-
-4. **每个进行ORM的property，都必须实现getter/setter**。因为ORM会在初始化时通过objc-runtime获取property的getter/setter的`IMP` ，以此实现通过object存取数据库的特性。getter/setter不必须是公开的，也可以是私有接口。
-
-5. 基于4. ，不要在property的getter/setter内执行过于耗时的操作。同理，也不要在`init`函数内执行过于耗时的操作。
+3. 基于4. ，不要在property的getter/setter内执行过于耗时的操作。同理，也不要在`init`函数内执行过于耗时的操作。
 
 
 
