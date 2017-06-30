@@ -208,6 +208,44 @@ BOOL ret = [database createTableOfName:tableName
 
 便捷接口的设计原则为，通过一行代码即可完成数据的操作。
 
+##### 插入
+
+* `insertObject:into:`和`insertObjects:into:`，插入单个或多个对象
+* `insertOrReplaceObject:into`和`insertOrReplaceObjects:into`，插入单个或多个对象。当对象的主键在数据库内已经存在时，更新数据；否则插入对象。
+* `insertObject:onProperties:into:`和`insertObjects:onProperties:into:`，插入单个或多个对象的部分属性
+* `insertOrReplaceObject:onProperties:into`和`insertOrReplaceObjects:onProperties:into`，插入单个或多个对象的部分属性。当对象的主键在数据库内已经存在时，更新数据；否则插入对象。
+
+##### 删除
+
+* `deleteAllObjectsFromTable:`删除表内的所有数据
+* `deleteObjectsFromTable:`后可组合接 `where`、`orderBy`、`limit`、`offset`以删除部分数据
+
+##### 更新
+
+* `updateAllRowsInTable:onProperties:withObject:`，通过object更新数据库中所有指定列的数据
+* `updateRowsInTable:onProperties:withObject:`后可组合接 `where`、`orderBy`、`limit`、`offset`以通过object更新指定列的部分数据
+* `updateAllRowsInTable:onProperty:withObject:`，通过object更新数据库某一列的数据
+* `updateRowsInTable:onProperty:withObject:`后可组合接 `where`、`orderBy`、`limit`、`offset`以通过object更新某一列的部分数据
+* `updateAllRowsInTable:onProperties:withRow:`，通过数组更新数据库中的所有指定列的数据
+* `updateRowsInTable:onProperties:withRow:`后可组合接 `where`、`orderBy`、`limit`、`offset`以通过数组更新指定列的部分数据
+* `updateAllRowsInTable:onProperty:withRow:`，通过数组更新数据库某一列的数据
+* `updateRowsInTable:onProperty:withRow:`后可组合接 `where`、`orderBy`、`limit`、`offset`以通过数组更新某一列的部分数
+
+##### 查找
+
+* `getOneObjectOfClass:fromTable:`后可接 `where`、`orderBy`、`limit`、`offset`以从数据库中取出一行数据并组合成object
+* `getOneObjectOnResults:fromTable:`后可接 `where`、`orderBy`、`limit`、`offset`以从数据库中取出一行数据的部分列并组合成object
+* `getOneRowOnResults:fromTable:`后可接 `where`、`orderBy`、`limit`、`offset`以从数据库中取出一行数据的部分列并组合成数组
+* `getOneColumnOnResult:fromTable:`后可接 `where`、`orderBy`、`limit`、`offset`以从数据库中取出一列数据并组合成数组
+* `getOneDistinctColumnOnResult:fromTable:`后可接 `where`、`orderBy`、`limit`、`offset`以从数据库中取出一列数据，并取distinct后组合成数组。
+* `getOneValueOnResult:fromTable:`后可接 `where`、`orderBy`、`limit`、`offset`以从数据库中取出一行数据的某一列
+* `getAllObjectsOfClass:fromTable:`，取出所有数据，并组合成object
+* `getObjectsOfClass:fromTable:`后可接 `where`、`orderBy`、`limit`、`offset`以从数据库中取出一部分数据，并组合成object
+* `getAllObjectsOnResults:fromTable:`，取出所有数据的指定列，并组合成object
+* `getObjectsOnResults:fromTable:`后可接`where`、`orderBy`、`limit`、`offset`以从数据库中取出一部分数据的指定列，并组合成object
+* `getAllRowsOnResults:fromTable:`，取出所有数据的指定列，并组合成数组
+* `getRowsOnResults:fromTable:`后可接`where`、`orderBy`、`limit`、`offset`以从数据库中取出一部分数据的指定列，并组合成数组
+
 具体例子可直接参考[Sample-convenience][Sample-convenience]
 
 #### 链式接口
