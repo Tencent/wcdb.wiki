@@ -114,7 +114,7 @@ WCDB通过针对性的优化，使得初始化性能优于FMDB **107%** 。
 benchmark的代码位于源码的`apple/benchmark/`目录下，运行方式为：
 
 1. 安装[Carthage][Carthage]。因为benchmark包含对FMDB的测试，因此需要通过carthage安装FMDB。
-2. 打开`apple/benchmark/WCDB-benchmark.xcodeprj`工程，分别有Benchmark-WCDB-macOS、Benchmark-FMDB-macOS、Benchmark-WCDB-iOS、Benchmark-FMDB-iOS四个target，按照需求运行测试。
+2. 打开`apple/benchmark/WCDB-benchmark.xcodeprj`工程，分别有`Benchmark-WCDB-macOS`、`Benchmark-FMDB-macOS`、`Benchmark-WCDB-iOS`、`Benchmark-FMDB-iOS`四个target，按照需求运行测试。
 3. 修改`apple/benchmark/supporting/iOS/Config.plist`或`apple/benchmark/supporting/macOS/Config.plist`中的参数，切换不同测试或不同参数测试。
 
 [Carthage]: https://github.com/Carthage/Carthage#installing-carthage

@@ -13,6 +13,7 @@ iOS
   * [性能数据与Benchmark][Benchmark-iOS]
 * In English
   * [iOS/macOS Tutorial][iOS-tutorial-English]
+  * [WCDB Benchmark][Benchmark-iOS-English]
 
 
 
@@ -37,4 +38,5 @@ API 文档
 [Basic-CURD-transaction]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction
 [Monitor]: %e5%85%a8%e5%b1%80%e7%9b%91%e6%8e%a7%e4%b8%8e%e9%94%99%e8%af%af%e5%a4%84%e7%90%86
 [Benchmark-iOS]: %e6%80%a7%e8%83%bd%e6%95%b0%e6%8d%ae%e4%b8%8eBenchmark
+[Benchmark-iOS-English]: WCDB-iOS-benchmark
 
