@@ -2,6 +2,10 @@
 
 使用 Android Studio 打开 `android` 目录工程，其中可以找到 benchmark 模块。Benchmark 用 Instrumented Unit Test 实现，分开不同用例，要执行对应的用例，右键点击对应的测试类，选择 "Run 'xxx'" 即可在手机上运行。
 
+# 添加自己的 Benchmark Case
+
+如果需要增加自己的测试项目（比如使用不同的库，或不同的配置参数），派生对应的测试基类并实现其中打开、查询等接口，即可快速实现新的测试用例。具体可以参见 `SingleThreadedTest`（基类）和 `WCDBSingleThreadedTest`、`FrameworkSingleThreadedTest`（派生测试类）。
+
 # Single-threaded Test
 
 测试单线程 DB 读写性能，有以下用例：
