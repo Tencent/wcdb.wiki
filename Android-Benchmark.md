@@ -31,7 +31,7 @@
   * (E): 加密
   * (W): WAL 模式
 
-### Nexus 5X Android 7.1.1 (arm64-v8a)
+### Nexus 5 Android 6.0.1 (armeabi-v7a)
 
 |             | Create | Insert Transaction | Insert Separated | Insert Rollback | Update One SQL | Update Transaction |
 |-------------|-------:|-------------------:|-----------------:|----------------:|---------------:|-------------------:|
