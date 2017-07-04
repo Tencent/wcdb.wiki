@@ -25,7 +25,9 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
 
   - **多线程高并发**：WCDB支持多线程读与读、读与写并发执行，写与写串行执行。
   - **批量写操作性能测试**：
+
     ![](assets/benchmark/baseline_batch_write.png)
+    
     更多关于WCDB的性能数据，请参考[benchmark][Benchmark-iOS]。
 
 - **完整**，WCDB覆盖了数据库相关各种场景的所需功能。
