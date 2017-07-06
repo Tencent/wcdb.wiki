@@ -30,6 +30,10 @@ API 文档
 * [iOS API](https://tencent.github.io/wcdb/references/ios/)
 * [Android API](https://tencent.github.io/wcdb/references/android/)
 
+## 常见问题
+
+* [常见问题解答][FAQ]
+
 [iOS-tutorial]: iOS-macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
 [iOS-tutorial-English]: iOS-macOS-Tutorial
 [Porting-FMDB-to-WCDB]: %e4%bb%8eFMDB%e8%bf%81%e7%a7%bb%e5%88%b0WCDB
@@ -39,4 +43,5 @@ API 文档
 [Monitor]: %e5%85%a8%e5%b1%80%e7%9b%91%e6%8e%a7%e4%b8%8e%e9%94%99%e8%af%af%e5%a4%84%e7%90%86
 [Benchmark-iOS]: %e6%80%a7%e8%83%bd%e6%95%b0%e6%8d%ae%e4%b8%8eBenchmark
 [Benchmark-iOS-English]: WCDB-iOS-benchmark
+[FAQ]: %e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98
 
