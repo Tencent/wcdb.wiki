@@ -43,27 +43,27 @@ The data in this document are the average of iOS benchmarks, and all data is rou
 
 The write and batch write performance of WCDB is  **28%** and **180%** better than FMDB, while the read peformance is **5%** inferior to FMDB.
 
-For read operations, SQLite is so fast that the packaging layer will cost more. FMDB only do the simplest package, while WCDB contains ORM, WINQ and other operations. So the instructions of WCDB will be more than FMDB, then resulting in slightly worse performance than FMDB. But WCDB also through some optimization means to reduce this gap. For example, through the IMP call to call the function, part of the operation No-ARC and so on.
+As for read operations, SQLite is so fast that the packaging layer will cost more. FMDB only do the simplest package, while WCDB contains ORM, WINQ and other operations. So the instructions of WCDB will be more than FMDB, then resulting in slightly worse performance than FMDB. But WCDB also do a lot of optimization to reduce this gap. For example, WCDB calls the function using IMP, use No-ARC for part of the operations and so on.
 
-As for write operation, WCDB also do a lot of targeted optimization. For example, when the checkpoint operation is triggered in the WAL mode, it will not execute immediately. Instead, it will be done by a checkpoint thread, which reduces the time-consuming operation of a single operation.
+As for write operations, WCDB also do a lot of targeted optimization. For example, when the checkpoint operation is triggered in the WAL mode, it will not execute immediately. Instead, it will be done by a checkpoint thread, which reduces the time-consuming operation of a single operation.
 
 ## 2. Multithread
 
 #### 2.1 Multithread Read-Read
 
-**Multi-threaded Read-Read Performance Test **: This test will start two threads at the same time and both of them extract all the data from database into objects.
+**Multi-threaded Read-Read Performance Test**: This test will start two threads at the same time and both of them extract all the data from database into objects.
 
 ![](assets/benchmark/multithread_read_read.png)
 
 #### 2.2 Multithread Read-Write
 
-**Multi-threaded Read-Write Performance Test **: This test will start two threads at the same time. One of them extract all the data from database into objects and the other batch inserts the objects' data into database.
+**Multi-threaded Read-Write Performance Test**: This test will start two threads at the same time. One of them extract all the data from database into objects and the other batch inserts the objects' data into database.
 
 ![](assets/benchmark/multithread_read_write.png)
 
 #### 2.3 Multithread Write-Write
 
-**Multi-threaded Write-Write Performance Test **: This test will start two threads at the same time and both of them batch inserts objects' data into database.
+**Multi-threaded Write-Write Performance Test**: This test will start two threads at the same time and both of them batch inserts objects' data into database.
 
 ![](assets/benchmark/multithread_write_write.png)
 
