@@ -68,10 +68,9 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
      - `cd wcdb`
      - `git submodule update --init sqlcipher ` 
   2. 将`WCDB.xcodeproj`添加到你的工程中.
-  3. 在你的项目工程配置的`Build Phases`->`Target Dependencies`和`Build Phases`->`Linked Binary and Libraries`中添加`WCDB.framework`。
-  4. 在你的项目工程配置的`General`->`Enbedded Binaries`中添加`WCDB.framework`。
-  5. 在你的代码文件头引入头文件`#import <WCDB/WCDB.h>`。
-  6. **由于WCDB是基于Objective-C++，因此需要将引用WCDB的源文件后缀`.m`改为`.mm`**。
+  3. 在你的项目工程配置的`General`->`Enbedded Binaries`中添加`WCDB.framework`。**注意这里有两个WCDB.framework，要选择动态库那个。选完后可在`Build Phases`->`Target Dependencies`中确认，若为`WCDB`则正确，而`WCDB iOS Static`则是静态库使用的。**
+  4. 在你的代码文件头引入头文件`#import <WCDB/WCDB.h>`。
+  5. **由于WCDB是基于Objective-C++，因此需要将引用WCDB的源文件后缀`.m`改为`.mm`**。
 * **通过静态库安装：**
   1. 获取WCDB源码，并更新sqlcipher的submodule。
      * `git clone https://github.com/Tencent/wcdb.git`
