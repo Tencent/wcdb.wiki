@@ -244,20 +244,27 @@ WCDB提供了对错误和性能的全局监控，可用于调试错误和性能�
 
 ```objective-c
 //Error Monitor
-[WCTStatictics SetGlobalErrorReport:^(WCTError *error) {
+[WCTStatistics SetGlobalErrorReport:^(WCTError *error) {
 	NSLog(@"[WCDB]%@", error);
 }];
 ```
 
 ```objective-c
 //Performance Monitor
-[WCTStatictics SetGlobalTrace:^(WCTTag tag, NSDictionary<NSString *, NSNumber *> *sqls, NSInteger cost) {
+[WCTStatistics SetGlobalPerformanceTrace:^(WCTTag tag, NSDictionary<NSString *, NSNumber *> *sqls, NSInteger cost) {
 	NSLog(@"Database with tag:%d", tag);
 	NSLog(@"Run :");
 	[sqls enumerateKeysAndObjectsUsingBlock:^(NSString *sqls, NSNumber *count, BOOL *) {
 		NSLog(@"SQL %@ %@ times", sqls, count);
 	}];
 	NSLog(@"Total cost %lld nanoseconds", cost);
+}];
+```
+
+```objective-c
+//SQL Execution Monitor
+[WCTStatistics SetGlobalSQLTrace:^(NSString *sql) {
+	NSLog(@"SQL: %@", sql);
 }];
 ```
 
