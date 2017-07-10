@@ -4,7 +4,7 @@
 
 # 基础类
 
-WCDB提供了三个基础类进行数据库操作：`WCTDatabase`、`WCTTable`、`WCTTransaction`。
+WCDB提供了三个基础类进行数据库操作：`WCTDatabase`、`WCTTable`、`WCTTransaction`。它们的接口都是线程安全的。
 
 ## WCTDatabase
 
