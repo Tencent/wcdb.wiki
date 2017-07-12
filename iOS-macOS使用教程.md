@@ -177,6 +177,8 @@ WINQ（**W**CDB **In**tegrated **Q**uery，音'wink'），是将自然查询�
 
 而WINQ将查询语言集成到了C++中，可以通过类似函数调用的方式来写SQL查询。借用IDE的代码提示和编译器的语法检查，达到易用、纠错的效果。
 
+### 字段映射与运算符
+
 对于一个已绑定ORM的类，可以通过`className.propertyName`的方式，获得数据库内字段的映射，以此书写SQL的条件、排序、过滤等等所有语句。如下是几个例子：
 
 ```objective-c
@@ -224,7 +226,59 @@ WINQ的接口包括但不限于：
 - 聚合函数：AVG、COUNT、MAX、MIN、SUM等
 - ...
 
-凡是SQLite支持的语法规则，WINQ基本都有其对应的接口。且接口名称与SQLite的语法规则基本保持一致。使用上接近于C函数调用。**对于熟悉SQL的开发者，无须特别学习即可立刻上手使用。**
+凡是SQLite支持的语法规则，WINQ基本都有其对应的接口。且接口名称与SQLite的语法规则基本保持一致。
+
+### 字段组合
+
+多个字段映射可通过大括号`{}`进行组合，如：
+
+```objective-c
+/*
+ SELECT localID, content
+ FROM message
+ */
+[database getAllObjectsOnResults:{Message.localID, Message.content}
+ 					   fromTable:@"message"];
+```
+
+```objective-c
+/*
+ SELECT *
+ FROM message
+ ORDER BY createTime ASC, localID DESC
+ */
+[database getObjectsOfClass:Message.class 
+				  fromTable:@"message" 
+				    orderBy:{Message.createTime.order(WCTOrderedAscending),  Message.localID.order(WCTOrderedDescending)}];
+```
+
+### AllProperties
+
+在上述的组合中，大括号`{}`的语法实质是C++中列表`std::list`的隐式初始化。而`className.AllProperties`则用于获取类定义的所有字段映射，如：
+
+```objective-c
+/*
+ SELECT localID, content, createTime, modifiedTime
+ FROM message
+*/
+[database getAllObjectsOnResults:Message.AllProperties
+ 					   fromTable:@"message"];
+```
+
+### AnyProperty
+
+`className.AnyProperty`用于指代SQL中的`*`，如：
+
+```objective-c
+/*
+ SELECT count(*)
+ FROM message
+ */
+ [database getOneValueOnResult:Message.AnyProperty.count()
+	  			  	 fromTable:@"message"];
+```
+
+WINQ的使用上接近于C函数调用。**对于熟悉SQL的开发者，无须特别学习即可立刻上手使用。**
 
 **更多WINQ的具体实现，请参考：[WINQ原理][WINQ]。**
 
