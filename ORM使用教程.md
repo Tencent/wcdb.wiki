@@ -26,6 +26,9 @@ WCDB使用内置的宏来连接类、属性与表、字段。共有三类宏，�
 * `WCDB_INDEX(className, indexSubfixName, propertyName)`是最简单的用法，它直接定义某个字段为索引。同时，WCDB会将`tableName`+`indexSubfixName`作为该索引的名称。
 * `WCDB_INDEX_ASC(className, indexSubfixName, propertyName)`定义索引为升序。
 * `WCDB_INDEX_DESC(className, indexSubfixName, propertyName)`定义索引为降序。
+* `WCDB_UNIQUE_INDEX(className, indexSubfixName, propertyName)`定义唯一索引。
+* `WCDB_UNIQUE_INDEX_ASC(className, indexSubfixName, propertyName)`定义唯一索引为升序。
+* `WCDB_UNIQUE_INDEX_DESC(className, indexSubfixName, propertyName)`定义唯一索引为降序。
 
 ### 多字段索引
 
