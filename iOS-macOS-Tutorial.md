@@ -177,6 +177,8 @@ In the tranditional way, developers usually stitch the sql string manually, whic
 
 Since query language is intgrated into WCDB as C++ funcation, developers can run SQL likes calling a funcation. With the code prompt of IDE and syntax check of compiler, this procedure can be much more easy.
 
+### Mapping to column and operator
+
 For a class with ORM binding, developers can get the mapping to column through `className.propertyName` . So that they can write the condition, order, filter SQL using this.
 
 ```objective-c
@@ -221,6 +223,56 @@ The syntax of WINQ include  include but are not limited to the following:
 - String match: LIKE, GLOB, MATCH, REGEXP, etc
 - Aggregate Functions: AVG, COUNT, MAX, MIN, SUM, etc
 - ...
+
+### Column combination
+
+Multiple columns can be combined by curly braces`{}`。
+
+```objective-c
+/*
+ SELECT localID, content
+ FROM message
+ */
+[database getAllObjectsOnResults:{Message.localID, Message.content}
+ 					   fromTable:@"message"];
+```
+
+```objective-c
+/*
+ SELECT *
+ FROM message
+ ORDER BY createTime ASC, localID DESC
+ */
+[database getObjectsOfClass:Message.class 
+				  fromTable:@"message" 
+				    orderBy:{Message.createTime.order(WCTOrderedAscending),  Message.localID.order(WCTOrderedDescending)}];
+```
+
+### AllProperties
+
+In the above combination, the syntax of curly braces `{}` is the implicit initialization of `std::list` in C ++. And `className.AllProperties` is used to get the list of all field mappings defined by the class.
+
+```objective-c
+/*
+ SELECT localID, content, createTime, modifiedTime
+ FROM message
+*/
+[database getAllObjectsOnResults:Message.AllProperties
+ 					   fromTable:@"message"];
+```
+
+### AnyProperty
+
+`ClassName.AnyProperty` is the mapping of `*`  in SQL.
+
+```objective-c
+/*
+ SELECT count(*)
+ FROM message
+ */
+ [database getOneValueOnResult:Message.AnyProperty.count()
+	  			  	 fromTable:@"message"];
+```
 
 WINQ contains almost all the SQL syntax of SQLite. Since the name of WINQ interface is simlilar to SQL syntax, **developers who are familiar with SQL can use WINQ without learning**.
 

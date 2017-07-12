@@ -254,7 +254,7 @@ WINQ的接口包括但不限于：
 
 ### AllProperties
 
-在上述的组合中，大括号`{}`的语法实质是C++中列表`std::list`的隐式初始化。而`className.AllProperties`则用于获取类定义的所有字段映射，如：
+在上述的组合中，大括号`{}`的语法实质是C++中列表`std::list`的隐式初始化。而`className.AllProperties`则用于获取类定义的所有字段映射的列表，如：
 
 ```objective-c
 /*
