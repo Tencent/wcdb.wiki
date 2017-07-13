@@ -302,12 +302,31 @@ WCDB封装了常用的增删查改操作，但不可能覆盖所有SQL的用法�
 
 ```objective-c
 //run unwrapped SQL
+//PRAGMA case_sensitive_like=1
 [database exec:WCDB::StatementPragma().pragma(WCDB::Pragma::CaseSensitiveLike, true)];
 
 //get value from unwrapped SQL
+//PRAGMA case_sensitive
 WCTStatement *statement = [database prepare:WCDB::StatementPragma().pragma(WCDB::Pragma::CacheSize)];
 if (statement && statement.step) {
     NSLog(@"Cache size %@", [statement getValueAtIndex:0]);
+}
+
+//complex statement
+//EXPLAIN CREATE TABLE message(localID INTEGER PRIMARY KEY ASC, content TEXT);
+NSLog(@"Explain:");
+WCDB::ColumnDef localIDColumnDef(WCDB::Column("localID"), WCDB::ColumnType::Integer32);
+localIDColumnDef.makePrimary(WCDB::OrderTerm::ASC);
+WCDB::ColumnDef contentColumnDef(WCDB::Column("content"), WCDB::ColumnType::Text);
+WCDB::ColumnDefList columnDefList = {localIDColumnDef, contentColumnDef};
+WCDB::StatementCreateTable statementCreate = WCDB::StatementCreateTable().create("message", columnDefList);
+WCTStatement *statementExplain = [database prepare:WCDB::StatementExplain().explain(statementCreate)];
+if (statementExplain && [statementExplain step]) {
+    for (int i = 0; i < [statementExplain getCount]; ++i) {
+        NSString *columnName = [statementExplain getNameAtIndex:i];
+        WCTValue *value = [statementExplain getValueAtIndex:i];
+        NSLog(@"%@:%@", columnName, value);
+    }
 }
 ```
 
