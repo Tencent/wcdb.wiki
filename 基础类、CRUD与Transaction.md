@@ -125,7 +125,7 @@ WCDB提供了删除数据库、移动数据库、获取数据库占用空间和�
 
 ## WCTTable
 
-`WCTDatabase`表示一个表。它等价于预设了`class`和`tableName`的`WCTDatabase`，仅可以进行数据的增删查改等。
+`WCTTable`表示一个表。它等价于预设了`class`和`tableName`的`WCTDatabase`，仅可以进行数据的增删查改等。
 
 ```objective-c
 WCTTable* table = [database getTableOfName:tableName
