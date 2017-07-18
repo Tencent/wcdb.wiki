@@ -4,11 +4,37 @@
 
 # 为什么要迁移到WCDB？
 
-WCDB依托于微信上亿用户的场景，解决了许多在开发和线上遇到的共性问题。
+WCDB依托于微信上亿用户的实际场景，解决了许多在开发和线上遇到的共性问题，在性能、易用性、功能完整性以及兼容性上都有较好的表现。并且，**开发者可以平滑地从FMDB升级到WCDB。**
 
-## 更易用
+## 高效
 
-WCDB通过WINQ和ORM，使得从拼接SQL、获取数据、拼装Object的整个过程，只需要一行代码即可完成。
+WCDB在并发、ORM以及SQLite源码都做了许多针对性的优化，使得在写入、多线程并发、初始化等方面比FMDB有**30%-280%的性能提升**。
+
+#### 读操作性能对比
+
+![](assets/benchmark/baseline_read.png)
+
+#### 写操作性能对比
+
+![](assets/benchmark/baseline_write.png)
+
+#### 批量写操作性能对比
+
+![](assets/benchmark/baseline_batch_write.png)
+
+#### 多线程读写操作性能对比
+
+![](assets/benchmark/multithread_read_write.png)
+
+#### 初始化性能对比
+
+![](assets/benchmark/initialization.png)
+
+更多benchmark的数据和测试代码，请参考：[性能数据与Benchmark][Benchmark]。
+
+## 易用
+
+WCDB通过WINQ和ORM，使得从拼接SQL、获取数据、拼装Object的整个过程，**只需要一行代码即可完成**。
 
 ```objective-c
 /*
@@ -33,33 +59,7 @@ while ([resultSet next]) {
 NSArray<Message *> *messages = [wcdb getAllObjectsOfClass:Message.class fromTable:@"message"];
 ```
 
-## 更高效
-
-WCDB在并发、ORM以及SQLite源码都做了许多针对性的优化，使得在写入、多线程并发、初始化等方面有更好的性能表现。
-
-#### 读操作性能对比
-
-![](assets/benchmark/baseline_read.png)
-
-#### 写操作性能对比
-
-![](assets/benchmark/baseline_write.png)
-
-#### 批量写操作性能对比
-
-![](assets/benchmark/baseline_batch_write.png)
-
-#### 多线程读写操作性能对比
-
-![](assets/benchmark/multithread_read_write.png)
-
-#### 初始化性能对比
-
-![](assets/benchmark/initialization.png)
-
-更多benchmark的数据和测试代码，请参考：[性能数据与Benchmark][Benchmark]。
-
-## 更完整
+## 完整
 
 WCDB基于微信的真实场景，对数据库的常见需求都提供了对应的解决方案，包括：
 
@@ -136,7 +136,7 @@ FMDB不支持ORM，而WCDB可以通过绑定类与表绑定起来，从而大幅
 
 ```objective-c
 FMDatabase* fmdb = [[FMDatabase alloc] initWithPath:path];
-[fmdb executeUpdate:@"CREATE TABLE message(localID INTEGER PRIMARY KEY AUTOINCREMENT, content TEXT, createTime INTEGER, modifiedTime INTEGER)"];
+[fmdb executeUpdate:@"CREATE TABLE message(localID INTEGER PRIMARY KEY AUTOINCREMENT, content TEXT, createTime INTEGER, db_modifiedTime INTEGER)"];
 [fmdb executeUpdate:@"CREATE INDEX message_index ON message(createTime)"];
 ```
 
@@ -149,12 +149,12 @@ FMDatabase* fmdb = [[FMDatabase alloc] initWithPath:path];
 @property int localID;
 @property(retain) NSString *content;
 @property(retain) NSDate *createTime;
-@property(retain) NSDate *changedTime;
+@property(retain) NSDate *modifiedTime;
 
 WCDB_PROPERTY(localID)
 WCDB_PROPERTY(content)
 WCDB_PROPERTY(createTime)
-WCDB_PROPERTY(changedTime)
+WCDB_PROPERTY(modifiedTime)
 
 @end
 
@@ -165,7 +165,7 @@ WCDB_IMPLEMENTATION(Message)
 WCDB_SYNTHESIZE(Message, localID)
 WCDB_SYNTHESIZE(Message, content)
 WCDB_SYNTHESIZE(Message, createTime)
-WCDB_SYNTHESIZE_COLUMN(Message, changedTime, "modifiedTime")
+WCDB_SYNTHESIZE_COLUMN(Message, modifiedTime, "db_modifiedTime")
 
 WCDB_PRIMARY_AUTO_INCREMENT(Message, localID)
 WCDB_INDEX(Message, "_index", createTime)
@@ -178,6 +178,7 @@ WCDB_INDEX(Message, "_index", createTime)
 - `WCDB_IMPLEMENTATION(className)`用于定义进行绑定的类
 - `WCDB_PROPERTY(propertyName)`和`WCDB_SYNTHESIZE(className, propertyName)`用于声明和定义字段。
 - `WCDB_SYNTHESIZE(className, propertyName)`默认使用属性名作为数据库表的字段名。对于属性名与字段名不同的情况，可以使用`WCDB_SYNTHESIZE_COLUMN(className, propertyName, columnName)`进行映射。
+  - **对于在FMDB已经创建的表，若属性名与字段名不同，则可以用`WCDB_SYNTHESIZE_COLUMN`宏进行映射，如例子中的db_modifiedTime字段**
 - `WCDB_PRIMARY_AUTO_INCREMENT(className, propertyName)`用于定义主键且自增。
 - `WCDB_INDEX(className, indexNameSubfix, propertyName)`用于定义索引。
 
@@ -207,13 +208,13 @@ WCTDatabase* wcdb = [[WCTDatabase alloc] initWithPath:path];
 @property int localID;
 @property(assign) const char *newContent;
 //@property(retain) NSDate *createTime;
-@property(retain) NSDate *changedTime;
+@property(retain) NSDate *modifiedTime;
 @property(retain) NSDate *newProperty;
 
 WCDB_PROPERTY(localID)
 WCDB_PROPERTY(newContent)
 //WCDB_PROPERTY(createTime)
-WCDB_PROPERTY(changedTime)
+WCDB_PROPERTY(modifiedTime)
 WCDB_PROPERTY(newProperty)
 
 @end
@@ -225,12 +226,12 @@ WCDB_IMPLEMENTATION(Message)
 WCDB_SYNTHESIZE(Message, localID)
 WCDB_SYNTHESIZE_COLUMN(Message, newContent, "content")
 //WCDB_SYNTHESIZE(Message, createTime)
-WCDB_SYNTHESIZE_COLUMN(Message, changedTime, "modifiedTime")
+WCDB_SYNTHESIZE_COLUMN(Message, modifiedTime, "db_modifiedTime")
 WCDB_SYNTHESIZE(Message, newProperty)
 
 WCDB_PRIMARY_AUTO_INCREMENT(Message, localID)
 WCDB_INDEX(Message, "_index", createTime)
-WCDB_UNIQUE(Message, changedTime)
+WCDB_UNIQUE(Message, modifiedTime)
 WCDB_INDEX(Message, "_newIndex", newProperty)
 
 @end
@@ -259,7 +260,7 @@ WCTDatabase* db = [[WCTDatabase alloc] initWithPath:path];
 
 #### 增加约束
 
-如例子中的`WCDB_UNIQUE(Message, changedTime)`，新的约束只需直接在ORM中添加，并再次调用`createTableAndIndexesOfName:withClass:`。
+如例子中的`WCDB_UNIQUE(Message, modifiedTime)`，新的约束只需直接在ORM中添加，并再次调用`createTableAndIndexesOfName:withClass:`。
 
 #### 增加索引
 
