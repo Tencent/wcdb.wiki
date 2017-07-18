@@ -92,6 +92,7 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
 - 文档请参考[wiki][wcdb-wiki]. 
 - 接口请参考[API reference][API-reference]
 - 性能数据请参考[Benchmark][Benchmark-iOS]
+- 如果你熟悉FMDB，并期望迁移到WCDB，我们提供了一份专门的迁移教程。请参考[从FMDB迁移到WCDB][Porting-FMDB-to-WCDB]
 
 # WCDB for Android
 
@@ -159,3 +160,4 @@ API 文档请参看 [这里][wcdb-docs-android] （英文）。
 [wcdb-wiki]: https://github.com/Tencent/wcdb/wiki
 [API-reference]: https://tencent.github.io/wcdb/references/ios/index.html
 [Benchmark-iOS]: %e6%80%a7%e8%83%bd%e6%95%b0%e6%8d%ae%e4%b8%8eBenchmark
+[Porting-FMDB-to-WCDB]: %e4%bb%8eFMDB%e8%bf%81%e7%a7%bb%e5%88%b0WCDB
