@@ -2,12 +2,6 @@
 
 在阅读本教程前，建议先阅读[README][README]和[基础教程][iOS-tutorial]。
 
-本教程分为三部分：
-
-1. 为什么要迁移到WCDB？
-2. WCDB与FMDB的接口、功能对比
-3. 迁移示例
-
 # 为什么要迁移到WCDB？
 
 WCDB依托于微信上亿用户的场景，解决了许多在开发和线上遇到的共性问题。
@@ -76,13 +70,15 @@ WCDB基于微信的真实场景，对数据库的常见需求都提供了对应�
 * 加密
 * ...
 
-# WCDB与FMDB的接口功能对比
+# 对比与迁移
 
-这部分介绍顺序参考自[FMDB的教程][FMDB-tutorial]，可对比阅读。
+## 安装
 
-WCDB内主要有三个类：`WCTDatabase`、`WCTTable`和`WCTTransaction`，分别用于数据库、表和事务操作，它们的接口类似。
+首先在工程的配置`Build Phases`->`Link Binary With Libraries`中，将FMDB以及SQLite的库移出工程。
 
-对于同一个路径的数据库，不同的`WCTDatabase`、`WCTTable`和`WCTTransaction`共享同一个WCDB核心。因此你可以创建任意个`WCTDatabase`、`WCTTable`或`WCTTransaction`对象进行调用。
+![](assets/migration/remove_lib.png)
+
+然后参考[安装教程][Installtion]选择适合方式链入WCDB的库。
 
 ## 创建数据库
 
@@ -100,13 +96,13 @@ NSString *path = [NSTemporaryDirectory() stringByAppendingPathComponent:@"tmp.db
 WCTDatabase* wcdb = [[WCTDatabase alloc] initWithPath:path];
 ```
 
-WCDB暂不支持创建内存数据库。由于移动平台的磁盘介质大多为SSD，其性能不会比纯内存操作差太多。同时内存数据库会占用大量内存，从而导致FOOM。
+WCDB暂不支持创建内存数据库。由于移动平台的磁盘介质大多为SSD，其性能与纯内存操作差别不大。同时内存数据库会占用大量内存，从而导致FOOM。
 
 ## 打开数据库
 
 WCDB会在第一次访问数据库时，自动打开数据库，不需要开发者主动操作。
 
-同时，`canOpen`接口可用于测试数据库能否正常打开，`isOpened`接口可用于测试数据库是否已打开。
+`canOpen`接口可用于测试数据库能否正常打开，`isOpened`接口可用于测试数据库是否已打开。
 
 ```objective-c
 if (![wcdb canOpen]) {
@@ -118,71 +114,6 @@ if ([wcdb isOpened]) {
 }
 ```
 
-## 访问数据库
-
-开发者可以通过ORM绑定类字段，无需使用类似`intForColumnIndex:`的接口手动提取。关于ORM请参考：[ORM使用方法][ORM-tutorial]。
-
-开发者可以通过WINQ完成SQL，无需开发者拼接字符串。关于WINQ请参考：[WINQ使用方法][iOS-tutorial-WINQ]。
-
-在本教程下述的[迁移示例][Porting-sample]也会进一步举例说明。
-
-## 关闭数据库
-
-关闭数据库通常由两种场景：
-
-1. 数据库使用结束，回收对象。
-2. 数据库进行某些操作，需要临时关闭数据库。如移动、复制数据库文件。
-
-### 回收对象
-
-对于这种情况，开发者无需手动操作。WCDB会自动管理这个过程。对于某一路径的数据库，WCDB会在所有对其的引用释放时，自动关闭数据库，并回收资源。
-
-对于iOS平台，当内存不足时，WCDB会自动关闭空闲的SQLite连接，以节省内存。开发者也可以手动调用`[db purgeFreeHandles]`对清理单个数据库的空闲SQLite连接。或调用`[WCTDatabase PurgeFreeHandlesInAllDatabases]`清理所有数据库的空闲SQLite连接。
-
-### 手动关闭数据库
-
-无论是WCDB的多线程管理，还是FMDB的FMDatabasePool，都存在多线程关闭数据库的问题。
-
-即当一个线程希望关闭数据库时，另一个线程还在继续执行操作。
-
-而某些特殊的操作需要确保数据库完全关闭，例如移动、重命名、删除数据库等文件层面的操作。例如，若在A线程进行插入操作的执行中，B线程尝试复制数据库，则复制后的新数据库很可能是一个损坏的数据库。
-
-因此，WCDB提供了`close:`接口确保完全关闭数据库，并阻塞其他线程的访问。
-
-```objective-c
- [wcdb close:^(){
-    //do something on this closed database
- }];
-```
-
-## 事务
-
-开发者可以通过`runTransaction:`接口和`WCTTransaction`两种方式执行事务，请参考：[Transaction使用方法][iOS-tutorial-Transaction]
-
-在本教程下述的[迁移示例][Porting-sample]也会进一步举例说明。
-
-## 多重语句和批处理
-
-WCDB不支持多重语句。多个语句需拆分单独写。
-
-WCDB对于涉及批量操作的接口，都有内置的事务。如`createTableAndIndexesOfName:withClass:`和`insertObjects:into:`等，这类接口通常不止执行一条SQL，因此WCDB会自动嵌入事务，以提高性能。
-
-## 线程安全
-
-`WCTDatabase`、`WCTTable`和`WCTTransaction`的所有接口都是线程安全，并且支持并发的。
-
-WCDB的连接池会根据数据库访问所在的线程、是否处于事务、并发状态等，自动分发合适的SQLite连接进行操作，并在完成后回收以供下一次再利用。
-
-# 迁移示例
-
-## 安装
-
-首先在工程的配置`Build Phases`->`Link Binary With Libraries`中，将FMDB以及SQLite的库移出工程。
-
-![](assets/migration/remove_lib.png)
-
-然后参考[安装教程][Installtion]选择适合方式链入WCDB的库。
-
 ## 建表与ORM
 
 FMDB不支持ORM，而WCDB可以通过绑定类与表绑定起来，从而大幅度减少代码量。
@@ -191,7 +122,7 @@ FMDB不支持ORM，而WCDB可以通过绑定类与表绑定起来，从而大幅
 
 ```objective-c
 //Message.h
-@interface Message : NSObject <WCTTableCoding>
+@interface Message : NSObject
 
 @property int localID;
 @property(retain) NSString *content;
@@ -244,11 +175,11 @@ WCDB_INDEX(Message, "_index", createTime)
 
 其中：
 
-* `WCDB_IMPLEMENTATION(className)`用于定义进行绑定的类
-* `WCDB_PROPERTY(propertyName)`和`WCDB_SYNTHESIZE(className, propertyName)`用于声明和定义字段。
-* `WCDB_SYNTHESIZE(className, propertyName)`默认使用属性名作为数据库表的字段名。对于属性名与字段名不同的情况，可以使用`WCDB_SYNTHESIZE_COLUMN(className, propertyName, columnName)`进行映射。
-* `WCDB_PRIMARY_AUTO_INCREMENT(className, propertyName)`用于定义主键且自增。
-* `WCDB_INDEX(className, indexNameSubfix, propertyName)`用于定义索引。
+- `WCDB_IMPLEMENTATION(className)`用于定义进行绑定的类
+- `WCDB_PROPERTY(propertyName)`和`WCDB_SYNTHESIZE(className, propertyName)`用于声明和定义字段。
+- `WCDB_SYNTHESIZE(className, propertyName)`默认使用属性名作为数据库表的字段名。对于属性名与字段名不同的情况，可以使用`WCDB_SYNTHESIZE_COLUMN(className, propertyName, columnName)`进行映射。
+- `WCDB_PRIMARY_AUTO_INCREMENT(className, propertyName)`用于定义主键且自增。
+- `WCDB_INDEX(className, indexNameSubfix, propertyName)`用于定义索引。
 
 定义完成后，调用`createTableAndIndexesOfName:withClass:`即可完成创建。
 
@@ -263,7 +194,11 @@ WCTDatabase* wcdb = [[WCTDatabase alloc] initWithPath:path];
 
 ## 数据库升级
 
-`createTableAndIndexesOfName:withClass:`会根据ORM的定义，创建表或索引。当定义发生变化时，该接口也会对应的增加字段或索引。因此，该接口可用于数据库表的升级。
+`createTableAndIndexesOfName:withClass:`会根据ORM的定义，创建表或索引。
+
+当定义发生变化时，该接口也会对应的增加字段或索引。
+
+因此，该接口可用于数据库表的升级。
 
 ```objective-c
 //Message.h
@@ -318,7 +253,7 @@ WCTDatabase* db = [[WCTDatabase alloc] initWithPath:path];
 
 #### 修改字段
 
-如例子中的`newContent`字段，字段类型可以直接修改，但需要确保新类型与旧类型兼容。字段名称则需要通过`WCDB_SYNTHESIZE_COLUMN(className, proeprtyName, columnName)`重新映射到旧字段。
+如例子中的`newContent`字段，字段类型可以直接修改，但需要确保新类型与旧类型兼容；字段名称则需要通过`WCDB_SYNTHESIZE_COLUMN(className, proeprtyName, columnName)`重新映射到旧字段。
 
 **注：由于SQLite不支持修改字段名，因此该操作只是将新的属性映射到原来的字段名。**
 
@@ -330,7 +265,9 @@ WCTDatabase* db = [[WCTDatabase alloc] initWithPath:path];
 
 如例子中的`WCDB_INDEX(Message, "_newIndex", newProperty)`，新的索引只需直接在ORM添加，并再次调用`createTableAndIndexesOfName:withClass:`。
 
-## 改写增删查改语句
+## 访问数据库
+
+得益于ORM的定义，开发者无需使用类似`intForColumnIndex:`的接口手动组装Object。以下是增删查改的代码示例。
 
 #### 查询
 
@@ -393,45 +330,28 @@ NSArray<Message *> *messages = [wcdb getAllObjectsOfClass:Message.class fromTabl
 [wcdb deleteAllObjects];
 ```
 
-## WINQ和字段映射
+## 条件语句
 
-WCDB通过WINQ减轻了拼装SQL的繁琐，并提供一系列优化和反注入等特性。
+WCDB通过WINQ完成条件语句，以减轻了拼装SQL的繁琐，并提供一系列优化和反注入等特性。
+
+### WINQ和字段映射
 
 对于已定义ORM的类，通过`className.propertyName`获取数据库字段的映射。
 
 以下是SQL和WINQ之间转换的一些例子。
 
-#### 排序
+| 类型         | SQL示例                                    | WINQ示例                                   |
+| ---------- | ---------------------------------------- | ---------------------------------------- |
+| 排序         | `ORDER BY localID ASC`                   | `Message.localID.order(WCTOrderedAscending)` |
+| 多字段排序      | `ORDER BY localID ASC, content DESC`     | `{Message.localID.order(WCTOrderedAscending), Message.content.order(WCTOrderedDescending)}` |
+| 聚合函数       | `MAX(localID)`                           | `Message.localID.max()`                  |
+| 条件语句       | `localID==2 AND content IS NOT NULL`     | `Message.localID==2&&Message.content.isNotNull()` |
+| 多个字段组合     | `localID, content`                       | `{Message.localID, Message.content}`     |
+| `*`        | `COUNT(*)`                               | `Message.AnyProperty.count()`            |
+| 所有ORM定义的字段 | `(localID, content, createTime, modifiedTime)` | `Message.AllProperties`                  |
+| 指定table    | `myTable.localID`                        | `Message.localID.inTable("myTable")`     |
 
-`ORDER BY localID ASC` -> `Message.localID.order(WCTOrderedAscending)`
-
-`ORDER BY localID ASC, contentDESC` -> `{Message.localID.order(WCTOrderedAscending), Message.content.order(WCTOrderedDescending)}`
-
-#### 聚合函数
-
-`MAX(localID)` -> `Message.localID.max()`
-
-#### 条件语句
-
-`localID==2 AND content IS NOT NULL` -> `Message.localID==2&&Message.content.isNotNull()`
-
-#### 多个字段组合
-
-`localID, content` -> `{Message.localID, Message.content}`
-
-#### AnyProperty
-
-`AnyProperty`用于指定`*`
-
-`COUNT(*)` -> `Message.AnyProperty.count()`
-
-#### AllProperties
-
-`className.AllProperties`用于所有已定义的所有字段的组合
-
-`(localID, content, createTime, modifiedTime)` -> `Message.AllProperties`
-
-## 改写增删查改语句 2
+### 改写条件语句
 
 了解了WINQ，就可以完成更复杂的增删查改操作了。
 
@@ -516,7 +436,7 @@ WCDB的ObjC层接口封装了绝大部分场景下适用的增删查改语句。
 
 2. 获取字段映射。对于已经定义ORM的字段，可以通过`className.propertyName`获取，如：`Message.localID`。对于未定义ORM的字段，可以通过`WCDB::Column columnName("columnName")`创建，如 `WCDB::Column localID("localID")`。
 
-3. 根据`Statement`内的定义，按照与SQL同名的函数调用获得完整的WINQ语句。如例子中，其对应的WINQ语句为
+3. 根据`Statement`内的定义，按照**与SQL同名的函数**调用获得完整的WINQ语句。如例子中，其对应的WINQ语句为
 
    ```objective-c
    WCDB::ColumnDefList columnDefList = {WCTSampleORM.identifier.def(WCTColumnTypeInteger32, true)};
@@ -588,7 +508,7 @@ if (![wcdb commitTransaction]) {
 
 #### 便捷事务接口
 
-`runTransaction:`接口会在commit失败时自动rollback事务。开发者也可以在`BLOCK`结束返回`YES`或`NO`来commit或rollback事务，以此减少代码量。
+`runTransaction:`接口会在commit失败时自动rollback事务。开发者也可以在`BLOCK`结束时返回`YES`或`NO`来决定commit或rollback事务，以此减少代码量。
 
 ```objective-c
 [wcdb runTransaction:^BOOL{
@@ -597,9 +517,21 @@ if (![wcdb commitTransaction]) {
 }];
 ```
 
-## 多线程
+## 多重语句和批处理
 
-FMDB通过`FMDatabasePool`完成多线程任务，而对于WCDB，`WCTDatabase`、`WCTTable`和`WCTTransaction`的所有SQL操作接口都是线程安全，并且自动管理并发的。因此，开发者既不需要使用一个新的类来完成多线程任务，也不需要过多关注线程安全的问题。同时，还能获得更高的性能表现。
+WCDB不支持多重语句。多个语句需拆分单独写。
+
+WCDB对于涉及批量操作的接口，都有内置的事务。如`createTableAndIndexesOfName:withClass:`和`insertObjects:into:`等，这类接口通常不止执行一条SQL，因此WCDB会自动嵌入事务，以提高性能。
+
+## 线程安全与并发
+
+FMDB通过`FMDatabasePool`完成多线程任务。
+
+而对于WCDB，`WCTDatabase`、`WCTTable`和`WCTTransaction`的所有SQL操作接口都是线程安全，并且自动管理并发的。
+
+WCDB的连接池会根据数据库访问所在的线程、是否处于事务、并发状态等，自动分发合适的SQLite连接进行操作，并在完成后回收以供下一次再利用。
+
+因此，开发者既不需要使用一个新的类来完成多线程任务，也不需要过多关注线程安全的问题。同时，还能获得更高的性能表现。
 
 ```objective-c
 /*
@@ -651,7 +583,9 @@ dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0),
 
 在使用数据库时，通常会对其设置一些默认的配置，如`cache_size`、`journal_mode`等。
 
-FMDB通过`FMDatabasePoolDelegate`进行配置，但其只能在SQLite Handle创建时进行配置。对于已经产生的SQLite handle，很难再次更改配置。而WCDB可以随时灵活地对其变更。
+FMDB通过`FMDatabasePoolDelegate`进行配置，但其只能在SQLite Handle创建时进行配置。对于已经产生的SQLite handle，很难再次更改配置。
+
+而WCDB可以随时灵活地对其设置或变更。
 
 ```objective-c
 /*
@@ -670,6 +604,40 @@ FMDB通过`FMDatabasePoolDelegate`进行配置，但其只能在SQLite Handle创
 } forName:@"CacheSizeConfig"]'
 ```
 
+## 关闭数据库
+
+关闭数据库通常有两种场景：
+
+1. 数据库使用结束，回收对象。
+2. 数据库进行某些操作，需要临时关闭数据库。如移动、复制数据库文件。
+
+### 回收对象
+
+对于这种情况，开发者无需手动操作。WCDB会自动管理这个过程。对于某一路径的数据库，WCDB会在所有对其的引用释放时，自动关闭数据库，并回收资源。
+
+对于iOS平台，当内存不足时，WCDB会自动关闭空闲的SQLite连接，以节省内存。开发者也可以手动调用`[db purgeFreeHandles]`对清理单个数据库的空闲SQLite连接。或调用`[WCTDatabase PurgeFreeHandlesInAllDatabases]`清理所有数据库的空闲SQLite连接。
+
+### 手动关闭数据库
+
+无论是WCDB的多线程管理，还是FMDB的FMDatabasePool，都存在多线程关闭数据库的问题。
+
+即，当一个线程希望关闭数据库时，另一个线程还在继续执行操作。
+
+而某些特殊的操作需要确保数据库完全关闭，例如移动、重命名、删除数据库等文件层面的操作。
+
+例如，若在A线程进行插入操作的执行过程中，B线程尝试复制数据库，则复制后的新数据库很可能是一个损坏的数据库。
+
+因此，WCDB提供了`close:`接口确保完全关闭数据库，并阻塞其他线程的访问。
+
+```objective-c
+ [wcdb close:^(){
+    //do something on this closed database
+ }];
+```
+
+
+更多教程和示例代码，请参考WCDB的[wiki][]和[sample][Sample-code]
+
 [FMDB-tutorial]: https://github.com/ccgus/fmdb#usage
 [iOS-tutorial]: iOS-macOS-Tutorial
 [Issue]: https://github.com/Tencent/wcdb/issues
@@ -683,3 +651,5 @@ FMDB通过`FMDatabasePoolDelegate`进行配置，但其只能在SQLite Handle创
 [Installtion]: Home
 [sql-stmt]: http://www.sqlite.org/syntax/sql-stmt.html
 [Core-interface]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction#%e6%a0%b8%e5%bf%83%e5%b1%82%e6%8e%a5%e5%8f%a3
+[wiki]: https://github.com/Tencent/wcdb/wiki
+[Sample-code]: https://github.com/Tencent/wcdb/tree/master/apple/sample
