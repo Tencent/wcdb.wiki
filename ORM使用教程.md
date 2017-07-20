@@ -118,7 +118,7 @@ SQLite数据库的字段有整型、浮点数、字符串、二进制数据等�
 * `unarchiveWithWCTValue:`接口定义从数据库类型反序列化到类的转换方式。
 * `archivedWCTValue`接口定义从类序列化到数据库类型的转换方式。
 
-## 文件模版
+### WCTColumnCoding文件模版
 
 为了简化定义，WCDB提供了Xcode文件模版来创建类字段绑定。
 
@@ -129,10 +129,10 @@ SQLite数据库的字段有整型、浮点数、字符串、二进制数据等�
 
 2. 安装完成后重启Xcode，选择新建文件，滚到窗口底部，即可看到对应的文件模版。
 
-   ![](assets/ORM/file-template1.png)
+   ![](assets/ORM/file-template.png)
 
 3. 选择`WCTColumnCoding`
-   ![](assets/ORM/file-template2.png)
+   ![](assets/ORM/file-template-column-coding.png)
 
    * `Class`：需要进行字段绑定的类。
    * `Language`：WCDB支持绑定ObjC类和C++类，这里选择Objective-C
@@ -209,8 +209,6 @@ SQLite数据库的字段有整型、浮点数、字符串、二进制数据等�
 
 关于自定义类型的例子，请参考[sample_advance][sample_advance]。
 
-
-
 # 修改字段
 
 SQLite支持增加字段，但不支持删除、重命名字段。因此WCDB在修改字段方面的能力也有限。
@@ -251,13 +249,109 @@ WCDB_SYNTHESIZE(WCTSampleAddColumn, identifier)
 
 如果这些接口仍不满足你的需求，欢迎给我们[提 Issue ][issue]。
 
+## 隔离Objective-C++代码
+
+WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的源文件，都需要将其后缀`.m`改为`.mm`。为减少影响范围，可以通过Objective-C的category特性将其隔离，达到**只在model层使用Objective-C++编译，而不影响controller和view**。
+
+对于已有类`WCTSampleAdvance`，
+
+```objective-c
+@interface WCTSampleAdvance : NSObject
+
+@property(nonatomic, assign) int intValue;
+@property(nonatomic, retain) WCTSampleColumnCoding *columnCoding;
+
+@end
+```
+
+可以创建`WCTSampleAdvance (WCTTableCoding)`专门用于定义ORM。
+
+为简化定义代码，WCDB同样提供了文件模版
+
+### WCTTableCoding文件模版
+
+为了简化定义，WCDB同样提供了Xcode文件模版来创建`WCTTableCoding`的category。
+
+1. 首先需要安装文件模版。
+
+   - 安装脚本集成在WCDB的编译脚本中，只需编译一次WCDB，就会自动安装文件模版。
+   - 也可以手动运行`cd path-to-your-wcdb-dir/apple/xctemplate; make;`手动安装 [文件模版][File-template]。
+
+2. 安装完成后重启Xcode，选择新建文件，滚到窗口底部，即可看到对应的文件模版。
+
+   ![](assets/ORM/file-template.png)
+
+3. 选择`WCTTableCoding`
+   ![](assets/ORM/file-template-table-coding.png)
+   输入需要实现`WCTTableCoding`的类
+
+4. 这里以`WCTSampleAdvance`为例，Xcode会自动创建如下模版：
+
+   ```objective-c
+   #import "WCTSampleAdvance.h"
+   #import <WCDB/WCDB.h>
+
+   @interface WCTSampleAdvance (WCTTableCoding) <WCTTableCoding>
+
+   WCDB_PROPERTY(<#property1 #>)
+   WCDB_PROPERTY(<#property2 #>)
+   WCDB_PROPERTY(<#property3 #>)
+   WCDB_PROPERTY(<#property4 #>)
+   WCDB_PROPERTY(<#... #>)
+
+   @end
+   ```
+
+   ```objective-c
+   #import "WCTSampleAdvance+WCTTableCoding.h"
+
+   @implementation WCTSampleAdvance (WCTTableCoding)
+
+   WCDB_IMPLEMENTATION(WCTSampleAdvance)
+   WCDB_SYNTHESIZE(WCTSampleAdvance, <#property1 #>)
+   WCDB_SYNTHESIZE_COLUMN(WCTSampleAdvance, <#property2 #>, "<#column_name_in_database#>")
+   WCDB_SYNTHESIZE_DEFAULT(WCTSampleAdvance, <#property3 #>, <#default_value #>)
+   WCDB_SYNTHESIZE_COLUMN_DEFAULT(WCTSampleAdvance, <#property4 #>, "<#column_name_in_database#>", <#default_value #>)
+   WCDB_SYNTHESIZE(WCTSampleAdvance, <#... #>)
+
+   WCDB_PRIMARY_ASC_AUTO_INCREMENT(WCTSampleAdvance, <#primary_property #>)
+
+   WCDB_INDEX_DESC(TestTemplate, "<#index_subfix_name#>", <#index_property #>)
+
+   @end
+   ```
+
+5. 加上类的ORM实现即可。
+
+   ```objective-c
+   @interface WCTSampleAdvance (WCTTableCoding) <WCTTableCoding>
+
+   WCDB_PROPERTY(intValue)
+   WCDB_PROPERTY(columnCoding)
+
+   @end
+   ```
+
+   ```objective-c
+   @implementation WCTSampleAdvance (WCTTableCoding)
+
+   WCDB_IMPLEMENTATION(WCTSampleAdvance)
+   WCDB_SYNTHESIZE(WCTSampleAdvance, intValue)
+   WCDB_SYNTHESIZE(WCTSampleAdvance, columnCoding)
+
+   @end
+   ```
+
+此时，原来的`WCTSampleAdvance`类文件及其他引用的该文件都可以保持`.m`后缀。只需将少部分需要使用WCDB接口的文件的文件名后缀改为`.mm`即可。
+
+示例代码请参考：[WCTSampleAdvance][WCTSampleAdvance]和[WCTSampleNoObjectiveCpp][WCTSampleNoObjectiveCpp]
+
 # 其他注意事项
 
-1. 由于`WCDB_SYNTHESIZE(className, propertyName)`宏默认使用`propertyName`作为字段名，因此在修改propertyName后，会导致错误，需用`WCDB_SYNTHESIZE_COLUMN(className, newPropertyName, "oldPropertyName")`重新映射。
+1. 由于`WCDB_SYNTHESIZE(className, propertyName)`宏默认使用`propertyName`作为字段名，因此在修改`propertyName`后，会导致错误，需用`WCDB_SYNTHESIZE_COLUMN(className, newPropertyName, "oldPropertyName")`重新映射。
 
 2. **每个进行ORM的property，都必须实现getter/setter**。因为ORM会在初始化时通过objc-runtime获取property的getter/setter的`IMP` ，以此实现通过object存取数据库的特性。getter/setter不必须是公开的，也可以是私有接口。
 
-3. 基于4. ，不要在property的getter/setter内执行过于耗时的操作。同理，也不要在`init`函数内执行过于耗时的操作。
 
 
 
@@ -276,3 +370,5 @@ WCDB_SYNTHESIZE(WCTSampleAddColumn, identifier)
 [sample_advance]: https://github.com/Tencent/wcdb/blob/master/apple/sample/advance/sample_advance_main.mm
 [issue]: https://github.com/Tencent/wcdb/issues
 [Core]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction#%e6%a0%b8%e5%bf%83%e5%b1%82%e6%8e%a5%e5%8f%a3
+[WCTSampleAdvance]: https://github.com/Tencent/wcdb/blob/dev/apple/sample/advance/WCTSampleAdvance.h
+[WCTSampleNoObjectiveCpp]: https://github.com/Tencent/wcdb/blob/dev/apple/sample/advance/WCTSampleNoObjectiveCpp.h

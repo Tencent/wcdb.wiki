@@ -636,6 +636,104 @@ FMDB通过`FMDatabasePoolDelegate`进行配置，但其只能在SQLite Handle创
  }];
 ```
 
+## 隔离Objective-C++代码
+
+WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的源文件，都需要将其后缀`.m`改为`.mm`。为减少影响范围，可以通过Objective-C的category特性将其隔离，达到**只在model层使用Objective-C++编译，而不影响controller和view**。
+
+对于已有类`WCTSampleAdvance`，
+
+```objective-c
+@interface WCTSampleAdvance : NSObject
+
+@property(nonatomic, assign) int intValue;
+@property(nonatomic, retain) WCTSampleColumnCoding *columnCoding;
+
+@end
+```
+
+可以创建`WCTSampleAdvance (WCTTableCoding)`专门用于定义ORM。
+
+为简化定义代码，WCDB同样提供了文件模版
+
+### WCTTableCoding文件模版
+
+为了简化定义，WCDB同样提供了Xcode文件模版来创建`WCTTableCoding`的category。
+
+1. 首先需要安装文件模版。
+
+   - 安装脚本集成在WCDB的编译脚本中，只需编译一次WCDB，就会自动安装文件模版。
+   - 也可以手动运行`cd path-to-your-wcdb-dir/apple/xctemplate; make;`手动安装 [文件模版][File-template]。
+
+2. 安装完成后重启Xcode，选择新建文件，滚到窗口底部，即可看到对应的文件模版。
+
+   ![](assets/ORM/file-template.png)
+
+3. 选择`WCTTableCoding`
+   ![](assets/ORM/file-template-table-coding.png)
+   输入需要实现`WCTTableCoding`的类
+
+4. 这里以`WCTSampleAdvance`为例，Xcode会自动创建如下模版：
+
+   ```objective-c
+   #import "WCTSampleAdvance.h"
+   #import <WCDB/WCDB.h>
+
+   @interface WCTSampleAdvance (WCTTableCoding) <WCTTableCoding>
+
+   WCDB_PROPERTY(<#property1 #>)
+   WCDB_PROPERTY(<#property2 #>)
+   WCDB_PROPERTY(<#property3 #>)
+   WCDB_PROPERTY(<#property4 #>)
+   WCDB_PROPERTY(<#... #>)
+
+   @end
+   ```
+
+   ```objective-c
+   #import "WCTSampleAdvance+WCTTableCoding.h"
+
+   @implementation WCTSampleAdvance (WCTTableCoding)
+
+   WCDB_IMPLEMENTATION(WCTSampleAdvance)
+   WCDB_SYNTHESIZE(WCTSampleAdvance, <#property1 #>)
+   WCDB_SYNTHESIZE_COLUMN(WCTSampleAdvance, <#property2 #>, "<#column_name_in_database#>")
+   WCDB_SYNTHESIZE_DEFAULT(WCTSampleAdvance, <#property3 #>, <#default_value #>)
+   WCDB_SYNTHESIZE_COLUMN_DEFAULT(WCTSampleAdvance, <#property4 #>, "<#column_name_in_database#>", <#default_value #>)
+   WCDB_SYNTHESIZE(WCTSampleAdvance, <#... #>)
+
+   WCDB_PRIMARY_ASC_AUTO_INCREMENT(WCTSampleAdvance, <#primary_property #>)
+
+   WCDB_INDEX_DESC(TestTemplate, "<#index_subfix_name#>", <#index_property #>)
+
+   @end
+   ```
+
+5. 加上类的ORM实现即可。
+
+   ```objective-c
+   @interface WCTSampleAdvance (WCTTableCoding) <WCTTableCoding>
+
+   WCDB_PROPERTY(intValue)
+   WCDB_PROPERTY(columnCoding)
+
+   @end
+   ```
+
+   ```objective-c
+   @implementation WCTSampleAdvance (WCTTableCoding)
+
+   WCDB_IMPLEMENTATION(WCTSampleAdvance)
+   WCDB_SYNTHESIZE(WCTSampleAdvance, intValue)
+   WCDB_SYNTHESIZE(WCTSampleAdvance, columnCoding)
+
+   @end
+   ```
+
+此时，原来的`WCTSampleAdvance`类文件及其他引用的该文件都可以保持`.m`后缀。只需将少部分需要使用WCDB接口的文件的文件名后缀改为`.mm`即可。
+
+示例代码请参考：[WCTSampleAdvance][WCTSampleAdvance]和[WCTSampleNoObjectiveCpp
+
+
 
 更多教程和示例代码，请参考WCDB的[wiki][]和[sample][Sample-code]
 
