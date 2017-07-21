@@ -287,8 +287,6 @@ while ((message = [select nextObject])) {
 
 关于链式接口的例子，请参考[Sample-chaincall][Sample-chaincall]。
 
-链式接口不支持多线程调用，请参考TODO。
-
 ## 核心层接口
 
 WCDB封装了常用的增删查改操作，但不可能覆盖所有SQL的用法。因此核心层提供了执行为封装的SQL的能力。
@@ -328,6 +326,17 @@ if (statementExplain && [statementExplain step]) {
         NSLog(@"%@:%@", columnName, value);
     }
 }
+```
+
+### 调试SQL
+
+`[WCTStatistics SetGlobalSQLTrace:]`会监控所有执行的SQL，该接口可用于调试，确定SQL是否执行正确。
+
+```objective-c
+//SQL Execution Monitor
+[WCTStatistics SetGlobalSQLTrace:^(NSString *sql) {
+	NSLog(@"SQL: %@", sql);
+}];
 ```
 
 关于核心层接口的例子，请参考[Sample-core][Sample-core]。
