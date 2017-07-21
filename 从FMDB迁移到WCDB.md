@@ -38,9 +38,6 @@ WCDB通过WINQ和ORM，使得从拼接SQL、获取数据、拼装Object的整个
 
 ```objective-c
 /*
- SELECT * FROM message
- */
-/*
  FMDB Code
  */
 FMResultSet *resultSet = [fmdb executeQuery:@"SELECT * FROM message"];
@@ -53,6 +50,9 @@ while ([resultSet next]) {
     message.modifiedTime = [NSDate dateWithTimeIntervalSince1970:[resultSet doubleForColumnIndex:3]];
     [messages addObject:message];
 }
+```
+
+```objective-c
 /*
  WCDB Code
  */
@@ -286,6 +286,9 @@ while ([resultSet next]) {
     message.modifiedTime = [NSDate dateWithTimeIntervalSince1970:[resultSet doubleForColumnIndex:3]];
     [messages addObject:message];
 }
+```
+
+```objective-c
 /*
  WCDB Code
  */
@@ -299,6 +302,9 @@ NSArray<Message *> *messages = [wcdb getAllObjectsOfClass:Message.class fromTabl
  FMDB Code
  */
 [fmdb executeUpdate:@"INSERT INTO message VALUES(?, ?, ?, ?)", @(message.localID), message.content, @(message.createTime.timeIntervalSince1970), @(message.modifiedTime.timeIntervalSince1970)];
+```
+
+```objective-c
 /*
  WCDB Code
  */
@@ -312,6 +318,9 @@ NSArray<Message *> *messages = [wcdb getAllObjectsOfClass:Message.class fromTabl
  FMDB Code
  */
 [fmdb executeUpdate:@"UPDATE message SET modifiedTime=?", @(message.modifiedTime.timeIntervalSince1970)];
+```
+
+```objective-c
 /*
  WCDB Code
  */
@@ -325,6 +334,9 @@ NSArray<Message *> *messages = [wcdb getAllObjectsOfClass:Message.class fromTabl
  FMDB Code
  */
 [fmdb executeUpdate:@"DELETE FROM message"];
+```
+
+```objective-c
 /*
  WCDB Code
  */
@@ -370,6 +382,9 @@ while (resultSet && [resultSet next]) {
     message.createTime = [NSDate dateWithTimeIntervalSince1970:[resultSet doubleForColumnIndex:2]];
     [messages addObject:message];
 }
+```
+
+```objective-c
 /*
  WCDB Code
  */
@@ -385,6 +400,9 @@ NSArray *messages = [wcdb getObjectsOnResults:{Message.localID, Message.createTi
  FMDB Code
  */
 [fmdb executeUpdate:@"INSERT INTO message(localID, content) VALUES(?, ?)", nil, message.content];
+```
+
+```objective-c
 /*
  WCDB Code
  */
@@ -401,6 +419,9 @@ message.isAutoIncrement = YES;
  FMDB Code
  */
 [fmdb executeUpdate:@"UPDATE message SET modifiedTime=? WHERE localID==?", @([NSDate date].timeIntervalSince1970), @(1)];
+```
+
+```objective-c
 /*
  WCDB Code
  */
@@ -417,6 +438,9 @@ message.isAutoIncrement = YES;
  FMDB Code
  */
 [fmdb executeUpdate:@"DELETE FROM message WHERE localID>0 AND content IS NULL LIMIT ?", @(1)];
+```
+
+```objective-c
 /*
  WCDB Code
  */
@@ -494,6 +518,9 @@ if (![fmdb commit]) {
     //failed
     [fmdb rollback];
 }
+```
+
+```objective-c
 /*
  WCDB Code
  */
@@ -566,6 +593,9 @@ dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0),
         }
     }];
 });
+```
+
+```objective-c
 /*
  WCDB Code
  */
@@ -597,6 +627,9 @@ FMDB通过`FMDatabasePoolDelegate`进行配置，但其只能在SQLite Handle创
     FMResultSet* resultSet = [database executeQuery:@"PRAGMA cache_size=-2000"];
 	[result next];
 }
+```
+
+```objective-c
 /*
  WCDB Code
  */
