@@ -643,11 +643,20 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
 对于已有类`WCTSampleAdvance`，
 
 ```objective-c
+//WCTSampleAdvance.h
+#import <Foundation/Foundation.h>
+#import "WCTSampleColumnCoding.h"
+
 @interface WCTSampleAdvance : NSObject
 
 @property(nonatomic, assign) int intValue;
 @property(nonatomic, retain) WCTSampleColumnCoding *columnCoding;
 
+@end
+  
+//WCTSampleAdvance.mm
+@implementation WCTSampleAdvance
+  
 @end
 ```
 
@@ -689,28 +698,35 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
    @end
    ```
 
-   ```objective-c
-   #import "WCTSampleAdvance+WCTTableCoding.h"
-
-   @implementation WCTSampleAdvance (WCTTableCoding)
-
-   WCDB_IMPLEMENTATION(WCTSampleAdvance)
-   WCDB_SYNTHESIZE(WCTSampleAdvance, <#property1 #>)
-   WCDB_SYNTHESIZE_COLUMN(WCTSampleAdvance, <#property2 #>, "<#column_name_in_database#>")
-   WCDB_SYNTHESIZE_DEFAULT(WCTSampleAdvance, <#property3 #>, <#default_value #>)
-   WCDB_SYNTHESIZE_COLUMN_DEFAULT(WCTSampleAdvance, <#property4 #>, "<#column_name_in_database#>", <#default_value #>)
-   WCDB_SYNTHESIZE(WCTSampleAdvance, <#... #>)
-
-   WCDB_PRIMARY_ASC_AUTO_INCREMENT(WCTSampleAdvance, <#primary_property #>)
-
-   WCDB_INDEX_DESC(TestTemplate, "<#index_subfix_name#>", <#index_property #>)
-
-   @end
-   ```
-
 5. 加上类的ORM实现即可。
 
    ```objective-c
+   //WCTSampleAdvance.h
+   #import <Foundation/Foundation.h>
+   #import "WCTSampleColumnCoding.h"
+
+   @interface WCTSampleAdvance : NSObject
+
+   @property(nonatomic, assign) int intValue;
+   @property(nonatomic, retain) WCTSampleColumnCoding *columnCoding;
+
+   @end
+     
+   //WCTSampleAdvance.mm
+   @implementation WCTSampleAdvance
+     
+   WCDB_IMPLEMENTATION(WCTSampleAdvance)
+   WCDB_SYNTHESIZE(WCTSampleAdvance, intValue)
+   WCDB_SYNTHESIZE(WCTSampleAdvance, columnCoding)
+
+   WCDB_PRIMARY_ASC_AUTO_INCREMENT(WCTSampleAdvance, intValue)
+
+   @end
+     
+   //WCTSampleAdvance+WCTTableCoding.h
+   #import "WCTSampleAdvance.h"
+   #import <WCDB/WCDB.h>
+
    @interface WCTSampleAdvance (WCTTableCoding) <WCTTableCoding>
 
    WCDB_PROPERTY(intValue)
@@ -719,19 +735,9 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
    @end
    ```
 
-   ```objective-c
-   @implementation WCTSampleAdvance (WCTTableCoding)
+此时，原来的`WCTSampleAdvance.h`中不包含任何C++的代码。因此，其他文件对其引用时，不需要修改文件名后缀。只有Model层需要使用WCDB接口的类，才需要包含`WCTSampleAdvance+WCTTableCoding.h`，并修改文件名后缀为`.mm`。
 
-   WCDB_IMPLEMENTATION(WCTSampleAdvance)
-   WCDB_SYNTHESIZE(WCTSampleAdvance, intValue)
-   WCDB_SYNTHESIZE(WCTSampleAdvance, columnCoding)
-
-   @end
-   ```
-
-此时，原来的`WCTSampleAdvance`类文件及其他引用的该文件都可以保持`.m`后缀。只需将少部分需要使用WCDB接口的文件的文件名后缀改为`.mm`即可。
-
-示例代码请参考：[WCTSampleAdvance][WCTSampleAdvance]和[WCTSampleNoObjectiveCpp
+示例代码请参考：[WCTSampleAdvance][WCTSampleAdvance]和[WCTSampleNoObjectiveCpp][WCTSampleNoObjectiveCpp]
 
 
 
@@ -752,3 +758,6 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
 [Core-interface]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction#%e6%a0%b8%e5%bf%83%e5%b1%82%e6%8e%a5%e5%8f%a3
 [wiki]: https://github.com/Tencent/wcdb/wiki
 [Sample-code]: https://github.com/Tencent/wcdb/tree/master/apple/sample
+[WCTSampleAdvance]: https://github.com/Tencent/wcdb/blob/dev/apple/sample/advance/WCTSampleAdvance.h
+[WCTSampleNoObjectiveCpp]: https://github.com/Tencent/wcdb/blob/dev/apple/sample/advance/WCTSampleNoObjectiveCpp.h
+[File-template]: https://github.com/Tencent/wcdb/blob/master/apple/xctemplate/Makefile
