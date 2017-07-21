@@ -262,11 +262,12 @@ WCDB对于增删改查操作，都提供了对应的类以实现链式调用
 - `WCTMultiSelect`
 
 ```objective-c
-WCTSelect *select = [database prepareSelectObjectsOfClass:Message.class
-                                                fromTable:@"message"];
-NSArray<Message *> *objects = [[[select where:Message.localID > 0] 
-                                	  orderBy:Message.createTime.order()] 
-                               			limit:10].allObjects;
+WCTSelect *select = [database prepareSelectObjectsOnResults:Message.localID.max()
+                                                  fromTable:@"message"];
+NSArray<Message *> *objects = [[[[select where:Message.localID > 0] 
+                               			groupBy:{Message.content}]
+                                	    orderBy:Message.createTime.order()] 
+                               		      limit:10].allObjects;
 ```
 
 `where`、`orderBy`、`limit`等接口的返回值均为`self`，因此可以通过链式调用，更自然更灵活的写出对应的查询。
