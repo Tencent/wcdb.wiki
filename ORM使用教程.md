@@ -294,7 +294,7 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
    ![](assets/ORM/file-template-table-coding.png)
    输入需要实现`WCTTableCoding`的类
 
-4. 这里以`WCTSampleAdvance`为例，Xcode会自动创建如下模版：
+4. 这里以`WCTSampleAdvance`为例，Xcode会自动创建`WCTSampleAdvance+WCTTableCoding.h`文件模版：
 
    ```objective-c
    #import "WCTSampleAdvance.h"
@@ -358,10 +358,6 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
 1. 由于`WCDB_SYNTHESIZE(className, propertyName)`宏默认使用`propertyName`作为字段名，因此在修改`propertyName`后，会导致错误，需用`WCDB_SYNTHESIZE_COLUMN(className, newPropertyName, "oldPropertyName")`重新映射。
 
 2. **每个进行ORM的property，都必须实现getter/setter**。因为ORM会在初始化时通过objc-runtime获取property的getter/setter的`IMP` ，以此实现通过object存取数据库的特性。getter/setter不必须是公开的，也可以是私有接口。
-
-
-
-
 
 
 [iOS-tutorial]: iOS+macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b

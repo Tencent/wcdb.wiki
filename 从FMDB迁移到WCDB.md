@@ -714,7 +714,7 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
    ![](assets/ORM/file-template-table-coding.png)
    输入需要实现`WCTTableCoding`的类
 
-4. 这里以`WCTSampleAdvance`为例，Xcode会自动创建如下模版：
+4. 这里以`WCTSampleAdvance`为例，Xcode会自动创建`WCTSampleAdvance+WCTTableCoding.h`文件模版：
 
    ```objective-c
    #import "WCTSampleAdvance.h"
