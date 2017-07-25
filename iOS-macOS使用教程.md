@@ -15,24 +15,20 @@ WCDB通过内建的宏实现ORM的功能。如下：
 
 ```objective-c
 //Message.h
-@interface Message : NSObject <WCTTableCoding>
+@interface Message : NSObject
 
 @property int localID;
 @property(retain) NSString *content;
 @property(retain) NSDate *createTime;
 @property(retain) NSDate *modifiedTime;
-@property(assign) int unused; //You can just define the properties you need
-
-WCDB_PROPERTY(localID)
-WCDB_PROPERTY(content)
-WCDB_PROPERTY(createTime)
-WCDB_PROPERTY(modifiedTime)
+@property(assign) int unused; //You can only define the properties you need
 
 @end
 ```
 
 ```objective-c
 //Message.mm
+#import "Message.h"
 @implementation Message
 
 WCDB_IMPLEMENTATION(Message)
@@ -48,9 +44,24 @@ WCDB_INDEX(Message, "_index", createTime)
 @end
 ```
 
+```objective-c
+//Message+WCTTableCoding.h
+#import "Message.h"
+#import <WCDB/WCDB.h>
+
+@interface Message (WCTTableCoding) <WCTTableCoding>
+
+WCDB_PROPERTY(localID)
+WCDB_PROPERTY(content)
+WCDB_PROPERTY(createTime)
+WCDB_PROPERTY(modifiedTime)
+
+@end
+```
+
 将一个已有的ObjC类进行ORM绑定的过程如下：
 
-* 在类文件头引用WCDB框架头文件`#import <WCDB/WCDB.h>`，并定义该类遵循`WCTTableCoding`协议。
+* 定义该类遵循`WCTTableCoding`协议。可以在类声明上定义，也可以通过[文件模版][WCTTableCoding-file-template]在category内定义。
 * 使用`WCDB_PROPERTY`宏在头文件声明需要绑定到数据库表的字段。
 * 使用`WCDB_IMPLEMENTATIO`宏在类文件定义绑定到数据库表的类。
 * 使用`WCDB_SYNTHESIZE`宏在类文件定义需要绑定到数据库表的字段。
@@ -362,3 +373,4 @@ dispatch_async(DISPATCH_QUEUE_PRIORITY_BACKGROUND, ^{
 [ORM]: ORM%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
 [Basic-CURD-transaction]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction
 [Monitor]: %e5%85%a8%e5%b1%80%e7%9b%91%e6%8e%a7%e4%b8%8e%e9%94%99%e8%af%af%e5%a4%84%e7%90%86
+[WCTTableCoding-file-template]: ORM%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b#WCTTableCoding%e6%96%87%e4%bb%b6%e6%a8%a1%e7%89%88
