@@ -57,7 +57,7 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
 * **通过cocoapods安装**：
   1. 先安装[Cocoapods](https://guides.cocoapods.org/using/getting-started.html)；
   2. 通过 `pod repo update` 更新WCDB的cocoapods版本。
-  3. 在Podfile对应的target中，添加`pod 'WCDB`，并执行`pod install`。
+  3. 在Podfile对应的target中，添加`pod 'WCDB'`，并执行`pod install`。
   4. 在项目中使用CocoaPods生成的`.xcworkspace`运行工程。
   5. 在你的代码文件头引入头文件`#import <WCDB/WCDB.h>`。
   6. **由于WCDB是基于Objective-C++，因此需要将引用WCDB的源文件后缀`.m`改为`.mm`**。
