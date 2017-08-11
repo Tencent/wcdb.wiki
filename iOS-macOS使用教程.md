@@ -346,7 +346,7 @@ NSData *backupPassword = [@"MyBackupPassword" dataUsingEncoding:NSASCIIStringEnc
 [database backupWithCipher:backupPassword];
 ```
 
-当检测到数据库损坏，即error
+当检测到数据库损坏，即`WCTError`的`type`为`WCTErrorTypeSQLite`，`code`为11或26（SQLITE_CORRUPT或SQLITE_NOTADB）时，可以进行修复。
 
 ```objective-c
 //Since recovering is a long time operation, you'd better call it in sub-thread.
