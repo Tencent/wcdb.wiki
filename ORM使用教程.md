@@ -76,28 +76,24 @@ WCDB_INDEX(WCTSampleORMIndex, "_multiIndexSubfix", multiIndexPart2)
 
 SQLite数据库的字段有整型、浮点数、字符串、二进制数据等五种类型。WCDB的ORM会自动识别property的类型，并映射到适合的数据库类型。其对应关系为：
 
-* 数据库类型与C类型的对应关系
-  * 整型
-    * 包括但不限于`int`、`unsigned`、`long`、`unsigned long`、`long long`、`unsigned long long`等所有基于整型的C基本类型
-    * `enum`及所有基于枚举型的C基本类型
-  * 浮点数
-    * 包括但不限于`float`、`double`、`long double`等所有基于浮点型的C基本类型
-  * 字符串
-    * `const char *`的C字符串类型
-* 数据库类型与Objective-C类型的对应关系
-  * 整型
-    * `NSDate`（保存其时间戳）
-  * 浮点数
-    * `NSNumber`
-  * 字符串
-    * `NSString`、`NSMutableString`
-  * 二进制
-    * `NSData`、`NSMutableData`
-    * `NSArray`、`NSMutableArray`
-    * `NSDictionary`、`NSMutableDictionary`
-    * `NSSet`、`NSMutableSet`
-    * `NSValue`
-    * `NSURL`
+| C类型                                      | 数据库类型       |
+| ---------------------------------------- | ----------- |
+| 整型（包括但不限于`int`、`unsigned`、`long`、`unsigned long`、`long long`、`unsigned long long`等所有基于整型的C基本类型） | 整型（INTEGER） |
+| 枚举型（`enum`及所有基于枚举型的C基本类型）                | 整型（INTEGER） |
+| 浮点数（包括但不限于`float`、`double`、`long double`等所有基于浮点型的C基本类型） | 浮点型（ REAL）  |
+| 字符串（`const char *`的C字符串类型）               | 字符串（ TEXT）  |
+
+| Objective-C类型                        | 数据库类型       |
+| ------------------------------------ | ----------- |
+| `NSDate`                             | 整型（INTEGER） |
+| `NSNumber`                           | 浮点型（ REAL）  |
+| `NSString`、`NSMutableString`         | 字符串（ TEXT）  |
+| `NSData`、`NSMutableData`             | 二进制（BLOB）   |
+| `NSArray`、`NSMutableArray`           | 二进制（BLOB）   |
+| `NSDictionary`、`NSMutableDictionary` | 二进制（BLOB）   |
+| `NSSet`、`NSMutableSet`               | 二进制（BLOB）   |
+| `NSValue`                            | 二进制（BLOB）   |
+| `NSURL`                              | 二进制（BLOB）   |
 
 ## 自定义类型
 
@@ -249,7 +245,7 @@ WCDB_SYNTHESIZE(WCTSampleAddColumn, identifier)
 
 如果这些接口仍不满足你的需求，欢迎给我们[提 Issue ][issue]。
 
-## 隔离Objective-C++代码
+## 隔离Cpp代码
 
 WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的源文件，都需要将其后缀`.m`改为`.mm`。为减少影响范围，可以通过Objective-C的category特性将其隔离，达到**只在model层使用Objective-C++编译，而不影响controller和view**。
 
