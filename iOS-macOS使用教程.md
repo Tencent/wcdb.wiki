@@ -125,9 +125,9 @@ BOOL result = [database deleteObjectsFromTable:@"message"
 //UPDATE message SET content="Hello, Wechat!";
 Message *message = [[Message alloc] init];
 message.content = @"Hello, Wechat!";
-BOOL result = [database updateTable:@"message"
-                       onProperties:Message.content
-                         withObject:message];
+BOOL result = [database updateRowsInTable:@"message"
+		                     onProperties:Message.content
+        		               withObject:message];
 ```
 
 ```objective-c
