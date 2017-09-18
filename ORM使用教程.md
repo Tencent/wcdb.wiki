@@ -83,17 +83,12 @@ SQLite数据库的字段有整型、浮点数、字符串、二进制数据等�
 | 浮点数（包括但不限于`float`、`double`、`long double`等所有基于浮点型的C基本类型） | 浮点型（ REAL）  |
 | 字符串（`const char *`的C字符串类型）               | 字符串（ TEXT）  |
 
-| Objective-C类型                        | 数据库类型       |
-| ------------------------------------ | ----------- |
-| `NSDate`                             | 整型（INTEGER） |
-| `NSNumber`                           | 浮点型（ REAL）  |
-| `NSString`、`NSMutableString`         | 字符串（ TEXT）  |
-| `NSData`、`NSMutableData`             | 二进制（BLOB）   |
-| `NSArray`、`NSMutableArray`           | 二进制（BLOB）   |
-| `NSDictionary`、`NSMutableDictionary` | 二进制（BLOB）   |
-| `NSSet`、`NSMutableSet`               | 二进制（BLOB）   |
-| `NSValue`                            | 二进制（BLOB）   |
-| `NSURL`                              | 二进制（BLOB）   |
+| Objective-C类型                   | 数据库类型       |
+| ------------------------------- | ----------- |
+| `NSDate`                        | 整型（INTEGER） |
+| `NSNumber`                      | 浮点型（ REAL）  |
+| `NSString`、`NSMutableString`    | 字符串（ TEXT）  |
+| 其他所有符合`NSCoding`协议的`NSObject`子类 | 二进制（BLOB）   |
 
 ## 自定义类型
 
