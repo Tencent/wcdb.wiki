@@ -1,3 +1,9 @@
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Tencent/wcdb/pulls)
+[![Release Version](https://img.shields.io/badge/release-1.0.4-brightgreen.svg)](https://github.com/Tencent/wcdb/releases)
+[![WeChat Approved iOS](https://img.shields.io/badge/Wechat_Approved_iOS-1.0.4-brightgreen.svg)](https://github.com/Tencent/wcdb/blob/master/README.md#wcdb-for-iosmacos)
+[![WeChat Approved Android](https://img.shields.io/badge/Wechat_Approved_Android-1.0.3-brightgreen.svg)](https://github.com/Tencent/wcdb/blob/master/README.md#wcdb-for-android)
+[![Platform](https://img.shields.io/badge/Platform-%20iOS%20%7C%20macOS%20%7C%20Android-brightgreen.svg)](https://github.com/Tencent/wcdb/wiki)
+
 **WCDB相关讨论可以加我们的QQ群： [190485752](https://jq.qq.com/?_wv=1027&k=4AwYhpm)**
 
 # WCDB
