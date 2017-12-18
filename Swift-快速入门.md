@@ -5,7 +5,7 @@ WCDB 的最基础的调用过程大致分为三个步骤：
 3. 操作数据
 
 # 模型绑定
-模型绑定指的是将一个类，映射到数据库表的模型的过程。WCDB 基于 Swift 4.0 的 `Codable` 协议实现这一过程。
+WCDB 基于 Swift 4.0 的 `Codable` 协议实现模型绑定的过程。
 
 对于已经存在的 `Sample` 类：
 
@@ -34,18 +34,20 @@ class Sample: TableCodable {
 }
 ```
 
-与 Swift 的 `Codable` 协议不同的是，这里的 `CodingKeys` 必须列举每一个需要绑定的字段，即便是所有字段都需要绑定。因为 `CodingKeys` 除了用于模型绑定，还将用于[语言集成查询][Swift-WCDB-Integrated-Language-Query]，我们会在后面章节中介绍。
-
 这部分代码基本都是固定模版，暂时不用理解其每一句的具体含义，我们会在[模型绑定][Swift-Object-Relational-Mapping]一章中进行进一步介绍。
 
-# 创建数据库
+# 创建数据库与表
 **One line of code** 是 WCDB 接口设计的一个基本原则，绝大部分的便捷接口都可以通过一行代码完成。
+
+### 创建数据库对象
 
 ```swift
 let database = Database(withPath: "~/Intermediate/Directories/Will/Be/Created/sample.db")
 ```
 
 WCDB 会将创建数据库文件的同时，创建路径中所有未创建文件夹。
+
+### 创建数据库表
 
 ```swift
 try database.create(table: "sampleTable", of: Sample.self)
