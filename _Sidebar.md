@@ -23,10 +23,10 @@
     * [安装与兼容性][Swift-Installation-And-Compatibility]
   * 基础教程
     * [快速入门][Swift-A-WCDB-Swift-Tour]
-    * [语言集成查询][Swift-WCDB-Integrated-Language-Query]
     * [模型绑定][Swift-Object-Relational-Mapping]
     * [增删查改][Swift-CRUD-Interface]
     * [数据库、表、事务][Swift-Database-Table-Transaction]
+    * [语言集成查询][Swift-WCDB-Integrated-Language-Query]
   * 进阶教程
     * [加密与配置][Swift-Cipher-And-Config]
     * [高级接口][Swift-Advanced-Usage]
