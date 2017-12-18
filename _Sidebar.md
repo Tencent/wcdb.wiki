@@ -1,7 +1,7 @@
 [首页](Home)
 
 
-iOS
+## iOS/macOS - Objective-C
 ---------
 * 中文
   * [iOS/macOS使用教程][iOS-tutorial]
@@ -17,6 +17,30 @@ iOS
   * [WCDB Benchmark][Benchmark-iOS-English]
 
 
+## iOS/macOS - Swift
+
+* 中文
+  * 欢迎使用 WCDB
+    * 关于 WCDB Swift
+    * 版本与兼容性
+  * 基础教程
+    * 快速入门
+    * 语言集成查询
+    * 模型绑定
+    * 增删查改
+    * 链式接口
+    * 数据库、表、事务
+    * 加密与配置
+    * 高级接口
+    * 全局监控与错误处理
+    * 全文搜索
+    * 损坏、备份、修复
+    * 从 FMDB 迁移到 WCDB
+  * 技术文档
+    * Benchmark 与性能
+    * //修复原理
+    * [API Reference][Apple-Swift-API]
+* //English
 
 Android
 ---------
@@ -24,13 +48,11 @@ Android
 * [数据库修复](Android%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BF%AE%E5%A4%8D)
 * [Benchmark](Android-Benchmark)
 
-
-
 API 文档
 ---------
-* [iOS/macOS Objective-C API](https://tencent.github.io/wcdb/references/apple_objc/)
-* [iOS/macOS Swift API](https://tencent.github.io/wcdb/references/apple_swift/)
-* [Android API](https://tencent.github.io/wcdb/references/android/)
+* [iOS/macOS Objective-C API][Apple-Objc-API]
+* [iOS/macOS Swift API][Apple-Swift-API]
+* [Android API][Android-API]
 
 ## 常见问题
 
@@ -47,4 +69,10 @@ API 文档
 [Benchmark-iOS]: %e6%80%a7%e8%83%bd%e6%95%b0%e6%8d%ae%e4%b8%8eBenchmark
 [Benchmark-iOS-English]: WCDB-iOS-benchmark
 [FAQ]: %e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98
+
+
+
+[Apple-Objc-API]: https://tencent.github.io/wcdb/references/apple_objc/
+[Apple-Swift-API]: https://tencent.github.io/wcdb/references/apple_swift/
+[Android-API]: https://tencent.github.io/wcdb/references/android/
 
