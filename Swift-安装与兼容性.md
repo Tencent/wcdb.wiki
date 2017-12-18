@@ -49,7 +49,7 @@ pod install --verbose
 
 ### 引入 WCDBSwift
 
-在项目中使用 Cocoapods 生成的 `.xcworkspace` 文件打开工程，并在需要使用 WCDB Swift 的源代码文件头通过 `import WCDB` 引入即可。
+在项目中使用 Cocoapods 生成的 `.xcworkspace` 文件打开工程，并在需要使用 WCDB Swift 的源代码文件头通过 `import WCDBSwift` 引入即可。
 
 # 通过 Carthage 安装
 
