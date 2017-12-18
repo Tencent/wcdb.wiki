@@ -1,8 +1,7 @@
 [首页](Home)
 
-
 ## iOS/macOS - Objective-C
----------
+
 * 中文
   * [iOS/macOS使用教程][iOS-tutorial]
   * [ORM使用教程][ORM]
@@ -16,31 +15,29 @@
   * [iOS/macOS Tutorial][iOS-tutorial-English]
   * [WCDB Benchmark][Benchmark-iOS-English]
 
-
 ## iOS/macOS - Swift
 
 * 中文
   * 欢迎使用 WCDB
-    * 关于 WCDB Swift
-    * 版本与兼容性
+    * [关于 WCDB Swift][Swift-About-WCDB-Swift]
+    * [版本与兼容性][Swift-Version-Compatibility]
   * 基础教程
-    * 快速入门
-    * 语言集成查询
-    * 模型绑定
-    * 增删查改
-    * 链式接口
-    * 数据库、表、事务
-    * 加密与配置
-    * 高级接口
-    * 全局监控与错误处理
-    * 全文搜索
-    * 损坏、备份、修复
-    * 从 FMDB 迁移到 WCDB
+    * [快速入门][Swift-A-WCDB-Swift-Tour]
+    * [语言集成查询][Swift-WCDB-Integrated-Language-Query]
+    * [模型绑定][Swift-Object-Relational-Mapping]
+    * [增删查改][Swift-CRUD-Interface]
+    * [数据库、表、事务][Swift-Database-Table-Transaction]
+  * 进阶教程
+    * [加密与配置][Swift-Cipher-And-Config]
+    * [高级接口][Swift-Advanced-Usage]
+    * [监控与错误处理][Swift-Tracing-And-Error-Handling]
+    * [全文搜索][Swift-Full-Text-Search]
+    * [损坏、备份、修复][Swift-Corruption-Backup-And-Recover]
   * 技术文档
-    * Benchmark 与性能
-    * //修复原理
+    * [Benchmark 与性能][Swift-Benchmark-And-Performance]
+    * 修复原理
     * [API Reference][Apple-Swift-API]
-* //English
+* English
 
 Android
 ---------
@@ -70,6 +67,23 @@ API 文档
 [Benchmark-iOS-English]: WCDB-iOS-benchmark
 [FAQ]: %e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98
 
+
+[Swift-About-WCDB-Swift]: Swift-%e5%85%b3%e4%ba%8eWCDBSwift
+[Swift-Version-Compatibility]: Swift-%e7%89%88%e6%9c%ac%e4%b8%8e%e5%85%bc%e5%ae%b9%e6%80%a7
+
+[Swift-A-WCDB-Swift-Tour]: Swift-%e5%bf%ab%e9%80%9f%e5%85%a5%e9%97%a8
+[Swift-WCDB-Integrated-Language-Query]: Swift-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
+[Swift-Object-Relational-Mapping]: Swift-%e6%a8%a1%e5%9e%8b%e7%bb%91%e5%ae%9a
+[Swift-CRUD-Interface]: Swift-%e5%a2%9e%e5%88%a0%e6%9f%a5%e6%94%b9
+[Swift-Database-Table-Transaction]: Swift-%e6%95%b0%e6%8d%ae%e5%ba%93%e3%80%81%e8%a1%a8%e3%80%81%e4%ba%8b%e5%8a%a1
+
+[Swift-Cipher-And-Config]: Swift-%e5%8a%a0%e5%af%86%e4%b8%8e%e9%85%8d%e7%bd%ae
+[Swift-Advanced-Usage]: Swift-%e9%ab%98%e7%ba%a7%e6%8e%a5%e5%8f%a3
+[Swift-Tracing-And-Error-Handling]: Swift-%e7%9b%91%e6%8e%a7%e4%b8%8e%e9%94%99%e8%af%af%e5%a4%84%e7%90%86
+[Swift-Full-Text-Search]: Swift-%e5%85%a8%e6%96%87%e6%90%9c%e7%b4%a2
+[Swift-Corruption-Backup-And-Recover]: Swift-%e6%8d%9f%e5%9d%8f%e3%80%81%e5%a4%87%e4%bb%bd%e3%80%81%e4%bf%ae%e5%a4%8d
+
+[Swift-Benchmark-And-Performance]: Swift-Benchmark%e4%b8%8e%e6%80%a7%e8%83%bd
 
 
 [Apple-Objc-API]: https://tencent.github.io/wcdb/references/apple_objc/
