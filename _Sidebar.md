@@ -28,7 +28,8 @@ Android
 
 API 文档
 ---------
-* [iOS API](https://tencent.github.io/wcdb/references/ios/)
+* [iOS/macOS Objective-C API](https://tencent.github.io/wcdb/references/apple_objc/)
+* [iOS/macOS Swift API](https://tencent.github.io/wcdb/references/apple_swift/)
 * [Android API](https://tencent.github.io/wcdb/references/android/)
 
 ## 常见问题
