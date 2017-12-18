@@ -20,7 +20,7 @@
 * 中文
   * 欢迎使用 WCDB
     * [关于 WCDB Swift][Swift-About-WCDB-Swift]
-    * [版本与兼容性][Swift-Version-Compatibility]
+    * [安装与兼容性][Swift-Installation-And-Compatibility]
   * 基础教程
     * [快速入门][Swift-A-WCDB-Swift-Tour]
     * [语言集成查询][Swift-WCDB-Integrated-Language-Query]
@@ -69,7 +69,7 @@ API 文档
 
 
 [Swift-About-WCDB-Swift]: Swift-%e5%85%b3%e4%ba%8eWCDBSwift
-[Swift-Version-Compatibility]: Swift-%e7%89%88%e6%9c%ac%e4%b8%8e%e5%85%bc%e5%ae%b9%e6%80%a7
+[Swift-Installation-And-Compatibility]: Swift-%e5%ae%89%e8%a3%85%e4%b8%8e%e5%85%bc%e5%ae%b9%e6%80%a7
 
 [Swift-A-WCDB-Swift-Tour]: Swift-%e5%bf%ab%e9%80%9f%e5%85%a5%e9%97%a8
 [Swift-WCDB-Integrated-Language-Query]: Swift-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
