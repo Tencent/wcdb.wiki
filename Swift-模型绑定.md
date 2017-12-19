@@ -1,11 +1,13 @@
 模型绑定（Object-Relational-Mapping，简称 ORM），通过对 Swift 类或结构进行绑定，形成**类 - 表模型**、**类对象 - 表**的映射关系，从而达到通过对象直接操作数据库的目的。
 
-WCDB 的模型绑定分为四个部分：
+WCDB Swift 的模型绑定分为五个部分：
 * 字段映射
 * 字段约束
 * 索引
 * 表约束
-  这其中大部分是格式化的模版代码，我们在最后介绍文件模版和代码提示模版，以简化模型绑定的操作。
+* 虚拟表映射
+
+这其中大部分是格式化的模版代码，我们在最后介绍文件模版和代码提示模版，以简化模型绑定的操作。
 
 # 字段映射
 
@@ -252,6 +254,12 @@ class Sample: TableCodable {
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 
+# 虚拟表映射
+
+虚拟表映射是 `TableEncodable` 的一个**可选函数**，可根据需求选择实现或不实现。它用于定于虚拟表以进行全文搜索等特性。
+
+普通表不需要用到虚拟表映射，因此这里暂且按下不表，我们会在[全文搜索][Swift-Full-Text-Search]一章中进行介绍。
+
 # 数据库升级
 在开发过程中，经过多个版本的迭代后，经常会出现数据库字段升级的情况，如增加新字段、删除或重命名旧字段、新增索引等等。
 对于 SQLite 本身，其并不支持对字段的删除和重命名。新增加字段则需要考虑不同版本升级等情况。而这个问题通过模型绑定可以很好的解决。
@@ -342,5 +350,6 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 [Codable]: https://developer.apple.com/documentation/foundation/archives_and_serialization/encoding_and_decoding_custom_types
 [Swift-Custom-ORM-Column-Type]: Swift-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%b1%bb%e5%9e%8b
+[Swift-Full-Text-Search]: Swift-%e5%85%a8%e6%96%87%e6%90%9c%e7%b4%a2
 [TableCodableXctemplate]: assets/swift/table_codable_xctemplate.gif
 [TableCodableSnippet]: assets/swift/table_codable_snippet.gif
