@@ -31,6 +31,7 @@
     * [加密与配置][Swift-Cipher-And-Config]
     * [高级接口][Swift-Advanced-Usage]
     * [监控与错误处理][Swift-Tracing-And-Error-Handling]
+    * [自定义字段映射类型][Swift-Custom-ORM-Column-Type]
     * [全文搜索][Swift-Full-Text-Search]
     * [损坏、备份、修复][Swift-Corruption-Backup-And-Recover]
   * 技术文档
@@ -82,6 +83,7 @@ API 文档
 [Swift-Tracing-And-Error-Handling]: Swift-%e7%9b%91%e6%8e%a7%e4%b8%8e%e9%94%99%e8%af%af%e5%a4%84%e7%90%86
 [Swift-Full-Text-Search]: Swift-%e5%85%a8%e6%96%87%e6%90%9c%e7%b4%a2
 [Swift-Corruption-Backup-And-Recover]: Swift-%e6%8d%9f%e5%9d%8f%e3%80%81%e5%a4%87%e4%bb%bd%e3%80%81%e4%bf%ae%e5%a4%8d
+[Swift-Custom-ORM-Column-Type]: Swift-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%b1%bb%e5%9e%8b
 
 [Swift-Benchmark-And-Performance]: Swift-Benchmark%e4%b8%8e%e6%80%a7%e8%83%bd
 
