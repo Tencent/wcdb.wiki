@@ -13,7 +13,7 @@ WCDB Swift 的模型绑定分为五个部分：
 
 WCDB Swift 的字段映射基于 [Swift 4.0 的 `Codable` 协议实现][Codable]。以下是一个字段映射的示例代码：
 
-```
+```swift
 class Sample: TableCodable {
     var identifier: Int? = nil
     var description: String? = nil
@@ -52,12 +52,12 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 并非所有类型的变量都支持被绑定为字段。WCDB Swift 内建了常用类型的支持，包括：
 
-| 类型 | 数据库中的类型 |
-| ---- | ---- |
-| 整型 | `Bool`, `Int`, `Int8`, `Int16`, `Int32`, `Int64`, `UInt`, `UInt8`, `UInt16`, `UInt32`, `UInt64`, `Date` |
-| 浮点型  | `Float`, `Double`, `NSNumber` |
-| 字符串类型 | `String` |
-| 二进制类型 | `Data` |
+| 类型    | 数据库中的类型                                  |
+| ----- | ---------------------------------------- |
+| 整型    | `Bool`, `Int`, `Int8`, `Int16`, `Int32`, `Int64`, `UInt`, `UInt8`, `UInt16`, `UInt32`, `UInt64`, `Date` |
+| 浮点型   | `Float`, `Double`, `NSNumber`            |
+| 字符串类型 | `String`                                 |
+| 二进制类型 | `Data`                                   |
 
 > 其中 `Date` 以时间戳的形式存储
 
@@ -69,7 +69,7 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 以下是一个字段约束的示例代码：
 
-```
+```swift
 class Sample: TableCodable {
     var identifier: Int? = nil
     var description: String? = nil
@@ -99,7 +99,7 @@ class Sample: TableCodable {
 
 `ColumnConstraintBinding` 初始化函数的声明如下：
 
-```
+```swift
 ColumnConstraintBinding(
 	isPrimary: Bool = false, // 该字段是否为主键。只有整型数据可以定义主键，且字段约束中只能同时存在一个主键
     orderBy term: OrderTerm? = nil, // 当该字段是主键时，存储顺序是升序还是降序
@@ -114,7 +114,7 @@ ColumnConstraintBinding(
 以上约束按需进行定义或者不定义即可。
 定义完成后，同样调用 `create(table:of:)` 接口即可根据这个定义创建表。
 
-```
+```swift
 // 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER PRIMARY KEY, description TEXT NOT NULL DEFAULT 'defaultDescription')
 try database.create(table: "sampleTable", of: Sample.self)
 ```
@@ -123,7 +123,7 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 定义了 `isPrimary:` 的字段，支持以自增的方式进行插入数据。对象需设置 `isAutoIncrement` 参数为 `true`，则数据库会使用 已有数据中最大的值+1 作为主键的值。
 
-```
+```swift
 let autoIncrementObject = Sample()
 autoIncrementObject.isAutoIncrement = true
 //Insert autoIncrementObject
@@ -183,7 +183,7 @@ class Sample: TableCodable {
 
 索引定义完成后，同样调用 `create(table:of:)` 接口即可根据这个定义创建表。
 
-```
+```swift
 // 以下代码等效于 SQL：
 // CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, description TEXT, multiIndexPart1 INTEGER, multiIndexPart2 INTEGER)
 // CREATE UNIQUE INDEX IF NOT EXISTS sampleTable_uniqueIndex on sampleTable(identifier)
@@ -198,7 +198,7 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 以下是一个表约束的示例代码：
 
-```
+```swift
 class Sample: TableCodable {
     var identifier: Int? = nil
     var multiPrimaryKeyPart1: Int = 0
@@ -239,7 +239,7 @@ class Sample: TableCodable {
 
 约束的定义方式与索引类似。定义完成后，同样调用 `create(table:of:)` 接口即可根据这个定义创建表。
 
-```
+```swift
 // 以下代码等效于 SQL：
 //	CREATE TABLE IF NOT EXISTS sampleTable(
 //		identifier INTEGER, 
@@ -282,7 +282,7 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 在第一个版本中，`Sample` 的模型绑定定义如下，并在数据库创建了以之对应的表 sampleTable。
 
-```
+```swift
 class Sample: TableCodable {
     var identifier: Int? = nil
     var description: String? = nil
@@ -303,7 +303,7 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 到了第二个版本，sampleTable 表进行了升级。
 
-```
+```swift
 class Sample: TableCodable {
     var identifier: Int? = nil
     var content: String? = nil
