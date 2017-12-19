@@ -45,17 +45,16 @@ class Sample: TableCodable {
 let database = Database(withPath: "~/Intermediate/Directories/Will/Be/Created/sample.db")
 ```
 
-WCDB 会将创建数据库文件的同时，创建路径中所有未创建文件夹。
+WCDB 会在创建数据库文件的同时，创建路径中所有未创建文件夹。
 
 ### 创建数据库表
 
 ```swift
+// 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, description TEXT)
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 
 对于已进行模型绑定的类，同样只需一行代码完成。
-
-> 建表的代码等效于 SQL: `CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, description TEXT)`
 
 # 操作数据
 基本的增删查改同样是 **One line of code**
@@ -90,7 +89,7 @@ try database.update(table: "sampleTable",
                     with: object)
 ```
 
-> `Sample.Properties.identifier > 0` 是 WCDB 的特性，它能通过 Swift 语法来进行 SQL 操作，我们将在[语言集成查询][Swift-WCDB-Integrated-Language-Query]一章中进行进一步的介绍。
+> 类似 `Sample.Properties.identifier > 0` 的语法是 WCDB 的特性，它能通过 Swift 语法来进行 SQL 操作，我们将在[语言集成查询][Swift-WCDB-Integrated-Language-Query]一章中进行进一步的介绍。
 
 ### 删除操作
 
