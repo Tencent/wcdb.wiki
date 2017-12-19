@@ -1,4 +1,4 @@
-模型绑定（Object-Relational-Mapping，简称 ORM），通过对 Swift 类或结构进行绑定，形成**类 - 表模型**、**类对象 - 表**的映射关系，从而达到通过对象直接操作数据库的目的。
+模型绑定（Object-Relational-Mapping，简称 ORM），通过对 Swift 类或结构进行绑定，形成**类或结构 - 表模型**、**类或结构对象 - 表**的映射关系，从而达到通过对象直接操作数据库的目的。
 
 WCDB Swift 的模型绑定分为五个部分：
 * 字段映射
@@ -43,7 +43,7 @@ class Sample: TableCodable {
 
 字段映射定义完成后，调用 `create(table:of:)` 接口即可根据这个定义创建表。
 
-```
+```swift
 // 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(id INTEGER, description TEXT, db_offset INTEGER)
 try database.create(table: "sampleTable", of: Sample.self)
 ```
@@ -121,21 +121,23 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 ### 自增属性
 
-定义了 `isPrimary:` 的字段，支持以自增的方式进行插入数据。对象需设置 `isAutoIncrement` 参数为 `true`，则数据库会使用 已有数据中最大的值+1 作为主键的值。
+定义了 `isPrimary:` 的字段，支持以自增的方式进行插入数据。但仍可以通过非自增的方式插入数据。
+
+当需要进行自增插入时，对象需设置 `isAutoIncrement` 参数为 `true`，则数据库会使用 已有数据中最大的值+1 作为主键的值。
 
 ```swift
 let autoIncrementObject = Sample()
 autoIncrementObject.isAutoIncrement = true
-//Insert autoIncrementObject
+// 插入自增数据
 try database.insert(objects: autoIncrementObject, intoTable: "sampleTable")
-print(autoIncrementObject.lastInsertedRowID) // print 1
-//Insert autoIncrementObject
+print(autoIncrementObject.lastInsertedRowID) // 输出 1
+// 再次插入自增数据
 try database.insert(objects: autoIncrementObject, intoTable: "sampleTable")
-print(autoIncrementObject.lastInsertedRowID) // print 2
-//Insert specific object
+print(autoIncrementObject.lastInsertedRowID) // 输出 2
+// 插入非自增的指定数据
 let specificObject = Sample()
 specificObject.identifier = 10
-try database.insert(objects: specificObject, intoTable: "sampleTable") // insert with 10
+try database.insert(objects: specificObject, intoTable: "sampleTable")
 ```
 
 > 若类只会使用自增的方式插入，而不需要指定值的方式插入，可以在定义时直接设置 `isAutoIncrement` 为 `true`。如：`var isAutoIncrement: Bool { return true }`
@@ -347,6 +349,8 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 在代码文件中的任意位置，输入 `TableCodableClass` 后选择代码模版即可。
 ![TableCodableSnippet][TableCodableSnippet]
+
+> 文件和代码模版都是以 `class` 作为例子的，实际上 `struct` 甚至 `enum` 都可以进行模型绑定的。
 
 [Codable]: https://developer.apple.com/documentation/foundation/archives_and_serialization/encoding_and_decoding_custom_types
 [Swift-Custom-ORM-Column-Type]: Swift-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%b1%bb%e5%9e%8b
