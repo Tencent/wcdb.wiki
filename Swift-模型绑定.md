@@ -148,7 +148,7 @@ try database.insert(objects: specificObject, intoTable: "sampleTable")
 
 以下是一个定义索引的示例代码：
 
-```
+```swift
 class Sample: TableCodable {
     var identifier: Int? = nil
     var description: String? = nil
@@ -165,13 +165,13 @@ class Sample: TableCodable {
         case multiIndexPart1
         case multiIndexPart2
 
-		static var indexBindings: [IndexBinding.Subfix: IndexBinding]? {
-		    return [
+        static var indexBindings: [IndexBinding.Subfix: IndexBinding]? {
+            return [
                 "_uniqueIndex": IndexBinding(isUnique: true, indexesBy: identifier),
                 "_descendingIndex": IndexBinding(indexesBy: description.asIndex(orderBy: .descending)),
                 "_multiIndex": IndexBinding(indexesBy: multiIndexPart1, multiIndexPart2.asIndex(orderBy: .ascending))
-		    ]
-		}
+            ]
+        }
     }
 }
 ```
@@ -252,7 +252,6 @@ class Sample: TableCodable {
 //		CONSTRAINT MultiPrimaryConstraint PRIMARY KEY(multiPrimaryKeyPart1 DESC, multiPrimaryKeyPart2),
 //		CONSTRAINT MultiUniqueConstraint UNIQUE(multiUniquePart1, multiUniquePart2 ASC)
 //	)
-)
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 

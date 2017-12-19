@@ -223,11 +223,11 @@ let allObjects: [Sample] = try database.getObjects(fromTable: "sampleTable")
 let objects: [Sample] = try database.getObjects(fromTable: "sampleTable", where: Sample.Properties.identifier < 5 || Sample.Properties.identifier > 10)
 
 // 返回 sampleTable 中 identifier 最大的行的数据
-let object: Sample = try database.getObject(fromTable: "sampleTable", orderBy: Sample.Properties.identifier.asOrder(by: .descending))
+let object: Sample? = try database.getObject(fromTable: "sampleTable", orderBy: Sample.Properties.identifier.asOrder(by: .descending))
 ```
 
 > 由于对象查找操作使用了范型，因此需要显式声明返回值的类型以匹配范型。否则会报错
-> `let allObjects = try database.getObjects(fromTable: "sampleTable")` // 没有显式声明 allObjects 类型，范型无法匹配，无法编译通过。
+> `let allObjects = try database.getObjects(fromTable: "sampleTable") // 没有显式声明 allObjects 类型，范型无法匹配，无法编译通过。`
 
 ### 对象部分查询
 
@@ -248,6 +248,12 @@ class PartialSample: TableCodable {
     var description: String = ""
     
     required init() {}
+    enum CodingKeys: String, CodingTableKey {
+        typealias Root = PartialSample
+        static let objectRelationalMapping = TableBinding(CodingKeys.self)
+        case identifier
+        case description
+    }
 }
 
 // 由于 description 是 String 类型，"getObject" 过程无法对其进行初始化，因此以下调用会出错。
@@ -280,12 +286,12 @@ func getRows(on columnResultConvertibleList: [ColumnResultConvertible],
 试考虑，表中的数据可以想象为一个矩阵的存在，假设其数据如下：
 
 | identifier | description |
-| ---- | ---- |
-| 1 | "sample1" |
-| 2 | "sample1" |
-| 3 | "sample2" |
-| 4 | "sample2" |
-| 5 | "sample2" |
+| ---------- | ----------- |
+| 1          | "sample1"   |
+| 2          | "sample1"   |
+| 3          | "sample2"   |
+| 4          | "sample2"   |
+| 5          | "sample2"   |
 
 在不考虑 `condition`、`orderList`、`limit` 和 `offset` 参数的情况下：
 1. "getRows" 接口获取整个矩阵的所有内容，即返回值为二维数组。
