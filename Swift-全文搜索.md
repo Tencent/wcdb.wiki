@@ -20,7 +20,7 @@ class SampleFTS: TableCodable {
         case description
         static var virtualTableBinding: VirtualTableBinding? {
     		return VirtualTableBinding(with: .fts3, and: ModuleArgument(with: .WCDB))
-		}
+        }
     }
 }
 

@@ -180,7 +180,7 @@ print(database.paths)
 try database.close(onClosed: {
     // 数据库未关闭状态下也可获取文件大小，但不够准确，开发者可自行选择是否关闭
     let filesSize = try database.getFilesSize()
-	print(filesSize)
+    print(filesSize)
 })
 // 删除所有与该数据库相关的文件
 try database.close(onClosed: {

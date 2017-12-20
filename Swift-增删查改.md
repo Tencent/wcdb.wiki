@@ -49,7 +49,8 @@ try database.insertOrReplace(objects: object, intoTable: "sampleTable") // 插�
 func insert<Object: TableEncodable>(
     objects: [Object], // 需要插入的对象。WCDB Swift 同时实现了可变参数的版本，因此可以传入一个数组，也可以传入一个或多个对象。
     on propertyConvertibleList: [PropertyConvertible]? = nil, // 需要插入的字段
-    intoTable table: String) throws // 表名
+    intoTable table: String // 表名
+) throws
 ```
 
 这里需要特别注意的是 `propertyConvertibleList` 参数，它是 遵循 `PropertyConveritble` 协议的对象的数组。我们会在[语言集成查询][Swift-WCDB-Integrated-Language-Query]进一步介绍。这里只需了解，它可以传入模型绑定中定义的字段，如 `Sample.Properties.identifier`。
@@ -79,7 +80,8 @@ func delete(fromTable table: String, // 表名
             where condition: Condition? = nil, // 符合删除的条件
             orderBy orderList: [OrderBy]? = nil, // 排序的方式
             limit: Limit? = nil, // 删除的个数
-            offset: Offset? = nil) throws // 从第几个开始删除
+            offset: Offset? = nil // 从第几个开始删除
+) throws
 ```
 
 删除接口会删除表内的数据，并通过 `condition`、`orderList`、`limit` 和 `offset` 参数来确定需要删除的数据的范围。
@@ -90,23 +92,26 @@ func delete(fromTable table: String, // 表名
 
 ```swift
 // 删除 sampleTable 中所有 identifier 大于 1 的行的数据
-try database.delete(fromTable: "sampleTable", where: Sample.Properties.identifier > 1)
+try database.delete(fromTable: "sampleTable", 
+                    where: Sample.Properties.identifier > 1)
 
 // 删除 sampleTable 中 identifier 降序排列后的前 2 行数据
-try database.delete(fromTable: "sampleTable", orderBy: Sample.Properties.identifier.asOrder(by: .descending), limit: 2)
+try database.delete(fromTable: "sampleTable", 
+                    orderBy: Sample.Properties.identifier.asOrder(by: .descending), 
+                    limit: 2)
 
 // 删除 sampleTable 中 description 非空的数据，按 identifier 降序排列后的前 3 行的后 2 行数据
 try database.delete(fromTable: "sampleTable", 
-					where: Sample.Properties.description.isNotNull(), 
-					orderBy: Sample.Properties.identifier.asOrder(by: .descending), 
-					limit: 2,
-					offset: 3)
+                    where: Sample.Properties.description.isNotNull(), 
+                    orderBy: Sample.Properties.identifier.asOrder(by: .descending), 
+                    limit: 2,
+                    offset: 3)
 
 // 删除 sampleTable 中的所有数据
 try database.delete(fromTable: "sampleTable")
 ```
 
-这里的 `condition`、`orderList`、`limit` 和 `offset` 本质都是遵循 `ExpressionConvertible` 的对象，可以是数字、字符串、字段或其他更多的组合。同样地，我们会在[语言集成查询][Swift-WCDB-Integrated-Language-Query]进一步介绍。
+这里的 `condition`、`limit` 和 `offset` 本质都是遵循 `ExpressionConvertible` 的对象，可以是数字、字符串、字段或其他更多的组合。同样地，我们会在[语言集成查询][Swift-WCDB-Integrated-Language-Query]进一步介绍。
 
 > 删除接口不会删除表本身，开发者需要调用 `drop(table:)` 接口删除表。
 
@@ -125,7 +130,7 @@ func update<Object: TableEncodable>(
     offset: Offset? = nil) throws
 
 func update(
-	table: String,
+    table: String,
     on propertyConvertibleList: [PropertyConvertible],
     with row: [ColumnEncodableBase],
     where condition: Condition? = nil,
@@ -145,15 +150,15 @@ object.description = "update"
 
 // 将 sampleTable 中所有 identifier 大于 1 且 description 字段不为空 的行的 description 字段更新为 "update"
 try database.update(table: "sampleTable"
-					on: Sample.Properties.description,
-					with: object,
-					where: Sample.Properites.identifier > 1 && Sample.Properties.description.isNotNull())
+                    on: Sample.Properties.description,
+                    with: object,
+                    where: Sample.Properites.identifier > 1 && Sample.Properties.description.isNotNull())
 
 // 将 sampleTable 中前三行的 description 字段更新为 "update"
 try database.update(table: "sampleTable"
-					on: Sample.Properties.description,
-					with: object,
-					limit: 3)
+                    on: Sample.Properties.description,
+                    with: object,
+                    limit: 3)
 ```
 
 而 "with row" 接口则是通过 row 来对数据进行更新。row 是遵循 `ColumnEncodable` 协议的类型的数组。`ColumnEncodable` 协议会在后续[自定义字段映射类型][Swift-Custom-ORM-Column-Type]中进一步介绍。这里只需了解，能够进行字段映射的类型基本都遵循 `ColumnEncodable` 协议。
@@ -165,15 +170,15 @@ let row: [ColumnCodableBase] = ["update"]
 
 // 将 sampleTable 中所有 identifier 大于 1 且 description 字段不为空 的行的 description 字段更新为 "update"
 try database.update(table: "sampleTable"
-					on: Sample.Properties.description,
-					with: row,
-					where: Sample.Properites.identifier > 1 && Sample.Properties.description.isNotNull())
+                    on: Sample.Properties.description,
+                    with: row,
+                    where: Sample.Properites.identifier > 1 && Sample.Properties.description.isNotNull())
 
 // 将 sampleTable 中前三行的 description 字段更新为 "update"
 try database.update(table: "sampleTable"
-					on: Sample.Properties.description,
-					with: row,
-					limit: 3)
+                    on: Sample.Properties.description,
+                    with: row,
+                    limit: 3)
 ```
 
 # 查找操作
@@ -220,10 +225,12 @@ func getObject<Object: TableDecodable>(
 let allObjects: [Sample] = try database.getObjects(fromTable: "sampleTable")
 
 // 返回 sampleTable 中 identifier 小于 5 或 大于 10 的行的数据
-let objects: [Sample] = try database.getObjects(fromTable: "sampleTable", where: Sample.Properties.identifier < 5 || Sample.Properties.identifier > 10)
+let objects: [Sample] = try database.getObjects(fromTable: "sampleTable", 
+                                                where: Sample.Properties.identifier < 5 || Sample.Properties.identifier > 10)
 
 // 返回 sampleTable 中 identifier 最大的行的数据
-let object: Sample? = try database.getObject(fromTable: "sampleTable", orderBy: Sample.Properties.identifier.asOrder(by: .descending))
+let object: Sample? = try database.getObject(fromTable: "sampleTable", 
+                                             orderBy: Sample.Properties.identifier.asOrder(by: .descending))
 ```
 
 > 由于对象查找操作使用了范型，因此需要显式声明返回值的类型以匹配范型。否则会报错
@@ -234,7 +241,8 @@ let object: Sample? = try database.getObject(fromTable: "sampleTable", orderBy: 
 与 "insert"、"update" 类似，对象查找操作也支持指定字段，例如：
 
 ```swift
-let objects: [Sample] = try database.getObjects(fromTable: "sampleTable", on: Sample.Properties.identifier)
+let objects: [Sample] = try database.getObjects(fromTable: "sampleTable", 
+                                                on: Sample.Properties.identifier)
 ```
 
 这里只获取了 `identifier` 字段，而没有获取 `description` 的值。这就可能与 Swift 本身存在冲突。
@@ -269,11 +277,11 @@ let partialObjects: [PartialSample] = try database.getObjects(fromTable: "sample
 
 ```swift
 func getRows(on columnResultConvertibleList: [ColumnResultConvertible],
-			 fromTable table: String,
-			 where condition: Condition? = nil,
-			 orderBy orderList: [OrderBy]? = nil,
-			 limit: Limit? = nil,
-	         offset: Offset? = nil) throws -> FundamentalRowXColumn
+             fromTable table: String,
+             where condition: Condition? = nil,
+             orderBy orderList: [OrderBy]? = nil,
+             limit: Limit? = nil,
+             offset: Offset? = nil) throws -> FundamentalRowXColumn
 ```
 
 其中 `condition`、`orderList`、`limit` 和 `offset`，前文已经介绍，这里不再赘述。

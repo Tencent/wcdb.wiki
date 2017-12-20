@@ -22,7 +22,7 @@ Database.globalTrace(ofError: { (error: WCDBSwift.Error) in
 ```swift
 DispatchQueue.global(qos: .background).async {
     Timer.scheduledTimer(withTimeInterval: 5 * 60, repeats: true) {_ in
-	    let backupPassword = "backupPassword".data(using: .ascii)
+        let backupPassword = "backupPassword".data(using: .ascii)
         try? database.backup(withKey: backupPassword)
     }
 }
@@ -36,7 +36,7 @@ DispatchQueue.global(qos: .background).async {
 
 ```swift
 func recover(fromPath source: String, // 已损坏的数据库路径
-			 withPageSize pageSize: Int32 = 4096, // 已损坏的数据库的page size
+             withPageSize pageSize: Int32 = 4096, // 已损坏的数据库的page size
              databaseKey: Data? = nil, // 已损坏的数据库的密码，若未加密，则为 nil
              backupKey: Data? = nil) throws // 元数据备份的密码，若备份未加密，则为 nil
 ```

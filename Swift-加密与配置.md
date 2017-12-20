@@ -57,9 +57,8 @@ func setConfig(named name: String, // 配置名称，同名的配置会互相覆
 
 ```swift
 database.setConfig(named: "secure_delete", with: { (handle: Handle) throws in 
-	let statementPragmaSecureDelete = StatementPragma().pragma(.secureDelete, to: true)
+    let statementPragmaSecureDelete = StatementPragma().pragma(.secureDelete, to: true)
     try handle.exec()
-	print("did set 'secure_delete'")
 }, orderBy: 10)
 ```
 

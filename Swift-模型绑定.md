@@ -90,7 +90,7 @@ class Sample: TableCodable {
         }
     }
 
-	var isAutoIncrement: Bool = false
+    var isAutoIncrement: Bool = false
     var lastInsertedRowID: Int64 = 0
 }
 ```
@@ -101,7 +101,7 @@ class Sample: TableCodable {
 
 ```swift
 ColumnConstraintBinding(
-	isPrimary: Bool = false, // 该字段是否为主键。只有整型数据可以定义主键，且字段约束中只能同时存在一个主键
+    isPrimary: Bool = false, // 该字段是否为主键。只有整型数据可以定义主键，且字段约束中只能同时存在一个主键
     orderBy term: OrderTerm? = nil, // 当该字段是主键时，存储顺序是升序还是降序
     isAutoIncrement: Bool = false, // 当该字段是主键时，其是否支持自增
     onConflict conflict: Conflict? = nil, // 当该字段是主键时，若产生冲突，应如何处理
@@ -128,12 +128,15 @@ try database.create(table: "sampleTable", of: Sample.self)
 ```swift
 let autoIncrementObject = Sample()
 autoIncrementObject.isAutoIncrement = true
+
 // 插入自增数据
 try database.insert(objects: autoIncrementObject, intoTable: "sampleTable")
 print(autoIncrementObject.lastInsertedRowID) // 输出 1
+
 // 再次插入自增数据
 try database.insert(objects: autoIncrementObject, intoTable: "sampleTable")
 print(autoIncrementObject.lastInsertedRowID) // 输出 2
+
 // 插入非自增的指定数据
 let specificObject = Sample()
 specificObject.identifier = 10
@@ -243,15 +246,15 @@ class Sample: TableCodable {
 
 ```swift
 // 以下代码等效于 SQL：
-//	CREATE TABLE IF NOT EXISTS sampleTable(
-//		identifier INTEGER, 
-//		multiPrimaryKeyPart1 INTEGER, 
-//		multiPrimaryKeyPart2 INTEGER, 
-//		multiUniquePart1 INTEGER, 
-//		multiUniquePart1 INTEGER,
-//		CONSTRAINT MultiPrimaryConstraint PRIMARY KEY(multiPrimaryKeyPart1 DESC, multiPrimaryKeyPart2),
-//		CONSTRAINT MultiUniqueConstraint UNIQUE(multiUniquePart1, multiUniquePart2 ASC)
-//	)
+//  CREATE TABLE IF NOT EXISTS sampleTable(
+//      identifier INTEGER, 
+//      multiPrimaryKeyPart1 INTEGER, 
+//      multiPrimaryKeyPart2 INTEGER, 
+//      multiUniquePart1 INTEGER, 
+//      multiUniquePart1 INTEGER,
+//      CONSTRAINT MultiPrimaryConstraint PRIMARY KEY(multiPrimaryKeyPart1 DESC, multiPrimaryKeyPart2),
+//      CONSTRAINT MultiUniqueConstraint UNIQUE(multiUniquePart1, multiUniquePart2 ASC)
+//  )
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 
