@@ -52,14 +52,15 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 并非所有类型的变量都支持被绑定为字段。WCDB Swift 内建了常用类型的支持，包括：
 
-| 类型    | 数据库中的类型                                  |
-| ----- | ---------------------------------------- |
-| 整型    | `Bool`, `Int`, `Int8`, `Int16`, `Int32`, `Int64`, `UInt`, `UInt8`, `UInt16`, `UInt32`, `UInt64`, `Date` |
-| 浮点型   | `Float`, `Double`, `NSNumber`            |
-| 字符串类型 | `String`                                 |
-| 二进制类型 | `Data`                                   |
+| 类型     | 数据库中的类型                                  |
+| :----- | :--------------------------------------- |
+| 32 位整型 | `Bool`, `Int`, `Int8`, `Int16`, `Int32`, `UInt`, `UInt8`, `UInt16`, `UInt32` |
+| 64 位整型 | `Int64`, `UInt64`, `Date`                |
+| 浮点型    | `Float`, `Double`                        |
+| 字符串类型  | `String`, `URL`                          |
+| 二进制类型  | `Data`, `Array`, `Dictionary`, `Set`     |
 
-> 其中 `Date` 以时间戳的形式存储
+> 其中 `Date` 以时间戳的形式存储, `Array`、`Dictionary`、`Set` 以 JSON 的形式存储。
 
 对于没有内建支持的类型，开发者可以手动为其添加支持。我们将在[自定义字段映射类型][Swift-Custom-ORM-Column-Type]一章进一步介绍。
 
