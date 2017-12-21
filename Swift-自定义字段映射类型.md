@@ -99,5 +99,7 @@ class MyClass: ColumnJSONCodable {
 
 ![ColumnCodableSnippet][ColumnCodableSnippet]
 
+> 文件和代码模版都是以 `class` 作为例子的，实际上 `struct` 甚至 `enum` 都可以作为字段映射的类型。
+
 [ColumnCodableXctemplate]: assets/swift/column_codable_xctemplate.gif
 [ColumnCodableSnippet]: assets/swift/column_codable_snippet.gif

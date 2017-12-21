@@ -97,5 +97,10 @@ try database.update(table: "sampleTable",
 try database.delete(fromTable: "sampleTable")
 ```
 
+# 更多教程
+
+本章简单介绍了 WCDB Swift 进行操作的过程，并展示了基本的用法。
+后续将对里面的逐个细节进行详细介绍。建议**按照顺序阅读基础教程部分**，而进阶教程则可以按照个人需求选择阅读。
+
 [Swift-WCDB-Integrated-Language-Query]: Swift-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
 [Swift-Object-Relational-Mapping]: Swift-%e6%a8%a1%e5%9e%8b%e7%bb%91%e5%ae%9a
