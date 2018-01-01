@@ -69,7 +69,7 @@ API 文档
 [FAQ]: %e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98
 
 
-[Swift-About-WCDB-Swift]: Swift-%e5%85%b3%e4%ba%8eWCDBSwift
+[Swift-About-WCDB-Swift]: Swift-%E5%85%B3%E4%BA%8E%20WCDB%20Swift
 [Swift-Installation-And-Compatibility]: Swift-%e5%ae%89%e8%a3%85%e4%b8%8e%e5%85%bc%e5%ae%b9%e6%80%a7
 
 [Swift-A-WCDB-Swift-Tour]: Swift-%e5%bf%ab%e9%80%9f%e5%85%a5%e9%97%a8
@@ -85,7 +85,7 @@ API 文档
 [Swift-Corruption-Backup-And-Recover]: Swift-%e6%8d%9f%e5%9d%8f%e3%80%81%e5%a4%87%e4%bb%bd%e3%80%81%e4%bf%ae%e5%a4%8d
 [Swift-Custom-ORM-Column-Type]: Swift-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%b1%bb%e5%9e%8b
 
-[Swift-Benchmark-And-Performance]: Swift-Benchmark%e4%b8%8e%e6%80%a7%e8%83%bd
+[Swift-Benchmark-And-Performance]: Swift-Benchmark%20%E4%B8%8E%E6%80%A7%E8%83%BD
 
 
 [Apple-Objc-API]: https://tencent.github.io/wcdb/references/apple_objc/
