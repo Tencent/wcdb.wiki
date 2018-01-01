@@ -37,7 +37,7 @@ print(transaction.tag) // 输出 2
 
 # 数据库
 
-`Database`是 WCDB Swift 中最基础的类，几乎所有操作都由该类发起。
+`Database` 是 WCDB Swift 中最基础的类，几乎所有操作都由该类发起。
 
 ### 初始化
 
