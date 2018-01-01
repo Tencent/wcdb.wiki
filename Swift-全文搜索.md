@@ -10,9 +10,7 @@ WCDB Swift 内建了全文搜索的支持，对中文、日文等非空格分割
 class SampleFTS: TableCodable {
     var summary: String? = nil
     var description: String? = nil
-    
-    required init() {}
-    
+        
     enum CodingKeys: String, CodingTableKey {
         typealias Root = SampleFTS
         static let objectRelationalMapping = TableBinding(CodingKeys.self)

@@ -23,8 +23,6 @@ class Sample: TableCodable {
     var identifier: Int? = nil
     var description: String? = nil
     
-    required init() {}
-    
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
         static let objectRelationalMapping = TableBinding(CodingKeys.self)

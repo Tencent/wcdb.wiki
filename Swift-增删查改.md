@@ -11,8 +11,6 @@ class Sample: TableCodable {
     var identifier: Int? = nil
     var description: String? = nil
     
-    required init() {}
-    
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
         static let objectRelationalMapping = TableBinding(CodingKeys.self)
@@ -255,7 +253,6 @@ class PartialSample: TableCodable {
     var identifier: Int? = nil
     var description: String = ""
     
-    required init() {}
     enum CodingKeys: String, CodingTableKey {
         typealias Root = PartialSample
         static let objectRelationalMapping = TableBinding(CodingKeys.self)

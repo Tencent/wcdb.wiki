@@ -8,8 +8,6 @@ class MyClass {
 class Sample: TableCodable {
     var myClass: MyClass? = nil // 编译错误，myClass 无法进行字段映射
     
-    required init() {}
-    
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
         static let objectRelationalMapping = TableBinding(CodingKeys.self)

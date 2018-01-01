@@ -19,9 +19,7 @@ class Sample: TableCodable {
     var description: String? = nil
     var offset: Int = 0
     var debugDescription: String? = nil
-    
-    required init() {}
-    
+        
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
         static let objectRelationalMapping = TableBinding(CodingKeys.self)
@@ -32,9 +30,8 @@ class Sample: TableCodable {
 }
 ```
 
-1. 定义类遵循 `TableCodable` 协议，实现 `required init()` 函数
-2. 在类内定义 `CodingKeys` 的枚举类，并遵循 `String` 和 `CodingTableKey`。
-3. 枚举列举每一个需要定义的字段。
+1. 在类内定义 `CodingKeys` 的枚举类，并遵循 `String` 和 `CodingTableKey`。
+2. 枚举列举每一个需要定义的字段。
   1. 对于变量名与表的字段名不一样的情况，可以使用别名进行映射，如 `case identifier = "id"`
   2. 对于不需要写入数据库的字段，则不需要在 `CodingKeys` 内定义，如 `debugDescription`
   3. 对于变量名与 SQLite 的保留关键字冲突的字段，同样可以使用别名进行映射，如 `offset` 是 SQLite 的关键字。
@@ -74,9 +71,7 @@ try database.create(table: "sampleTable", of: Sample.self)
 class Sample: TableCodable {
     var identifier: Int? = nil
     var description: String? = nil
-    
-    required init() {}
-    
+        
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
         static let objectRelationalMapping = TableBinding(CodingKeys.self)
@@ -158,9 +153,7 @@ class Sample: TableCodable {
     var description: String? = nil
     var multiIndexPart1: Int = 0
     var multiIndexPart2: Int = 0
-    
-    required init() {}
-    
+        
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
         static let objectRelationalMapping = TableBinding(CodingKeys.self)
@@ -211,9 +204,7 @@ class Sample: TableCodable {
     var multiPrimaryKeyPart2: Int = 0
     var multiUniquePart1: Int = 0
     var multiUniquePart2: Int = 0
-    
-    required init() {}
-    
+        
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
         static let objectRelationalMapping = TableBinding(CodingKeys.self)
@@ -292,7 +283,6 @@ class Sample: TableCodable {
     var identifier: Int? = nil
     var description: String? = nil
     var createDate: Date? = nil
-    required init() {}
     
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
@@ -313,7 +303,6 @@ class Sample: TableCodable {
     var identifier: Int? = nil
     var content: String? = nil
     var title: String? = nil
-    required init() {}
     
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
