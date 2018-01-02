@@ -26,7 +26,7 @@
     * [模型绑定][Swift-Object-Relational-Mapping]
     * [增删查改][Swift-CRUD-Interface]
     * [数据库、表、事务][Swift-Database-Table-Transaction]
-    * [语言集成查询][Swift-WCDB-Integrated-Language-Query]
+    * [语言集成查询][Swift-WCDB-Language-Integrated-Query]
   * 进阶教程
     * [加密与配置][Swift-Cipher-And-Config]
     * [高级接口][Swift-Advanced-Usage]
@@ -73,7 +73,7 @@ API 文档
 [Swift-Installation-And-Compatibility]: Swift-%e5%ae%89%e8%a3%85%e4%b8%8e%e5%85%bc%e5%ae%b9%e6%80%a7
 
 [Swift-A-WCDB-Swift-Tour]: Swift-%e5%bf%ab%e9%80%9f%e5%85%a5%e9%97%a8
-[Swift-WCDB-Integrated-Language-Query]: Swift-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
+[Swift-WCDB-Language-Integrated-Query]: Swift-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
 [Swift-Object-Relational-Mapping]: Swift-%e6%a8%a1%e5%9e%8b%e7%bb%91%e5%ae%9a
 [Swift-CRUD-Interface]: Swift-%e5%a2%9e%e5%88%a0%e6%9f%a5%e6%94%b9
 [Swift-Database-Table-Transaction]: Swift-%e6%95%b0%e6%8d%ae%e5%ba%93%e3%80%81%e8%a1%a8%e3%80%81%e4%ba%8b%e5%8a%a1
