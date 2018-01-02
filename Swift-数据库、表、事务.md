@@ -58,7 +58,7 @@ let myTag = 1
 databaseWithPath.tag = myTag
 
 // 若该 tag 不存在，则初始化会失败
-let databaseWithTag = try Database(with: myTag)
+let databaseWithTag = try Database(withExistingTag: myTag)
 ```
 
 ### 标签
