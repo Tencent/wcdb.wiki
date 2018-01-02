@@ -349,3 +349,4 @@ try database.create(table: "sampleTable", of: Sample.self)
 [Swift-Full-Text-Search]: Swift-%e5%85%a8%e6%96%87%e6%90%9c%e7%b4%a2
 [TableCodableXctemplate]: assets/swift/table_codable_xctemplate.gif
 [TableCodableSnippet]: assets/swift/table_codable_snippet.gif
+[Swift-WCDB-Integrated-Language-Query]: Swift-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
