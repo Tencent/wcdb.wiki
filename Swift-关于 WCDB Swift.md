@@ -6,7 +6,7 @@ WCDB Swift 是一个易用、高效、完整的移动数据库框架，它基于
 
 ```swift
 let objects: [Sample] = try database.getObjects(fromTable: myTable, 
-												where: Sample.Property.identifier > 10)
+                                                where: Sample.Property.identifier > 10)
 ```
 
 1. **模型绑定**。基于 Swift 4.0 的 `Codable` 协议，建立 Swift 类型与数据库表之间的映射关系，从而使得开发者可以通过类对象直接操作数据库。
