@@ -59,7 +59,7 @@ pod install --verbose
 
 ### 添加 cartfile 配置
 
-在工程目录下创建 `cartfile` 文件，并添加 `github "Tencent/WCDBSwift"`。以下是一份示例 `cartfile` 文件：
+在工程目录下创建 `cartfile` 文件，并添加 `github "Tencent/WCDB"`。以下是一份示例 `cartfile` 文件：
 
 ```ruby
 github "Tencent/WCDB"
