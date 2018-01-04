@@ -83,8 +83,8 @@ carthage copy-frameworks
 
 并在 `Input Files` 中添加对应 iOS 或 macOS 平台的动态库路径，如
 
-* iOS：`$(SRCROOT)/Carthage/Build/iOS/WCDB.framework`
-* macOS：`$(SRCROOT)/Carthage/Build/Mac/WCDB.framework`
+* iOS：`$(SRCROOT)/Carthage/Build/iOS/WCDBSwift.framework`
+* macOS：`$(SRCROOT)/Carthage/Build/Mac/WCDBSwift.framework`
 
 以下是一份 iOS 平台工程的配置示例：
 
