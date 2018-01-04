@@ -90,8 +90,6 @@ try database.update(table: "sampleTable",
                     with: object)
 ```
 
-<!-- A syntax similar to `Sample.Properties.identifier> 0 'is a feature of WCDB that can be SQL-manipulated through Swift syntax as we will see in the chapter [Swift-WCDB-Integrated-Language-Query] Further introduction. -->
-
 > A symtax similar to `Sample.Properties.identifier > 0` is a feature of WCDB called WINQ, which can manipulate the SQL through Swift syntax. We'll take a closer look at the [WCDB Integrated Language Query][Swift-WCDB-Integrated-Language-Query] chapter.
 
 ### Delete
