@@ -50,7 +50,7 @@ WCDB will also creates all the unexisting folders in the path while creating the
 ### Create A Table
 
 ```swift
-// The following code is equivalent to th SQL：CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, description TEXT)
+// The following code is equivalent to the SQL：CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, description TEXT)
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 

@@ -49,7 +49,7 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 并非所有类型的变量都支持被绑定为字段。WCDB Swift 内建了常用类型的支持，包括：
 
-| 类型     | 数据库中的类型                                  |
+| 数据库中的类型 | 类型                                |
 | :----- | :--------------------------------------- |
 | 32 位整型 | `Bool`, `Int`, `Int8`, `Int16`, `Int32`, `UInt`, `UInt8`, `UInt16`, `UInt32` |
 | 64 位整型 | `Int64`, `UInt64`, `Date`                |
