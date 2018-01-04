@@ -37,10 +37,6 @@ target 'Sample' do
 end
 ```
 
-> Beta 版本的 WCDB Swift 需使用以下 podfile 配置：
->
-> `pod 'WCDB.swift', :git => 'https://github.com/Tencent/wcdb.git', :branch => 'dev'`
-
 然后在 `podfile` 同目录下命令行执行：
 
 ```shell
@@ -64,10 +60,6 @@ pod install --verbose
 ```ruby
 github "Tencent/WCDB"
 ```
-
-> Beta 版本的 WCDB Swift 需使用以下 cartfile 配置：
->
-> `github "Tencent/WCDB" "dev"`
 
 ### 编译生成动态库
 
