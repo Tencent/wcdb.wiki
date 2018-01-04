@@ -1,17 +1,17 @@
-模型绑定（Object-Relational-Mapping，简称 ORM），通过对 Swift 类或结构进行绑定，形成**类或结构 - 表模型**、**类或结构对象 - 表**的映射关系，从而达到通过对象直接操作数据库的目的。
+Object-relational Mapping, referred to as ORM, form **a class or struct - table model** and **class or struct object - table** mapping by binding Swift class or struct to operate directly through the database object.
 
-WCDB Swift 的模型绑定分为五个部分：
-* 字段映射
-* 字段约束
-* 索引
-* 表约束
-* 虚拟表映射
+It can be divided into five parts:
+* Column mapping
+* Column constraints
+* Index
+* Table constraints
+* Virtual table mapping
 
-这其中大部分是格式化的模版代码，我们在最后介绍文件模版和代码提示模版，以简化模型绑定的操作。
+Since most of the code is a fixed template code, we will introduce file templates and code snippet templates at the end to simplify it.
 
-# 字段映射
+# Column Mapping
 
-WCDB Swift 的字段映射基于 [Swift 4.0 的 `Codable` 协议实现][Codable]。以下是一个字段映射的示例代码：
+It's implemented through `Codable` protocol of Swift 4.0. Here is an example code for column mapping:
 
 ```swift
 class Sample: TableCodable {
@@ -30,42 +30,42 @@ class Sample: TableCodable {
 }
 ```
 
-1. 在类内定义 `CodingKeys` 的枚举类，并遵循 `String` 和 `CodingTableKey`。
-2. 枚举列举每一个需要定义的字段。
-  1. 对于变量名与表的字段名不一样的情况，可以使用别名进行映射，如 `case identifier = "id"`
-  2. 对于不需要写入数据库的字段，则不需要在 `CodingKeys` 内定义，如 `debugDescription`
-  3. 对于变量名与 SQLite 的保留关键字冲突的字段，同样可以使用别名进行映射，如 `offset` 是 SQLite 的关键字。
+1. Define an enum class named `CodingKeys` and make it conform to `String` and `CodingTableKey`.
+2. Enum each property that needs to be bound.
+  1. For the variable with different name from column name , you can alias it, such as `case identifier = "id"`.
+  2. For the column that do not need to be bound, you can just skip them, such as `debugDescription`.
+  3. For the variable name that is conflict with SQLite's reserved keyworks, you can alias it too, such as `offset`, which is one of the SQLite keywords.
 
-> 与 Swift 的 `Codable` 协议不同的是，即便是所有字段都需要绑定，这里也必须列举每一个需要绑定的字段。因为 `CodingKeys` 除了用于模型绑定，还将用于[语言集成查询][Swift-WCDB-Integrated-Language-Query]，我们会在后面章节中介绍。
+> Even all properties need to bound, you must also enum each one of them, which is different from `Codable` in Swift. The `CodingKeys` will be used not only ORM, but also [WCDB language integrated query][Swift-WCDB-Integrated-Language-Query], which will be introduced in later chapter.
 
-字段映射定义完成后，调用 `create(table:of:)` 接口即可根据这个定义创建表。
+After column mapping, you should call `create(table:of:)` to create table based on this definition.
 
 ```swift
-// 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(id INTEGER, description TEXT, db_offset INTEGER)
+// The following code is equivalent to the SQL：CREATE TABLE IF NOT EXISTS sampleTable(id INTEGER, description TEXT, db_offset INTEGER)
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 
-### 字段映射的类型
+### The Column Type of Mapping
 
-并非所有类型的变量都支持被绑定为字段。WCDB Swift 内建了常用类型的支持，包括：
+Not all types of variables support binding as column. WCDB Swift contains builtin support for common types, including:
 
-| 类型     | 数据库中的类型                                  |
+| Type in Database     | Property Type                                  |
 | :----- | :--------------------------------------- |
-| 32 位整型 | `Bool`, `Int`, `Int8`, `Int16`, `Int32`, `UInt`, `UInt8`, `UInt16`, `UInt32` |
-| 64 位整型 | `Int64`, `UInt64`, `Date`                |
-| 浮点型    | `Float`, `Double`                        |
-| 字符串类型  | `String`, `URL`                          |
-| 二进制类型  | `Data`, `Array`, `Dictionary`, `Set`     |
+| 32-bit integer | `Bool`, `Int`, `Int8`, `Int16`, `Int32`, `UInt`, `UInt8`, `UInt16`, `UInt32` |
+| 64-bit integer | `Int64`, `UInt64`, `Date`                |
+| Float type    | `Float`, `Double`                        |
+| String type  | `String`, `URL`                          |
+| Binary type  | `Data`, `Array`, `Dictionary`, `Set`     |
 
-> 其中 `Date` 以时间戳的形式存储, `Array`、`Dictionary`、`Set` 以 JSON 的形式存储。
+> `Date` is stored as a timestamp and `Array` and `Dictionary` is stored as JSON.
 
-对于没有内建支持的类型，开发者可以手动为其添加支持。我们将在[自定义字段映射类型][Swift-Custom-ORM-Column-Type]一章进一步介绍。
+For types that do not have builtin support, developers can define it manually. We'll go further in [Custom-ORM-Column-Type][Swift-Custom-ORM-Column-Type] chapter.
 
-# 字段约束
+# Column Constraints
 
-字段约束是 `TableEncodable` 的一个**可选函数**，可根据需求选择实现或不实现。它用于定于针对单个字段的约束，如主键约束、非空约束、唯一约束、默认值等。
+Column constraints are **optional funtion of `TableCodable`**, which can be optionally implemented or not. It's used to set up the constraints for a single column, such as primary key constraints, non-null constraints, unique constriants, default values and so on.
 
-以下是一个字段约束的示例代码：
+Here's an example code for column constraints:
 
 ```swift
 class Sample: TableCodable {
@@ -91,61 +91,61 @@ class Sample: TableCodable {
 }
 ```
 
-字段约束通过 `CodingKeys` 到字段约束的字典实现，定义每个 `CodingKeys` 对应的约束。
+The column constraints are implemented as mappings from column to constraints inside `CodingKeys`
 
-`ColumnConstraintBinding` 初始化函数的声明如下：
+The declaration of the `ColumnConstraintBinding`'s initialization function is as follows:
 
 ```swift
 ColumnConstraintBinding(
-    isPrimary: Bool = false, // 该字段是否为主键。只有整型数据可以定义主键，且字段约束中只能同时存在一个主键
-    orderBy term: OrderTerm? = nil, // 当该字段是主键时，存储顺序是升序还是降序
-    isAutoIncrement: Bool = false, // 当该字段是主键时，其是否支持自增
-    onConflict conflict: Conflict? = nil, // 当该字段是主键时，若产生冲突，应如何处理
-    isNotNull: Bool = false, // 该字段是否可以为空
-    isUnique: Bool = false, // 该字段是否可以具有唯一性
-    defaultTo defaultValue: ColumnDef.DefaultType? = nil // 该字段在数据库内使用什么默认值
+    isPrimary: Bool = false, // Whether this column is the primary key. Only integer can be defined as primary key. Only one primary key can exist in the column constraints.
+    orderBy term: OrderTerm? = nil, // Whether this column is stored as ascending or descending, when it is the primary key, 
+    isAutoIncrement: Bool = false, // Whether this column supports auto-increment When it is the primary key.
+    onConflict conflict: Conflict? = nil, // When this column is the primary key, what should database do on conflict?
+    isNotNull: Bool = false, // Whether this column can be null. 该字段是否可以为空
+    isUnique: Bool = false, // Whether this column is unique.
+    defaultTo defaultValue: ColumnDef.DefaultType? = nil // What's the default value should be for this column?
 )
 ```
 
-以上约束按需进行定义或者不定义即可。
-定义完成后，同样调用 `create(table:of:)` 接口即可根据这个定义创建表。
+The above constraints can be defined on demand or not defined.
+After defined, you can also call `create(table:of:)` to create table based on this definition.
 
 ```swift
-// 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER PRIMARY KEY, description TEXT NOT NULL DEFAULT 'defaultDescription')
+// The following code is equivalent to the SQL: CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER PRIMARY KEY, description TEXT NOT NULL DEFAULT 'defaultDescription')
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 
-### 自增属性
+### Auto Increment
 
-定义了 `isPrimary:` 的字段，支持以自增的方式进行插入数据。但仍可以通过非自增的方式插入数据。
+For a column with `isPrimary:`, it can be inserted incrementally, while it can still be inserted non-incrementally.
 
-当需要进行自增插入时，对象需设置 `isAutoIncrement` 参数为 `true`，则数据库会使用 已有数据中最大的值+1 作为主键的值。
+When it need to be inserted incrementally, you should set `isAutoIncrement` of object to `true`. Then the largest value of the existing data + 1 will be used for the primary key.
 
 ```swift
 let autoIncrementObject = Sample()
 autoIncrementObject.isAutoIncrement = true
 
-// 插入自增数据
+// Insert incrementally
 try database.insert(objects: autoIncrementObject, intoTable: "sampleTable")
-print(autoIncrementObject.lastInsertedRowID) // 输出 1
+print(autoIncrementObject.lastInsertedRowID) // print 1
 
-// 再次插入自增数据
+// Insert incrementally again
 try database.insert(objects: autoIncrementObject, intoTable: "sampleTable")
-print(autoIncrementObject.lastInsertedRowID) // 输出 2
+print(autoIncrementObject.lastInsertedRowID) // print 2
 
-// 插入非自增的指定数据
+// Insert non-incrementally
 let specificObject = Sample()
 specificObject.identifier = 10
 try database.insert(objects: specificObject, intoTable: "sampleTable")
 ```
 
-> 若类只会使用自增的方式插入，而不需要指定值的方式插入，可以在定义时直接设置 `isAutoIncrement` 为 `true`。如：`var isAutoIncrement: Bool { return true }`
+> For a class that will be only inserted incrementally, without the need for specific insertion, you can set `isAutoIncrement` to `true` at definition. As an example: `var isAutoIncrement: Bool { return true }`
 
-# 索引
+# Index
 
-索引是 `TableEncodable` 的一个**可选函数**，可根据需求选择实现或不实现。它用于定于针对单个或多个字段的索引，索引后的数据在能有更高的查询效率。
+Indexes are **optional funtion of `TableCodable`**, which can be optionally implemented or not. It's used to define indexes for single or multiple columns. The indexed data will gain a better performance while selecting.
 
-以下是一个定义索引的示例代码：
+Here's an example code for index:
 
 ```swift
 class Sample: TableCodable {
@@ -173,17 +173,17 @@ class Sample: TableCodable {
 }
 ```
 
-索引通过索引后缀与索引绑定的映射实现。
-1. 对于需要特别指明索引存储顺序的字段，可以通过 `asIndex(orderBy:)` 函数指定，如 `description.asIndex(orderBy: .descending)`。
-2. 对于具有唯一性的索引，可以通过 `isUnique:` 参数指定，如 `IndexBinding(isUnique: true, indexesBy: identifier)`。
-3. 对于由多个字段组成的联合索引，可以通过 `indexesBy:` 进行制定，如 `(indexesBy: multiIndexPart1, multiIndexPart2.asIndex(orderBy: .ascending))`
+The indexes are implemented as mappings from the subfix name of index to its index.
+1. For an ordered indexed column, you can use `asIndex(orderBy:)` to specify it, such as `description.asIndex(orderBy: .descending)`.
+2. For an unique index, you can use `isUnique:` specify it, such as `IndexBinding(isUnique: true, indexesBy: identifier)`.
+3. For an index with multiple columns united, you can use `indexesBy:` specify them, such as `(indexesBy: multiIndexPart1, multiIndexPart2.asIndex(orderBy: .ascending))`.
 
-> 完整的索引名为表名+索引后缀，如：表 "sampleTable" 的索引分别为 "sampleTable_uniqueIndex"、"sampleTable_descendingIndex" 和 "sampleTable_multiIndex"。
+> A full index name is the table name combined with the index subfix. As an example, the indexes of `sampleTable` are named "sampleTable_uniqueIndex", "sampleTable_descendingIndex" and "sampleTable_multiIndex".
 
-索引定义完成后，同样调用 `create(table:of:)` 接口即可根据这个定义创建表。
+After defined, you can also call `create(table:of:)` to create table based on this definition.
 
 ```swift
-// 以下代码等效于 SQL：
+// The following code is equivalent to the SQL:
 // CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, description TEXT, multiIndexPart1 INTEGER, multiIndexPart2 INTEGER)
 // CREATE UNIQUE INDEX IF NOT EXISTS sampleTable_uniqueIndex on sampleTable(identifier)
 // CREATE INDEX IF NOT EXISTS sampleTable_descendingIndex on sampleTable(description DESC)
@@ -191,11 +191,11 @@ class Sample: TableCodable {
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 
-# 表约束
+# Table Constraints
 
-表约束是 `TableEncodable` 的一个**可选函数**，可根据需求选择实现或不实现。它用于定于针对多个字段或表本身的约束。
+Table constraints are **optional funtion of `TableCodable`**, which can be optionally implemented or not. It's used to set up the constraints for multiple columns or table itself.
 
-以下是一个表约束的示例代码：
+Here's an example for table constaints:
 
 ```swift
 class Sample: TableCodable {
@@ -228,16 +228,16 @@ class Sample: TableCodable {
 }
 ```
 
-表约束通过约束名到表约束的映射实现。包含：
-1. `MultiPrimaryBinding`: 联合主键约束
-2. `MultiUniqueBinding`: 联合唯一约束
-3. `CheckBinding`: 检查约束
-4. `ForeignKeyBinding`: 外键约束
+Table constrains are implemented as mapping from constraint names to constraints, including:
+1. `MultiPrimaryBinding`: constraints for united primary key
+2. `MultiUniqueBinding`: constraints for united unique column
+3. `CheckBinding`: constraints for checking检查约束
+4. `ForeignKeyBinding`: constraints for foreign key
 
-约束的定义方式与索引类似。定义完成后，同样调用 `create(table:of:)` 接口即可根据这个定义创建表。
+Table constraints are defined in the same way as indexes. After defined, you can also call `create(table:of:)` to create table based on this definition.
 
 ```swift
-// 以下代码等效于 SQL：
+// The following code is equivalent to the SQL:
 //  CREATE TABLE IF NOT EXISTS sampleTable(
 //      identifier INTEGER, 
 //      multiPrimaryKeyPart1 INTEGER, 
@@ -250,33 +250,34 @@ class Sample: TableCodable {
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 
-# 虚拟表映射
+# Virtual Table Mapping
 
-虚拟表映射是 `TableEncodable` 的一个**可选函数**，可根据需求选择实现或不实现。它用于定于虚拟表以进行全文搜索等特性。
+Virtual table mapping is an **optional funtion of `TableCodable`**, which can be optionally implemented or not. It is used to set up the virtual table for full-text search and other features.
 
-普通表不需要用到虚拟表映射，因此这里暂且按下不表，我们会在[全文搜索][Swift-Full-Text-Search]一章中进行介绍。
+It's not need for ordinary table to do a virtual table mapping. Thus, we'll not talk about it until [Full-text Search][Swift-Full-Text-Search] chapter.
 
-# 数据库升级
-在开发过程中，经过多个版本的迭代后，经常会出现数据库字段升级的情况，如增加新字段、删除或重命名旧字段、新增索引等等。
-对于 SQLite 本身，其并不支持对字段的删除和重命名。新增加字段则需要考虑不同版本升级等情况。而这个问题通过模型绑定可以很好的解决。
+# Database Upgrade
 
-纵观上述字段映射、字段约束、索引和表约束等四个部分，都是通过调用 `create(table:of:)` 接口使其生效的。
-实际上，该接口会将 模型绑定的定义 与 表本身的结构 联系起来，并进行更新。
+While developing, columns may need to be upgraded after iterations, such as adding new columns, deleteing existing columns, adding new indexes and so on.
+As for SQLite itself, it does not support to delete or rename columns. Also, adding new column should be considered for upgrading from different versions. However, both of these problems can be solve by ORM.
 
-对于字段映射：
-1. 表已存在但模型绑定中未定义的字段，会被忽略。这可以用于删除字段。
-2. 表不存在但模型绑定中有定义的字段，会被新增到表中。这可以用于新增字段。
-3. 对于需要重命名的字段，可以通过别名的方式重新映射。
+Thoughout the above four part, including column mapping, column constraints, index and table constraints, it's effective by calling `create(table:of:)`.
+In fact, this interface will connect the ORM definition to table structure and up it to date.
 
-> 忽略字段并不会删除字段。对于该字段旧内容，会持续存在在表中，因此文件不会因此变小。实际上，数据库作为持续增长的二进制文件，只有将其数据导出生成另一个新的数据库，才有可能回收这个字段占用的空间。对于新插入的数据，该字段内容为空，不会对性能产生可见的影响。
+As for column mapping:
+1. For a column that exists in table but not in ORM, it will be ignored, which can be used to delete the columns.
+2. For a column that exists in ORM but not in table, it will be added to table, which can be used to add new columns. 
+3. For a column that need to be renamed, it can be remaped through alias.
 
-对于索引，不存在的索引会被新增到数据库中。
+> Ignoreing the column is actually different from deleting the column. The existing content in this column still persists in the table which will not results in a smaller file. In fact, as a continuous growth binary file, the only way to reclaim the space that database occupied is to export it to another database. But for the new inserted data, the ignored column will be null, which will not take visible impact on performance.
 
-> 对于数据库已存在但模型绑定中未定义的索引，`create(table:of:)` 接口不会自动将其删除。如果需要删除，开发者需要调用 `drop(index:)` 接口。
+As for indexes, the unexisting indexes will be added to database.
 
-以下是数据库升级的一个例子：
+> For the indexes that already exists in database but not in ORM, they will not be deleted by calling `create(table:of:)`. Developers should manually call `drop(index:)` interface to do so.
 
-在第一个版本中，`Sample` 的模型绑定定义如下，并在数据库创建了以之对应的表 sampleTable。
+Here's an example for database upgrade:
+
+In the first version, we define `Sample` as follows and create a `sampleTable` table according to it.
 
 ```swift
 class Sample: TableCodable {
@@ -296,7 +297,7 @@ class Sample: TableCodable {
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 
-到了第二个版本，sampleTable 表进行了升级。
+The second version, `sampleTable` has been upgraded.
 
 ```swift
 class Sample: TableCodable {
@@ -321,32 +322,33 @@ class Sample: TableCodable {
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 
-可以看到，通过修改模型绑定，并**再次调用** `create(table:of:)`
-1. `description` 字段通过别名的特性，被重命名为了 `content`。
-2. 已删除的 `createDate` 字段会被忽略。
-3. 对于新增的 `title` 会被添加到表中。
+As you can see, by modifying the ORM and **calling `create(table:of:)` again**
+1. `description` is renamed to `content` by the feature of alias.
+2. The deleted `createDate` is ignored.
+3. The new-added `title` is added to table.
 
-# 文件与代码模版
+# File Templates and Code Snippets
 
-模型绑定的大部分都是格式固定的代码，因此，WCDB Swift 提供了文件模版和代码模版两种方式，以简化模型绑定操作。
-文件和代码模版都在源代码的 `tools/templates` 目录下，链入 WCDB Swift 时会自动安装。
+Since most of the code in ORM is a fixed template code, we provide file templates and code snippets to simplify this process.
 
-### 文件模版
+File templates and code snippets is in the `tools/templates` of source code, which will be installed automatically while linking WCDB Swift.
 
-文件模版安装完成后，在 Xcode 的菜单 `File` -> `New` -> `File...` 中创建新文件，选择 `TableCodable`。
-在弹出的菜单中输入文件名，并选择 Language 为 Swift 即可。
+### File Templates
+
+After installed, in the menu of Xcode, developers can choose `File` -> `New` -> `File...` -> `TableCodable` to create a template file.
+In the pop-up menu, type the file name, and select "Swift".
 ![TableCodableXctemplate][TableCodableXctemplate]
 
-### 代码模版
+### Code Snippets
 
-在代码文件中的任意位置，输入 `TableCodableClass` 后选择代码模版即可。
+Type `TableCodableClass` in the source code and choose a code snippet.
 ![TableCodableSnippet][TableCodableSnippet]
 
-> 文件和代码模版都是以 `class` 作为例子的，实际上 `struct` 甚至 `enum` 都可以进行模型绑定的。
+> Although file templates and code snippets show the examples of `class`, actually, `struct` even `enum` can be bound.
 
 [Codable]: https://developer.apple.com/documentation/foundation/archives_and_serialization/encoding_and_decoding_custom_types
-[Swift-Custom-ORM-Column-Type]: Swift-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%b1%bb%e5%9e%8b
-[Swift-Full-Text-Search]: Swift-%e5%85%a8%e6%96%87%e6%90%9c%e7%b4%a2
+[Swift-Custom-ORM-Column-Type]: Swift-Custom+ORM+Column+Type
+[Swift-Full-Text-Search]: Swift-Full+Text+Search
 [TableCodableXctemplate]: assets/swift/table_codable_xctemplate.gif
 [TableCodableSnippet]: assets/swift/table_codable_snippet.gif
-[Swift-WCDB-Integrated-Language-Query]: Swift-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
+[Swift-WCDB-Integrated-Language-Query]: Swift-Language+Integrated+Query
