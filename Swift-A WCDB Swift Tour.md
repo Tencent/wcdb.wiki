@@ -1,13 +1,14 @@
-WCDB 的最基础的调用过程大致分为三个步骤：
+The basic calling process of WCDB can be roughly divided into three steps:
 
-1. 模型绑定
-2. 创建数据库与表
-3. 操作数据
+1. Object-relational Mapping
+2. Database and Table Creation
+3. Data Operation
 
-# 模型绑定
-WCDB 基于 Swift 4.0 的 `Codable` 协议实现模型绑定的过程。
+# Object-relational Mapping
 
-对于已经存在的 `Sample` 类：
+It's implemented through `Codable` protocol of Swift 4.0.
+
+As for an existing `Sample` class:
 
 ```swift
 class Sample {
@@ -16,7 +17,7 @@ class Sample {
 }
 ```
 
-可通过以下代码将 `Sample` 类的 `identifier` 和 `description` 两个变量绑定到了表中同名字段：
+The following code will bind the `identifier` and `description` of `Sample` to the same name column in the table:
 
 ```swift
 class Sample: TableCodable {
@@ -32,32 +33,34 @@ class Sample: TableCodable {
 }
 ```
 
-这部分代码基本都是固定模版，暂时不用理解其每一句的具体含义，我们会在[模型绑定][Swift-Object-Relational-Mapping]一章中进行进一步介绍。
+It's basically a fixed template code that developers do not have to understand it at this time. We'll take a closer look at the [Object-relational Mapping][Swift-Object-Relational-Mapping] chapter.
 
-# 创建数据库与表
-**One line of code** 是 WCDB 接口设计的一个基本原则，绝大部分的便捷接口都可以通过一行代码完成。
+# Database and Table Creation
 
-### 创建数据库对象
+** One line of code ** is a basic principle of WCDB interface design. Most of the convenient interface can be done by one line of code.
+
+### Create A Database Object
 
 ```swift
 let database = Database(withPath: "~/Intermediate/Directories/Will/Be/Created/sample.db")
 ```
 
-WCDB 会在创建数据库文件的同时，创建路径中所有未创建文件夹。
+WCDB will also creates all the unexisting folders in the path while creating the database file.
 
-### 创建数据库表
+### Create A Table
 
 ```swift
-// 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, description TEXT)
+// The following code is equivalent to th SQL：CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, description TEXT)
 try database.create(table: "sampleTable", of: Sample.self)
 ```
 
-对于已进行模型绑定的类，同样只需一行代码完成。
+For a bound class, table creation can also be done by one line of code.
 
-# 操作数据
-基本的增删查改同样是 **One line of code**
+# Data Operation
 
-### 插入操作
+The basic CRUD is also **One line of code**.
+
+### Insert
 
 ```swift
 //Prepare data
@@ -68,13 +71,13 @@ object.description = "sample_insert"
 try database.insert(objects: object, intoTable: "sampleTable")
 ```
 
-### 查找操作
+### Select
 
 ```swift
 let objects: [Sample] = try database.getObjects(fromTable: "sampleTable")
 ```
 
-### 更新操作
+### Update
 
 ```swift
 //Prepare data
@@ -87,18 +90,21 @@ try database.update(table: "sampleTable",
                     with: object)
 ```
 
-> 类似 `Sample.Properties.identifier > 0` 的语法是 WCDB 的特性，它能通过 Swift 语法来进行 SQL 操作，我们将在[语言集成查询][Swift-WCDB-Integrated-Language-Query]一章中进行进一步的介绍。
+<!-- A syntax similar to `Sample.Properties.identifier> 0 'is a feature of WCDB that can be SQL-manipulated through Swift syntax as we will see in the chapter [Swift-WCDB-Integrated-Language-Query] Further introduction. -->
 
-### 删除操作
+> A symtax similar to `Sample.Properties.identifier > 0` is a feature of WCDB called WINQ, which can manipulate the SQL through Swift syntax. We'll take a closer look at the [WCDB Integrated Language Query][Swift-WCDB-Integrated-Language-Query] chapter.
+
+### Delete
 
 ```swift
 try database.delete(fromTable: "sampleTable")
 ```
 
-# 更多教程
+# More Tutorials
 
-本章简单介绍了 WCDB Swift 进行操作的过程，并展示了基本的用法。
-后续将对里面的逐个细节进行详细介绍。建议**按照顺序阅读基础教程部分**，而进阶教程则可以按照个人需求选择阅读。
+This chapter gives a brief introduction to WCDB Swift and shows the basic usage.
 
-[Swift-WCDB-Integrated-Language-Query]: Swift-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
-[Swift-Object-Relational-Mapping]: Swift-%e6%a8%a1%e5%9e%8b%e7%bb%91%e5%ae%9a
+We will introduced the details at the following chapters. It is recommended to **read the basic tutorial section in order**, while advanced tutorials can choose to read based on your individual needs.
+
+[Swift-WCDB-Integrated-Language-Query]: Swift-Language+Integrated+Query
+[Swift-Object-Relational-Mapping]: Swift-Object-relational+Mapping
