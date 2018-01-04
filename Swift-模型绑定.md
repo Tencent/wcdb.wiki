@@ -176,7 +176,7 @@ class Sample: TableCodable {
 索引通过索引后缀与索引绑定的映射实现。
 1. 对于需要特别指明索引存储顺序的字段，可以通过 `asIndex(orderBy:)` 函数指定，如 `description.asIndex(orderBy: .descending)`。
 2. 对于具有唯一性的索引，可以通过 `isUnique:` 参数指定，如 `IndexBinding(isUnique: true, indexesBy: identifier)`。
-3. 对于由多个字段组成的联合索引，可以通过 `indexesBy:` 进行制定，如 `(indexesBy: multiIndexPart1, multiIndexPart2.asIndex(orderBy: .ascending))`
+3. 对于由多个字段组成的联合索引，可以通过 `indexesBy:` 进行指定，如 `(indexesBy: multiIndexPart1, multiIndexPart2.asIndex(orderBy: .ascending))`
 
 > 完整的索引名为表名+索引后缀，如：表 "sampleTable" 的索引分别为 "sampleTable_uniqueIndex"、"sampleTable_descendingIndex" 和 "sampleTable_multiIndex"。
 
