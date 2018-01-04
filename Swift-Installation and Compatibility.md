@@ -38,7 +38,6 @@ end
 ```
 
 Then executed at the command line in the `podfile` directory:
-然后在 `podfile` 同目录下命令行执行：
 
 ```shell
 pod install --verbose
@@ -62,48 +61,44 @@ Create a `cartfile` file in the project directory and add `github "Tencent/WCDB"
 github "Tencent/WCDB"
 ```
 
-> Beta 版本的 WCDB Swift 需使用以下 cartfile 配置：
->
-> `github "Tencent/WCDB" "dev"`
+### Compile and Generate the Dynamic Library
 
-### 编译生成动态库
-
-在工程目录命令行执行：
+Executed at the command line in the `cartfile` directory:
 
 ```shell
 carthage update
 ```
 
-完成后可以在 `Carthage/Build` 目录下找到生成的对应 iOS 或 macOS 平台动态库 `WCDBSwift.framework`
+After completed, you can find the generated dynamic library `WCDBSwift.framework` for iOS or macOS platform in the `Carthage/Build` directory.
 
-### 链入动态库
+### Link Dynamic Library
 
-打开工程，并将对应 iOS 或 macOS 平台的动态库，拖入工程设置的 `Build Phases` -> `Link Binary and Libraries` 中。
+Open your project and drag the specific dynamic library into `Build Phases` -> `Link Binary and Libraries` at the project setting.
 
-同样在 `Build Phases` 中，选择 `+` 选项，在弹出菜单中选择 `New Run Script Phase`。在创建的脚本中添加 
+Also in `Build Phases`, select the `+` option and choose `New Run Script Phase` in the pop-up menu. Add the following command in the created script:
 
 ```shell
 carthage copy-frameworks
 ```
 
-并在 `Input Files` 中添加对应 iOS 或 macOS 平台的动态库路径，如
+Then add dynamic library library path for the specific platform in `Input Files`:
 
-* iOS：`$(SRCROOT)/Carthage/Build/iOS/WCDB.framework`
-* macOS：`$(SRCROOT)/Carthage/Build/Mac/WCDB.framework`
+* iOS：`$(SRCROOT)/Carthage/Build/iOS/WCDBSwift.framework`
+* macOS：`$(SRCROOT)/Carthage/Build/Mac/WCDBSwift.framework`
 
-以下是一份 iOS 平台工程的配置示例：
+Here's an example project setting for iOS:
 
 ![carthage_sample](assets/swift/carthage_sample.png)
 
-### 引入 WCDBSwift
+### Link WCDBSwift
 
-在需要使用 WCDB Swift 的源代码文件头通过 `import WCDBSwift` 引入即可。
+It would be imported by using `import WCDBSwift` at the source code header.
 
-# 通过源码安装
+# Install via Source Code
 
-### 获取 WCDB Swift 源码
+### Get WCDB Swift Source Code
 
-WCDB Swift 包含了 sqlcipher 的子模块，因此也需对其进行更新。在命令行中执行：
+SQLCipher submodule should be updated as well. Executed at the command line:
 
 ```shell
 git clone https://github.com/Tencent/wcdb.git
@@ -111,25 +106,21 @@ cd wcdb
 git submodule update --init sqlcipher
 ```
 
-> Beta 版本的 WCDB Swift 需使用以下命令 clone 源代码
->
-> `git clone https://github.com/Tencent/wcdb.git -b dev`
+### Link Project
 
-### 链入工程文件
+Drag `WCDB.swift.xcodeproj` in `/swift` into your project and add `WCDBSwift.framework` into `Build Phases` -> `Target Dependencies`.
 
-将 `wcdb/swift` 目录下的 `WCDB.swift.xcodeproj` 拖入你的工程文件中，并在工程配置的 `Build Phases` -> `Target Dependencies` 中添加 `WCDBSwift.framework`
+### Link Dynamic Library
 
-### 链入动态库
+Also, add `WCDBSwift.framework` and `libz.tbd` into `Link Binary and Libraries` in `Build Phases`.
 
-同样在工程配置的 `Build Phases` 的 `Link Binary and Libraries` 添加 `WCDBSwift.framework` 和 `libz.tbd` 
-
-以下是一个完成链入的配置示例：
+Here's an example linked project setting:
 
 ![git_clone_sample](assets/swift/git_clone_sample.png)
 
-### 引入 WCDBSwift
+### Link WCDBSwift
 
-在需要使用 WCDB Swift 的源代码文件头通过 `import WCDBSwift` 引入即可。
+It would be imported by using `import WCDBSwift` at the source code header.
 
 [Cocoapods-Installation]: https://guides.cocoapods.org/using/getting-started.html#installation
 [Carthage-Installation]: https://github.com/Carthage/Carthage#installing-carthage
