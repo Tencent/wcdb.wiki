@@ -13,7 +13,7 @@ WCDB Swift 提供的默认配置为：
 
 # 加密
 
-> SQLite 支持的配置列表可参考其[官方文档][]。
+> SQLite 支持的配置列表可参考其[官方文档][SQLite-Pragma]。
 
 加密功能可通过 `setCipher(key:pageSize:)` 接口开启，其函数原型为：
 
