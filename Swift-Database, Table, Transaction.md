@@ -283,7 +283,7 @@ DispatchQueue(label: "other thread").async {
 try database.run(transaction: {
     try database.insert(objects: object, intoTable: "sampleTable")
     let objects = try database.getObjects(fromTable: "sampleTable")
-    print(objects.count) // 可能输出 1
+    print(objects.count) // 输出 1
 })
 ```
 
