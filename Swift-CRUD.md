@@ -286,8 +286,6 @@ func getRows(on columnResultConvertibleList: [ColumnResultConvertible],
 
 这里只需了解 `Sample.Properties.identifier.max()` 是遵循 `ColumnResultConvertible` 协议的对象，用于查找 `identifier` 列的最大值。
 
-它们都是遵循 `ColumnResultConvertible` 协议的对象
-
 试考虑，表中的数据可以想象为一个矩阵的存在，假设其数据如下：
 
 | identifier | description |

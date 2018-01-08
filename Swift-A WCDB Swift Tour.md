@@ -85,9 +85,9 @@ let object = Sample()
 object.description = "sample_update"
 //Update
 try database.update(table: "sampleTable",
-                    on: Sample.Properties.description,
-                    where: Sample.Properties.identifier > 0
-                    with: object)
+                       on: Sample.Properties.description,
+                     with: object,
+                    where: Sample.Properties.identifier > 0)
 ```
 
 > A symtax similar to `Sample.Properties.identifier > 0` is a feature of WCDB called WINQ, which can manipulate the SQL through Swift syntax. We'll take a closer look at the [WCDB Integrated Language Query][Swift-WCDB-Integrated-Language-Query] chapter.

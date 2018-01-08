@@ -108,7 +108,7 @@ git submodule update --init sqlcipher
 
 ### 链入工程文件
 
-将 `wcdb/swift` 目录下的 `WCDB.swift.xcodeproj` 拖入你的工程文件中，并在工程配置的 `Build Phases` -> `Target Dependencies` 中添加 `WCDBSwift.framework`
+将 `wcdb/swift` 目录下的 `WCDB.swift.xcodeproj` 拖入你的工程文件中，并在工程配置的 `Build Phases` -> `Target Dependencies` 中添加 `WCDBSwift`
 
 ### 链入动态库
 

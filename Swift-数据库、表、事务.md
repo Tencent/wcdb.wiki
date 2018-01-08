@@ -113,7 +113,7 @@ print(database2.isOpened) // 输出 true。WCDB Swift 同一路径的数据库�
 与打开数据库相对应，**关闭数据库一般情况下也不需要开发者手动调用**。当没有指向 `Database` 所共享的 `Core` 时，**数据库会自动关闭**，并回收内存。
 
 ```swift
-{
+do {
     let database1 = Database(withPath: filePath)
     try database1.create(table: "sampleTable", of: Sample.self) // 数据库此时会被自动打开
     print(database1.isOpened) // 输出 true

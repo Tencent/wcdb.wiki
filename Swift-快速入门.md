@@ -82,9 +82,9 @@ let object = Sample()
 object.description = "sample_update"
 //Update
 try database.update(table: "sampleTable",
-                    on: Sample.Properties.description,
-                    where: Sample.Properties.identifier > 0
-                    with: object)
+                       on: Sample.Properties.description,
+                     with: object,
+                    where: Sample.Properties.identifier > 0)
 ```
 
 > 类似 `Sample.Properties.identifier > 0` 的语法是 WCDB 的特性，它能通过 Swift 语法来进行 SQL 操作，我们将在[语言集成查询][Swift-WCDB-Integrated-Language-Query]一章中进行进一步的介绍。
