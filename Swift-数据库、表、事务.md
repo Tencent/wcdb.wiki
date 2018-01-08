@@ -139,7 +139,7 @@ let database = Database(withPath: filePath)
 print(database.canOpen) // 输出 true
 print(database.isOpened) // 输出 true
 database.close()
-print(database.canOpen) // 输出 false
+print(database.isOpened) // 输出 false
 ```
 
 > WCDB Swift 也提供了 `blockade`、`unblockade` 和 `isBlockaded` 接口用于分步执行关闭数据库操作，可参考[相关接口文档][Swift-API-Reference-Close-OnClosed]
