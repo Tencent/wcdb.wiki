@@ -112,7 +112,7 @@ git submodule update --init sqlcipher
 
 ### 链入动态库
 
-同样在工程配置的 `Build Phases` 的 `Link Binary and Libraries` 添加 `WCDBSwift.framework` 和 `libz.tbd` 
+同样在工程配置的 `Build Phases` 的 `Link Binary and Libraries` 添加 `WCDBSwift.framework`
 
 以下是一个完成链入的配置示例：
 

@@ -108,11 +108,11 @@ git submodule update --init sqlcipher
 
 ### Link Project
 
-Drag `WCDB.swift.xcodeproj` in `/swift` into your project and add `WCDBSwift.framework` into `Build Phases` -> `Target Dependencies`.
+Drag `WCDB.swift.xcodeproj` in `wcdb/swift` into your project and add `WCDBSwift` into `Build Phases` -> `Target Dependencies`.
 
 ### Link Dynamic Library
 
-Also, add `WCDBSwift.framework` and `libz.tbd` into `Link Binary and Libraries` in `Build Phases`.
+Also, add `WCDBSwift.framework` into `Link Binary and Libraries` in `Build Phases`.
 
 Here's an example linked project setting:
 
