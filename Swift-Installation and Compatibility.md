@@ -88,7 +88,7 @@ Then add dynamic library library path for the specific platform in `Input Files`
 
 Here's an example project setting for iOS:
 
-![carthage_sample](assets/swift/carthage_sample.png)
+![carthage_sample][Carthage-Sample]
 
 ### Link WCDBSwift
 
@@ -116,7 +116,7 @@ Also, add `WCDBSwift.framework` and `libz.tbd` into `Link Binary and Libraries` 
 
 Here's an example linked project setting:
 
-![git_clone_sample](assets/swift/git_clone_sample.png)
+![git_clone_sample][Git-Clone-Sample]
 
 ### Link WCDBSwift
 

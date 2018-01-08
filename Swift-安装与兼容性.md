@@ -88,7 +88,7 @@ carthage copy-frameworks
 
 以下是一份 iOS 平台工程的配置示例：
 
-![carthage_sample](assets/swift/carthage_sample.png)
+![carthage_sample][Carthage-Sample]
 
 ### 引入 WCDBSwift
 
@@ -120,7 +120,7 @@ git submodule update --init sqlcipher
 
 以下是一个完成链入的配置示例：
 
-![git_clone_sample](assets/swift/git_clone_sample.png)
+![git_clone_sample][Git-Clone-Sample]
 
 ### 引入 WCDBSwift
 
