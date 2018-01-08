@@ -106,10 +106,6 @@ cd wcdb
 git submodule update --init sqlcipher
 ```
 
-> Beta 版本的 WCDB Swift 需使用以下命令 clone 源代码
->
-> `git clone https://github.com/Tencent/wcdb.git -b dev`
-
 ### 链入工程文件
 
 将 `wcdb/swift` 目录下的 `WCDB.swift.xcodeproj` 拖入你的工程文件中，并在工程配置的 `Build Phases` -> `Target Dependencies` 中添加 `WCDBSwift.framework`
