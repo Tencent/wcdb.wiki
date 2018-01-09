@@ -69,7 +69,7 @@ github "Tencent/WCDB"
 carthage update
 ```
 
-完成后可以在 `Carthage/Build` 目录下找到生成的对应 iOS 或 macOS 平台动态库 `WCDBSwift.framework`
+完成后可以在 `Carthage/Build` 目录下找到生成的对应 iOS 或 macOS 平台动态库 `WCDBSwift.framework`, `sqlcipher.swift.framework`, `sqliterk.swift.framework`
 
 ### 链入动态库
 
@@ -83,8 +83,14 @@ carthage copy-frameworks
 
 并在 `Input Files` 中添加对应 iOS 或 macOS 平台的动态库路径，如
 
-* iOS：`$(SRCROOT)/Carthage/Build/iOS/WCDBSwift.framework`
-* macOS：`$(SRCROOT)/Carthage/Build/Mac/WCDBSwift.framework`
+* iOS：
+	* `$(SRCROOT)/Carthage/Build/iOS/WCDBSwift.framework`
+	* `$(SRCROOT)/Carthage/Build/iOS/sqlcipher.swift.framework`
+	* `$(SRCROOT)/Carthage/Build/iOS/sqliterk.swift.framework`
+* macOS：
+	* `$(SRCROOT)/Carthage/Build/Mac/WCDBSwift.framework`
+	* `$(SRCROOT)/Carthage/Build/Mac/sqlcipher.swift.framework`
+	* `$(SRCROOT)/Carthage/Build/Mac/sqliterk.swift.framework`
 
 以下是一份 iOS 平台工程的配置示例：
 
@@ -112,7 +118,7 @@ git submodule update --init sqlcipher
 
 ### 链入动态库
 
-同样在工程配置的 `Build Phases` 的 `Link Binary and Libraries` 添加 `WCDBSwift.framework`
+同样在工程配置的 `General` -> `Enbedded Binaries` 中添加 `WCDBSwift.framework`。
 
 以下是一个完成链入的配置示例：
 

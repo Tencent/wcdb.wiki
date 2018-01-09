@@ -69,7 +69,8 @@ Executed at the command line in the `cartfile` directory:
 carthage update
 ```
 
-After completed, you can find the generated dynamic library `WCDBSwift.framework` for iOS or macOS platform in the `Carthage/Build` directory.
+After completed, you can find the generated dynamic library `WCDBSwift.framework`, `sqlcipher.swift.framework` and `sqliterk.swift.framework`
+ for iOS or macOS platform in the `Carthage/Build` directory.
 
 ### Link Dynamic Library
 
@@ -83,8 +84,14 @@ carthage copy-frameworks
 
 Then add dynamic library library path for the specific platform in `Input Files`:
 
-* iOS：`$(SRCROOT)/Carthage/Build/iOS/WCDBSwift.framework`
-* macOS：`$(SRCROOT)/Carthage/Build/Mac/WCDBSwift.framework`
+* iOS：
+	* `$(SRCROOT)/Carthage/Build/iOS/WCDBSwift.framework`
+	* `$(SRCROOT)/Carthage/Build/iOS/sqlcipher.swift.framework`
+	* `$(SRCROOT)/Carthage/Build/iOS/sqliterk.swift.framework`
+* macOS：
+	* `$(SRCROOT)/Carthage/Build/Mac/WCDBSwift.framework`
+	* `$(SRCROOT)/Carthage/Build/Mac/sqlcipher.swift.framework`
+	* `$(SRCROOT)/Carthage/Build/Mac/sqliterk.swift.framework`
 
 Here's an example project setting for iOS:
 
@@ -112,7 +119,7 @@ Drag `WCDB.swift.xcodeproj` in `wcdb/swift` into your project and add `WCDBSwift
 
 ### Link Dynamic Library
 
-Also, add `WCDBSwift.framework` into `Link Binary and Libraries` in `Build Phases`.
+Also, add `WCDBSwift.framework` into `General` -> `Enbedded Binaries`.
 
 Here's an example linked project setting:
 
