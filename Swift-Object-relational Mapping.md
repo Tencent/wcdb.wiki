@@ -97,9 +97,9 @@ The declaration of the `ColumnConstraintBinding`'s initialization function is as
 
 ```swift
 ColumnConstraintBinding(
-    isPrimary: Bool = false, // Whether this column is the primary key. Only integer can be defined as primary key. Only one primary key can exist in the column constraints.
+    isPrimary: Bool = false, // Whether this column is the primary key. Only one primary key can exist in the column constraints.
     orderBy term: OrderTerm? = nil, // Whether this column is stored as ascending or descending, when it is the primary key, 
-    isAutoIncrement: Bool = false, // Whether this column supports auto-increment When it is the primary key.
+    isAutoIncrement: Bool = false, // Whether this column supports auto-increment When it is the primary key. Only integer can be defined as auto increment. 
     onConflict conflict: Conflict? = nil, // When this column is the primary key, what should database do on conflict?
     isNotNull: Bool = false, // Whether this column can be null. 该字段是否可以为空
     isUnique: Bool = false, // Whether this column is unique.
