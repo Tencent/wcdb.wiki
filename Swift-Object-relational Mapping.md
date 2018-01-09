@@ -86,8 +86,8 @@ class Sample: TableCodable {
         }
     }
 
-    var isAutoIncrement: Bool = false
-    var lastInsertedRowID: Int64 = 0
+    var isAutoIncrement: Bool = false // Whether insert auto-incremently
+    var lastInsertedRowID: Int64 = 0 // The auto-increment inserted value of primary key
 }
 ```
 
@@ -138,6 +138,8 @@ let specificObject = Sample()
 specificObject.identifier = 10
 try database.insert(objects: specificObject, intoTable: "sampleTable")
 ```
+
+You can define `lastInsertedRowID` in your class to get the inserted value of primary key for auto-increment insertion.
 
 > For a class that will be only inserted incrementally, without the need for specific insertion, you can set `isAutoIncrement` to `true` at definition. As an example: `var isAutoIncrement: Bool { return true }`
 

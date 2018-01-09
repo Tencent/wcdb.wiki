@@ -86,8 +86,8 @@ class Sample: TableCodable {
         }
     }
 
-    var isAutoIncrement: Bool = false
-    var lastInsertedRowID: Int64 = 0
+    var isAutoIncrement: Bool = false // 用于定义是否使用自增的方式插入
+    var lastInsertedRowID: Int64 = 0 // 用于获取自增插入后的主键值
 }
 ```
 
@@ -138,6 +138,8 @@ let specificObject = Sample()
 specificObject.identifier = 10
 try database.insert(objects: specificObject, intoTable: "sampleTable")
 ```
+
+对于自增插入的数据，可以在类内定义 `lastInsertedRowID` 字段，并以此获取插入的值。 
 
 > 若类只会使用自增的方式插入，而不需要指定值的方式插入，可以在定义时直接设置 `isAutoIncrement` 为 `true`。如：`var isAutoIncrement: Bool { return true }`
 
