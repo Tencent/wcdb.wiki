@@ -1,8 +1,8 @@
 在模型绑定一章中，已经介绍了模型绑定及其内建支持的类型。对于不支持的类，则无法进行字段映射。
 ```swift
 class MyClass {
-	var a: Int = 0
-	var b: String = ""
+	var variable1: String = ""
+	var variable2: String = ""
 }
 
 class Sample: TableCodable {
@@ -40,9 +40,10 @@ protocol ColumnDecodable {
 以上述的 `MyClass` 为例，可以以 JSON 的方式对其进行存储，并支持字段映射。JSON 的输出为 `Data`，因此其可以实现为：
 
 ```swift
+// 错误示例，请勿参照
 class MyClass: ColumnCodable {
-    var a: Int
-    var b: String
+    var variable1: String
+    var variable2: String
 
     typealias FundamentalType = Data
 
@@ -50,17 +51,17 @@ class MyClass: ColumnCodable {
         guard value.count > 0 else {
             return nil
         }
-        guard let dictionary = try? JSONDecoder().decode([String: Any].self, from: value) else {
+        guard let dictionary = try? JSONDecoder().decode([String: String].self, from: value) else {
             return nil
         }
-        a = dictionary["a"] as? Int ?? 0
-        b = dictionary["b"] as? String ?? ""
+        variable1 = dictionary["variable1"] as? String ?? ""
+        variable2 = dictionary["variable2"] as? String ?? ""
     }
 
     func archivedValue() -> Data? {
         return try? JSONEncoder().encode([
-            "a": a,
-            "b": b])
+            "variable1": variable1,
+            "variable2": variable2])
     }
 }
 ```
@@ -68,7 +69,7 @@ class MyClass: ColumnCodable {
 
 ```swift
 class MyClass: ColumnJSONCodable {
-	var a: Int = 0
+	var a: String = ""
 	var b: String = ""
 }
 ```
