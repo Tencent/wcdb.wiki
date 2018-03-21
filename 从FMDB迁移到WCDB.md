@@ -634,7 +634,7 @@ FMDB通过`FMDatabasePoolDelegate`进行配置，但其只能在SQLite Handle创
  WCDB Code
  */
 [wcdb setConfig:^BOOL(std::shared_ptr<WCDB::Handle> handle, WCDB::Error &error) {
-    return handle->exec(WCDB::StatementPragma().pragma(WCDB::Pragma::CacheSize=-2000));
+    return handle->exec(WCDB::StatementPragma().pragma(WCDB::Pragma::CacheSize, -2000));
 } forName:@"CacheSizeConfig"]'
 ```
 
