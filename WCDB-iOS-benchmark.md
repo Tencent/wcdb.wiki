@@ -109,11 +109,11 @@ Synchronous write operations can significantly reduce the performance of write o
 
 We also provide benchmark code for developers to modify parameters or add other benchmarks to repeat verification performance.
 
-The benchmark code is located in the source of the `apple/benchmark/` directory, run as follows:
+The benchmark code is located in the source of the `objc/benchmark/` directory, run as follows:
 
 1. Install [Carthage][Carthage]. Since the benchmark contains a test for FMDB, you need to install FMDB via carthage.
-2. Open the`apple/benchmark/WCDB-benchmark.xcodeprj`. There is four targets: `Benchmark-WCDB-macOS`, `Benchmark-FMDB-macOS`, `Benchmark-WCDB-iOS`, `Benchmark-FMDB-iOS`. Run as you need.
-3. Change the parameters in `apple/benchmark/supporting/iOS/Config.plist` or` apple/benchmark/supporting/macOS/Config.plist` to run different tests.
+2. Open the`objc/benchmark/WCDB-benchmark.xcodeprj`. There is four targets: `Benchmark-WCDB-macOS`, `Benchmark-FMDB-macOS`, `Benchmark-WCDB-iOS`, `Benchmark-FMDB-iOS`. Run as you need.
+3. Change the parameters in `objc/benchmark/supporting/iOS/Config.plist` or` objc/benchmark/supporting/macOS/Config.plist` to run different tests.
 
 [Carthage]: https://github.com/Carthage/Carthage#installing-carthage
-[Benchmark-Result]: https://github.com/Tencent/wcdb/tree/dev/apple/benchmark/result
+[Benchmark-Result]: https://github.com/Tencent/wcdb/tree/master/objc/benchmark/result

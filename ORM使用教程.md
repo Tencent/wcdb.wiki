@@ -116,7 +116,7 @@ SQLite数据库的字段有整型、浮点数、字符串、二进制数据等�
 1. 首先需要安装文件模版。
 
    * 安装脚本集成在WCDB的编译脚本中，只需编译一次WCDB，就会自动安装文件模版。
-   * 也可以手动运行`cd path-to-your-wcdb-dir/apple/xctemplate; make;`手动安装 [文件模版][File-template]。
+   * 也可以手动运行`cd path-to-your-wcdb-dir/tools/templates; sh install.sh;`手动安装 [文件模版][File-template]。
 
 2. 安装完成后重启Xcode，选择新建文件，滚到窗口底部，即可看到对应的文件模版。
 
@@ -275,7 +275,7 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
 1. 首先需要安装文件模版。
 
    - 安装脚本集成在WCDB的编译脚本中，只需编译一次WCDB，就会自动安装文件模版。
-   - 也可以手动运行`cd path-to-your-wcdb-dir/apple/xctemplate; make;`手动安装 [文件模版][File-template]。
+   - 也可以手动运行`cd path-to-your-wcdb-dir/tools/templates; sh install.sh;`手动安装 [文件模版][File-template]。
 
 2. 安装完成后重启Xcode，选择新建文件，滚到窗口底部，即可看到对应的文件模版。
 
@@ -352,17 +352,17 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
 
 
 [iOS-tutorial]: iOS+macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
-[WCTCodingMacro]: https://github.com/Tencent/wcdb/blob/master/apple/WCDB/interface/orm/macro/WCTCodingMacro.h
-[WCTSampleORM]: https://github.com/Tencent/wcdb/blob/master/apple/sample/orm/WCTSampleORM.mm
-[WCTSampleORMIndex]: https://github.com/Tencent/wcdb/blob/master/apple/sample/orm/WCTSampleORMIndex.mm
+[WCTCodingMacro]: https://github.com/Tencent/wcdb/blob/master/objc/WCDB/interface/orm/macro/WCTCodingMacro.h
+[WCTSampleORM]: https://github.com/Tencent/wcdb/blob/master/objc/sample/orm/WCTSampleORM.mm
+[WCTSampleORMIndex]: https://github.com/Tencent/wcdb/blob/master/objc/sample/orm/WCTSampleORMIndex.mm
 [SQLite-CreateIndex]: http://www.sqlite.org/lang_createindex.html
 [SQLite-CreateTable]: http://www.sqlite.org/lang_createtable.html
-[WCTSampleORMColumnConstraint]: https://github.com/Tencent/wcdb/blob/master/apple/sample/orm/WCTSampleORMColumnConstraint.mm
-[WCTSampleORMTableConstraint]: https://github.com/Tencent/wcdb/blob/master/apple/sample/orm/WCTSampleORMTableConstraint.mm
-[File-template]: https://github.com/Tencent/wcdb/blob/master/apple/xctemplate/Makefile
-[builtin]: https://github.com/Tencent/wcdb/tree/master/apple/WCDB/interface/builtin
-[sample_advance]: https://github.com/Tencent/wcdb/blob/master/apple/sample/advance/sample_advance_main.mm
+[WCTSampleORMColumnConstraint]: https://github.com/Tencent/wcdb/blob/master/objc/sample/orm/WCTSampleORMColumnConstraint.mm
+[WCTSampleORMTableConstraint]: https://github.com/Tencent/wcdb/blob/master/objc/sample/orm/WCTSampleORMTableConstraint.mm
+[File-template]: https://github.com/Tencent/wcdb/blob/master/objc/xctemplate/Makefile
+[builtin]: https://github.com/Tencent/wcdb/tree/master/objc/WCDB/interface/builtin
+[sample_advance]: https://github.com/Tencent/wcdb/blob/master/objc/sample/advance/sample_advance_main.mm
 [issue]: https://github.com/Tencent/wcdb/issues
 [Core]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction#%e6%a0%b8%e5%bf%83%e5%b1%82%e6%8e%a5%e5%8f%a3
-[WCTSampleAdvance]: https://github.com/Tencent/wcdb/blob/dev/apple/sample/advance/WCTSampleAdvance.h
-[WCTSampleNoObjectiveCpp]: https://github.com/Tencent/wcdb/blob/dev/apple/sample/advance/WCTSampleNoObjectiveCpp.h
+[WCTSampleAdvance]: https://github.com/Tencent/wcdb/blob/master/objc/sample/advance/WCTSampleAdvance.h
+[WCTSampleNoObjectiveCpp]: https://github.com/Tencent/wcdb/blob/master/objc/sample/advance/WCTSampleNoObjectiveCpp.h

@@ -704,7 +704,7 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
 1. 首先需要安装文件模版。
 
    - 安装脚本集成在WCDB的编译脚本中，只需编译一次WCDB，就会自动安装文件模版。
-   - 也可以手动运行`cd path-to-your-wcdb-dir/apple/xctemplate; make;`手动安装 [文件模版][File-template]。
+   - 也可以手动运行`cd path-to-your-wcdb-dir/objc/templates; sh install.sh;`手动安装 [文件模版][File-template]。
 
 2. 安装完成后重启Xcode，选择新建文件，滚到窗口底部，即可看到对应的文件模版。
 
@@ -790,7 +790,7 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
 [sql-stmt]: http://www.sqlite.org/syntax/sql-stmt.html
 [Core-interface]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction#%e6%a0%b8%e5%bf%83%e5%b1%82%e6%8e%a5%e5%8f%a3
 [wiki]: https://github.com/Tencent/wcdb/wiki
-[Sample-code]: https://github.com/Tencent/wcdb/tree/master/apple/sample
-[WCTSampleAdvance]: https://github.com/Tencent/wcdb/blob/dev/apple/sample/advance/WCTSampleAdvance.h
-[WCTSampleNoObjectiveCpp]: https://github.com/Tencent/wcdb/blob/dev/apple/sample/advance/WCTSampleNoObjectiveCpp.h
-[File-template]: https://github.com/Tencent/wcdb/blob/master/apple/xctemplate/Makefile
+[Sample-code]: https://github.com/Tencent/wcdb/tree/master/objc/sample
+[WCTSampleAdvance]: https://github.com/Tencent/wcdb/blob/master/objc/sample/advance/WCTSampleAdvance.h
+[WCTSampleNoObjectiveCpp]: https://github.com/Tencent/wcdb/blob/master/objc/sample/advance/WCTSampleNoObjectiveCpp.h
+[File-template]: https://github.com/Tencent/wcdb/blob/master/objc/xctemplate/Makefile

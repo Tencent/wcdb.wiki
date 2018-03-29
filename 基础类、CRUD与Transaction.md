@@ -404,12 +404,12 @@ while ((multiObject = [multiSelect nextMultiObject])) {
 ```
 
 [iOS-tutorial]: iOS+macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
-[Sample-file]: https://github.com/Tencent/wcdb/blob/master/apple/sample/file/sample_file_main.mm
+[Sample-file]: https://github.com/Tencent/wcdb/blob/master/objc/sample/file/sample_file_main.mm
 [WCTTransaction]: %e5%9f%ba%e7%a1%80%e7%b1%bb%e3%80%81CRUD%e4%b8%8eTransaction#WCTTransaction
-[Sample-transaction]: https://github.com/Tencent/wcdb/blob/master/apple/sample/transaction/sample_transaction_main.mm
-[Sample-table]: https://github.com/Tencent/wcdb/blob/master/apple/sample/table/sample_table_main.mm
-[Sample-convenience]: https://github.com/Tencent/wcdb/blob/master/apple/sample/convenient/sample_convenient_main.mm
-[Sample-chaincall]: https://github.com/Tencent/wcdb/blob/master/apple/sample/chaincall/sample_chaincall_main.mm
-[Sample-core]: https://github.com/Tencent/wcdb/blob/master/apple/sample/core/sample_core_main.mm
-[Sample-advance]: https://github.com/Tencent/wcdb/blob/master/apple/sample/advance/sample_advance_main.mm
+[Sample-transaction]: https://github.com/Tencent/wcdb/blob/master/objc/sample/transaction/sample_transaction_main.mm
+[Sample-table]: https://github.com/Tencent/wcdb/blob/master/objc/sample/table/sample_table_main.mm
+[Sample-convenience]: https://github.com/Tencent/wcdb/blob/master/objc/sample/convenient/sample_convenient_main.mm
+[Sample-chaincall]: https://github.com/Tencent/wcdb/blob/master/objc/sample/chaincall/sample_chaincall_main.mm
+[Sample-core]: https://github.com/Tencent/wcdb/blob/master/objc/sample/core/sample_core_main.mm
+[Sample-advance]: https://github.com/Tencent/wcdb/blob/master/objc/sample/advance/sample_advance_main.mm
 
