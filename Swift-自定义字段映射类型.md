@@ -23,18 +23,20 @@ class Sample: TableCodable {
 `ColumnCodable` 由 `ColumnEncodable` 和 `ColumnDecodable` 组成，以下是它们的原型：
 
 ```swift
-protocol ColumnEncodable {
-    associatedtype FundamentalType: FundamentalColumnType // 基础类型，必须为 Int32, Int64, Double, String 或 Data
-    func archivedValue() -> FundamentalType? // 将该类型转换为基础类型
+public protocol ColumnCodableBase {
+    static var columnType: ColumnType {get}
 }
 
-protocol ColumnDecodable {
-    associatedtype FundamentalType: FundamentalColumnType // 基础类型，必须为 Int32, Int64, Double, String 或 Data
-    init?(with value: FundamentalType) // 将基础类型转换为该类型
+public protocol ColumnEncodable: Encodable, ColumnCodableBase {
+    func archivedValue() -> FundamentalValue // 将该类型转换为基础类型
+}
+
+public protocol ColumnDecodable: Decodable, ColumnCodableBase {
+    init?(with value: FundamentalValue) // 将基础类型转换为该类型
 }
 ```
 
-`FundamentalType` 定义了该类在数据库中存储的形式。例如，`Int` 可以以 `Int64` 的形式存储。`Date` 既可以以时间戳 `Int64` 的形式存储，也可以以 JSON 序列化后 `Data` 的形式存储。这需要开发者自行确定。
+`FundamentalValue` 为该类在数据库中存储的形式。例如，`Int` 可以以 `Int64` 的形式存储。`Date` 既可以以时间戳 `Double` 的形式存储，也可以以 JSON 序列化后 `Data` 的形式存储。这需要开发者自行确定。
 而 `archivedValue` 和 `init?(with:)` 实际上就是序列化和反序列化的过程。
 
 以上述的 `MyClass` 为例，可以以 JSON 的方式对其进行存储，并支持字段映射。JSON 的输出为 `Data`，因此其可以实现为：
@@ -45,23 +47,29 @@ class MyClass: ColumnCodable {
     var variable1: String
     var variable2: String
 
-    typealias FundamentalType = Data
+    static var columnType: ColumnType {
+        return .BLOB
+    }
 
-    required init?(with value: Data) {
-        guard value.count > 0 else {
+    required init?(with value: FundamentalValue) {
+        let data = value.dataValue
+        guard data.count > 0 else {
             return nil
         }
-        guard let dictionary = try? JSONDecoder().decode([String: String].self, from: value) else {
+        guard let dictionary = try? JSONDecoder().decode([String: String].self, from: data) else {
             return nil
         }
         variable1 = dictionary["variable1"] as? String ?? ""
         variable2 = dictionary["variable2"] as? String ?? ""
     }
 
-    func archivedValue() -> Data? {
-        return try? JSONEncoder().encode([
+    func archivedValue() -> FundamentalValue {
+        guard let data = try? JSONEncoder().encode([
             "variable1": variable1,
-            "variable2": variable2])
+            "variable2": variable2]) else {
+            return FundamentalValue(data)
+        }
+        return FundamentalValue(nil)
     }
 }
 ```
