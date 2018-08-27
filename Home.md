@@ -4,10 +4,10 @@
 [![WeChat Approved Android](https://img.shields.io/badge/Wechat_Approved_Android-1.0.5-brightgreen.svg)](https://github.com/Tencent/wcdb/blob/master/README.md#wcdb-for-android)
 [![Platform](https://img.shields.io/badge/Platform-%20iOS%20%7C%20macOS%20%7C%20Android-brightgreen.svg)](https://github.com/Tencent/wcdb/wiki)
 
-**WCDB相关讨论可以加我们的QQ群**
-WCDB 技术交流群： [190485752](https://jq.qq.com/?_wv=1027&k=4AwYhpm)
-WCDB iOS/macOS 群： [708134978](https://jq.qq.com/?_wv=1027&k=5o1zqRI)
-WCDB Android 群： [868268492](https://jq.qq.com/?_wv=1027&k=59TFKXE)
+**WCDB 相关讨论可以加我们的QQ群**  
+* WCDB 技术交流群： [190485752](https://jq.qq.com/?_wv=1027&k=4AwYhpm)  
+* WCDB iOS/macOS 群： [708134978](https://jq.qq.com/?_wv=1027&k=5o1zqRI)  
+* WCDB Android 群： [868268492](https://jq.qq.com/?_wv=1027&k=59TFKXE)  
 
 # WCDB
 
