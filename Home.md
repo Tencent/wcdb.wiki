@@ -59,6 +59,7 @@ WCDB是一个高效、完整、易用的移动数据库框架，基于[SQLCipher
 * **通过Carthage安装**：
   1. 先安装[Carthage](https://github.com/Carthage/Carthage#installing-carthage)；
   2. 在Cartfile中添加 `github "Tencent/WCDB"`，并执行`carthage update`；
+  > 对于不需要 bitcode 的开发者，可以指定 `--configuration WithoutBitcode`，以降低二进制的包大小。
   3. 将 `Carthage/Build/`目录下iOS或Mac的 `WCDB.framework` 添加到你的项目工程配置的`Build Phases`->`Linked Binary and Libraries`中。
   4. 点击你的项目工程配置的`Build Phases`中的`+`选项，在弹出菜单中选择`New Run Script Phase`。在创建的脚本中添加 `carthage copy-frameworks` ，并在`Input Files`中添加对应平台的路径`$(SRCROOT)/Carthage/Build/iOS/WCDB.framework` 或 `$(SRCROOT)/Carthage/Build/Mac/WCDB.framework`。
   5. 在你的代码文件头引入头文件`#import <WCDB/WCDB.h>`。
