@@ -71,7 +71,7 @@ carthage update
 
 > 对于不需要 bitcode 的开发者，可以指定 `--configuration WithoutBitcode`，以降低二进制的包大小。
 
-完成后可以在 `Carthage/Build` 目录下找到生成的对应 iOS 或 macOS 平台动态库 `WCDBSwift.framework`, `sqlcipher.swift.framework`, `sqliterk.swift.framework`
+完成后可以在 `Carthage/Build` 目录下找到生成的对应 iOS 或 macOS 平台动态库 `WCDBSwift.framework`
 
 ### 链入动态库
 
@@ -87,12 +87,8 @@ carthage copy-frameworks
 
 * iOS：
 	* `$(SRCROOT)/Carthage/Build/iOS/WCDBSwift.framework`
-	* `$(SRCROOT)/Carthage/Build/iOS/sqlcipher.swift.framework`
-	* `$(SRCROOT)/Carthage/Build/iOS/sqliterk.swift.framework`
 * macOS：
 	* `$(SRCROOT)/Carthage/Build/Mac/WCDBSwift.framework`
-	* `$(SRCROOT)/Carthage/Build/Mac/sqlcipher.swift.framework`
-	* `$(SRCROOT)/Carthage/Build/Mac/sqliterk.swift.framework`
 
 以下是一份 iOS 平台工程的配置示例：
 
