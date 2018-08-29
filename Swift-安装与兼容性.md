@@ -26,7 +26,7 @@ pod repo update
 
 ### 添加 Podfile 配置
 
-在工程目录下创建 `podfile` 文件，并在对应 target 下添加 `pod 'WCDB.swift'` 和 `use_frameworks!` 。以下是一份示例 `podfile` 文件：
+在工程目录下创建 `podfile` 文件，并在对应 target 下添加 `pod 'WCDB.swift'`。以下是一份示例 `podfile` 文件：
 
 ```ruby
 platform :ios, '8.0'
@@ -68,6 +68,8 @@ github "Tencent/WCDB"
 ```shell
 carthage update
 ```
+
+> 对于不需要 bitcode 的开发者，可以指定 `--configuration WithoutBitcode`，以降低二进制的包大小。
 
 完成后可以在 `Carthage/Build` 目录下找到生成的对应 iOS 或 macOS 平台动态库 `WCDBSwift.framework`, `sqlcipher.swift.framework`, `sqliterk.swift.framework`
 
