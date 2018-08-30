@@ -274,8 +274,8 @@ WCDB基于WINQ，引入了Objective-C++代码，因此对于所有引入WCDB的�
 
 1. 首先需要安装文件模版。
 
-   - 安装脚本集成在WCDB的编译脚本中，只需编译一次WCDB，就会自动安装文件模版。
-   - 也可以手动运行`cd path-to-your-wcdb-dir/tools/templates; sh install.sh;`手动安装 [文件模版][File-template]。
+   - 未获取 WCDB 的 Github 仓库的开发者，可以在命令执行 `curl https://raw.githubusercontent.com/Tencent/wcdb/master/tools/templates/install.sh -s | sh`
+   - 已获取 WCDB 的 Github 仓库的开发者，可以手动运行 `cd path-to-your-wcdb-dir/tools/templates; sh install.sh;` 手动安装 [文件模版][File-template]。
 
 2. 安装完成后重启Xcode，选择新建文件，滚到窗口底部，即可看到对应的文件模版。
 
