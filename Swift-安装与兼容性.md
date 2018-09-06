@@ -26,7 +26,7 @@ pod repo update
 
 ### 添加 Podfile 配置
 
-在工程目录下创建 `podfile` 文件，并在对应 target 下添加 `pod 'WCDB.swift'`。以下是一份示例 `podfile` 文件：
+在工程目录下创建 `podfile` 文件，并在对应 target 下添加 `pod 'WCDB.swift'` 和 `use_frameworks!`。以下是一份示例 `podfile` 文件：
 
 ```ruby
 platform :ios, '8.0'
