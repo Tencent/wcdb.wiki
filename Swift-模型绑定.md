@@ -334,7 +334,7 @@ try database.create(table: "sampleTable", of: Sample.self)
 文件和代码模版都在源代码的 `tools/templates` 目录下
 
 - 未获取 WCDB 的 Github 仓库的开发者，可以在命令执行 `curl https://raw.githubusercontent.com/Tencent/wcdb/master/tools/templates/install.sh -s | sh`
-- 已获取 WCDB 的 Github 仓库的开发者，可以手动运行 `cd path-to-your-wcdb-dir/tools/templates; sh install.sh;` 手动安装 [文件模版][File-template]。
+- 已获取 WCDB 的 Github 仓库的开发者，可以手动执行 `cd path-to-your-wcdb-dir/tools/templates; sh install.sh;` 。
 
 
 ### 文件模版
