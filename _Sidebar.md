@@ -43,6 +43,7 @@
 Android
 ---------
 * [接入和迁移](Android%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%BF%81%E7%A7%BB)
+* [接入Room ORM][android-room]
 * [数据库修复](Android%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BF%AE%E5%A4%8D)
 * [Benchmark](Android-Benchmark)
 
@@ -92,3 +93,4 @@ API 文档
 [Apple-Swift-API]: https://tencent.github.io/wcdb/references/apple_swift/
 [Android-API]: https://tencent.github.io/wcdb/references/android/
 
+[android-room]: https://github.com/Tencent/wcdb/wiki/Android-WCDB-%E4%BD%BF%E7%94%A8-Room-ORM-%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%91%E5%AE%9A
