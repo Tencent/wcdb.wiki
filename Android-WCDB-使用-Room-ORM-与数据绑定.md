@@ -52,6 +52,7 @@ SQLiteDatabase sqlite = ((WCDBDatabase)db.getOpenHelper().getWritableDatabase())
 
 或者在初始化时设置 callback
 
+```java
 MyDatabase db = Room.databaseBuilder(...)
         .openHelperFactory(new WCDBOpenHelperFactory(...))
 
@@ -67,6 +68,7 @@ MyDatabase db = Room.databaseBuilder(...)
                 })
 
         .build();
+```
 
 [room]: https://developer.android.com/topic/libraries/architecture/room
 [room-codelabs]: https://codelabs.developers.google.com/codelabs/android-room-with-a-view
