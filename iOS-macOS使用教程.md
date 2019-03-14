@@ -172,7 +172,7 @@ BOOL result = [transaction begin];
 result = [transaction commit];
 if (!result) {
     [transaction rollback];
-    NSLog(@"%@", [transaction getError]);
+    NSLog(@"%@", [transaction error]);
 }
 ```
 
