@@ -163,6 +163,10 @@ export ANDROID_NDK_ROOT='/path/to/ndk'
 
 API 文档请参看 [这里][wcdb-docs-android] （英文）。
 
+## 隐私政策
+
+隐私政策请参看 [这里][wcdb-privacy]。
+
 [sqlcipher]: https://github.com/sqlcipher/sqlcipher
 [android-migrate]: Android%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%BF%81%E7%A7%BB
 [android-repair]: Android%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BF%AE%E5%A4%8D
@@ -173,3 +177,4 @@ API 文档请参看 [这里][wcdb-docs-android] （英文）。
 [Benchmark-iOS]: %e6%80%a7%e8%83%bd%e6%95%b0%e6%8d%ae%e4%b8%8eBenchmark
 [Porting-FMDB-to-WCDB]: %e4%bb%8eFMDB%e8%bf%81%e7%a7%bb%e5%88%b0WCDB
 [Sample-code-iOS]: https://github.com/Tencent/wcdb/tree/master/objc/sample
+[wcdb-privacy]: https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/GepveGs4q4eAgpoh
