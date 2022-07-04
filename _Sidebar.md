@@ -56,6 +56,7 @@ API 文档
 ## 常见问题
 
 * [常见问题解答][FAQ]
+* [隐私政策][wcdb-privacy]
 
 [iOS-tutorial]: iOS-macOS%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b
 [iOS-tutorial-English]: iOS-macOS-Tutorial
@@ -94,3 +95,5 @@ API 文档
 [Android-API]: https://tencent.github.io/wcdb/references/android/
 
 [android-room]: https://github.com/Tencent/wcdb/wiki/Android-WCDB-%E4%BD%BF%E7%94%A8-Room-ORM-%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%91%E5%AE%9A
+
+[wcdb-privacy]: https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/GepveGs4q4eAgpoh
