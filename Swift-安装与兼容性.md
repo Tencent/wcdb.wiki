@@ -30,7 +30,7 @@ pod repo update
 在工程目录下创建 `podfile` 文件，并在对应 target 下添加 `pod 'WCDB.swift'` 和 `use_frameworks!`。以下是一份示例 `podfile` 文件：
 
 ```ruby
-platform :ios, '8.0'
+platform :ios, '13.0'
 use_frameworks!
 
 target 'Sample' do
