@@ -36,7 +36,7 @@ public protocol ColumnDecodable: Decodable, ColumnCodableBase {
 }
 ```
 
-`FundamentalValue` 为该类在数据库中存储的形式。例如，`Int` 可以以 `Int64` 的形式存储。`Date` 既可以以时间戳 `Double` 的形式存储，也可以以 JSON 序列化后 `Data` 的形式存储。这需要开发者自行确定。
+`Value` 为该类在数据库中存储的形式。例如，`Int` 可以以 `Int64` 的形式存储。`Date` 既可以以时间戳 `Double` 的形式存储，也可以以 JSON 序列化后 `Data` 的形式存储。这需要开发者自行确定。
 而 `archivedValue` 和 `init?(with:)` 实际上就是序列化和反序列化的过程。
 
 以上述的 `MyClass` 为例，可以以 JSON 的方式对其进行存储，并支持字段映射。JSON 的输出为 `Data`，因此其可以实现为：

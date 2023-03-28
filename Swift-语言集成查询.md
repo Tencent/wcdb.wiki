@@ -20,62 +20,62 @@ let statementInsert = StatementInsert().insert(intoTable: "sampleTable",
 print(statementInsert.description) // 输出 "INSERT INTO sampleTable(identifier) VALUES(1)"
 ```
 
-# ColumnResult
+# ResultColumn
 
-`ColumnResult` 通常代表数据库查询中的结果，如 [`Select` 语句中的 `result-column`][SQLite-Syntax-Select]，指定了期望查询的结果。
+`ResultColumn` 通常代表数据库查询中的结果，如 [`Select` 语句中的 `result-column`][SQLite-Syntax-Select]，指定了期望查询的结果。
 
 ```swift
 let identifierColumn = Column(named: "identifier")
-let identifierColumnResult = ColumnResult(with: identifierColumn)
-let statementSelect = StatementSelect().select(identifierColumnResult).from("sampleTable")
+let identifierResultColumn = ResultColumn(with: identifierColumn)
+let statementSelect = StatementSelect().select(identifierResultColumn).from("sampleTable")
 print(statementSelect.description) // 输出 "SELECT identifier FROM sampleTable"
 ```
 
 # Convertible
 
-细心观察语法中的描述可以发现，许多节点的参数可以不止一种。以刚才提到的 `ColumnResult` 为例。
+细心观察语法中的描述可以发现，许多节点的参数可以不止一种。以刚才提到的 `ResultColumn` 为例。
 
 ![WINQ-Column-Result][WINQ-Column-Result]
 
-可以看到，`Expression` 也可以转换为 `ColumnResult`。
+可以看到，`Expression` 也可以转换为 `ResultColumn`。
 
-我们再回到 `StatementSelect` 语句的 `select` 函数，倘若它只接受 `ColumnResult` 类作为参数，那么每次调用时，都需要将 `Expression` 转换为 `ColumnResult`。
+我们再回到 `StatementSelect` 语句的 `select` 函数，倘若它只接受 `ResultColumn` 类作为参数，那么每次调用时，都需要将 `Expression` 转换为 `ResultColumn`。
 
 ```swift
 // 以下为示例代码，并非 WCDB Swift 真正的实现
 class StatementSelect {
-    func select(_ columnResult: ColumnResult...) -> StatementSelect
+    func select(_ ResultColumn: ResultColumn...) -> StatementSelect
     // ...
 }
 
 let identifierColumn = Column(named: "identifier")
 let identifierExpression = Expression(identifierColumn)
-let identifierColumnResult = ColumnResult(with: identifierExpression)
-let statementSelect = StatementSelect().select(identifierColumnResult).from("sampleTable")
+let identifierResultColumn = ResultColumn(with: identifierExpression)
+let statementSelect = StatementSelect().select(identifierResultColumn).from("sampleTable")
 print(statementSelect.description) // 输出 "SELECT identifier FROM sampleTable"
 ```
 
-可以看到，需要 3 重转换，才能将 `Column` 转换为我们需要的 `ColumnResult`。
+可以看到，需要 3 重转换，才能将 `Column` 转换为我们需要的 `ResultColumn`。
 
 为了解决这个问题，WCDB Swift 定义了 `Convertible` 协议，用于语法中可互相转换的类型。
 
 ```swift
 // StatementSelect.swift
 func select(distinct: Bool = false,
-            _ columnResultConvertibleList: ColumnResultConvertible...
+            _ resultColumnConvertibleList: ResultColumnConvertible...
 ) -> StatementSelect 
 ```
 
-基于 `Convertible` 协议，`select` 接口的参数也为 `ColumnResultConvertible`，即所有可转换为 `ColumnResult` 的类型，都能作为 `select` 函数的参数。
+基于 `Convertible` 协议，`select` 接口的参数也为 `ResultColumnConvertible`，即所有可转换为 `ResultColumn` 的类型，都能作为 `select` 函数的参数。
 
-在 SQL 语法中，`Expression` 是能转换为 `ColumnResult` 的类型；而 `Column` 是能转换为 `Expression` 的类型，因此其也同时是能转换为 `ColumnResult` 的类型。
+在 SQL 语法中，`Expression` 是能转换为 `ResultColumn` 的类型；而 `Column` 是能转换为 `Expression` 的类型，因此其也同时是能转换为 `ResultColumn` 的类型。
 
 ```swift
 // WCDB Swift 内部的代码示例
-protocol ExpressionConvertible: ColumnResultConvertible { /* ... */ }
+protocol ExpressionConvertible: ResultColumnConvertible { /* ... */ }
 
 struct Column: ExpressionConvertible { /* ... */ }
-struct Expression: ColumnResultConvertible { /* ... */ }
+struct Expression: ResultColumnConvertible { /* ... */ }
 ```
 
 因此，原来的 `select` 语句可以直接简写为：
@@ -90,19 +90,19 @@ WCDB Swift 内的 `Convertible` 接口协议较多，这里不一一赘述。开
 
 ### 手动转换
 
-除了通过接口参数的 `Convertible` 协议转换，也可以手动调用 `asXXX` 接口转换。如 `ColumnResultConvertible` 的协议为：
+除了通过接口参数的 `Convertible` 协议转换，也可以手动调用 `asXXX` 接口转换。如 `ResultColumnConvertible` 的协议为：
 
 ```swift
-protocol ColumnResultConvertible {
-    func asColumnResult() -> ColumnResult
+protocol ResultColumnConvertible {
+    func asResultColumn() -> ResultColumn
 } 
 ```
 
-对于符合 `ColumnResultConvertible` 接口的类，直接调用即可：
+对于符合 `ResultColumnConvertible` 接口的类，直接调用即可：
 
 ```swift
 let identifierColumn = Column(named: "identifier")
-let identifierColumnResult = identifierColumn.asColumnResult()
+let identifierResultColumn = identifierColumn.asResultColumn()
 ```
 
 # CodingKeys 和 Property
@@ -151,6 +151,7 @@ print(expression.description) // 输出 "identifier BETWEEN 1 AND 2.0"
 ```
 
 `Expression` 语法所支持的运算符有十多个，WCDB Swift 基本都支持，但在语义上改为更符合 Swift 的习惯。例如
+
 1. `||` 运算符在 SQL 语法中用于字符串链接，而在 WCDB Swift 中则是用于"或"的逻辑运算。
 2. `<>` 运算符在 SQL 语法中用于不等比较，而在 WCDB Swift 中则是直接使用较为习惯的 `!=` 运算符。
 
@@ -193,18 +194,20 @@ print(statementSelect.description) // 输出 "SELECT identifier FROM sampleTable
 
 `Statement` 在前文已经接触到不少了，如查询 `StatementSelect`、插入 `StatementInsert` 等。它是一个最基本的完整可被执行的 SQL 语句。
 
-SQLite 共包含 [27 种 `Statement`][SQLite-Syntax-Statement]，WCDB Swift 基本都支持。根据语法规则创建的 `Statement`，可以通过基础类的 `exec(:)` 函数直接执行，可以通过 `prepare(:)` 创建 `CoreStatement` 对象做进一步的操作。我们会在[高级接口的核心层接口][Swift-Advanced-Usage-Core-Statement]一节详细介绍。
+SQLite 共包含 [27 种 `Statement`][SQLite-Syntax-Statement]，WCDB Swift 基本都支持。根据语法规则创建的 `Statement`，可以通过基础类的 `exec(:)` 函数直接执行，可以通过 `getOrCreatePreparedStatement(:)` 创建 `PreparedStatement` 对象做进一步的操作。我们会在[高级接口的Handle][Swift-Advanced-Usage-Handle]一节详细介绍。
 
 # SQL 到语言集成查询
 
 如前文所说，SQL 的复杂性决定了不可能介绍每一个类型及语句。因此，这里将介绍如何将一个已有的 SQL，转写为语言集成查询。开发者可以以此为例子，触类旁通。
 
 对于已有的 SQL：
+
 1. 在语法中确定其所属的 `Statement`。
 2. 对照对应 `Statement` 的语法，根据关键字对已有的 SQL 进行断句。
 3. 逐个通过语言集成查询的函数调用进行实现。
 
 以如下 SQL 为例：
+
 ```sql
 SELECT identifier.min() FROM sampleTable WHERE (identifier > 0 || identifier / 2 == 0 ) && description NOT NULL ORDER BY identifier ASC LIMIT 1, 100
 ```
@@ -265,4 +268,4 @@ statementSelect.limit(from: 1, to: 100)
 [Swift-Custom-ORM-Column-Type]: Swift-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%b1%bb%e5%9e%8b
 [SQLite-Syntax-Expression-Bind-Parameter]: http://www.sqlite.org/lang_expr.html#Parameters
 [SQLite-Syntax-Statement]: http://www.sqlite.org/syntax/sql-stmt.html
-[Swift-Advanced-Usage-Core-Statement]: Swift-%e9%ab%98%e7%ba%a7%e6%8e%a5%e5%8f%a3#%e6%a0%b8%e5%bf%83%e5%b1%82%e6%8e%a5%e5%8f%a3
+[Swift-Advanced-Usage-Handle]: Swift-%e9%ab%98%e7%ba%a7%e6%8e%a5%e5%8f%a3#Handle

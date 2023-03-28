@@ -2,13 +2,14 @@ WCDB Swift 提供 Cocoapods、Carthage 和 源码 三种安装方式。
 
 # 基本要求
 
-* **Swift 4.0** 及以上
-* **Xcode 9.0** 及以上
+* **Swift 5.0** 及以上
+* **C++ 14** 及以上
+* **Xcode 12.0** 及以上
 * 系统要求
-  * **iOS 8.0** 及以上
-  * **macOS 10.9** 及以上
-  * **tvOS 9.0** 及以上
-  * **watchOS 2.0** 及以上
+  * **iOS 12.4** 及以上
+  * **macOS 10.13** 及以上
+  * **tvOS 12.4** 及以上
+  * **watchOS 7.0** 及以上
 
 # 通过 Cocoapods 安装
 
@@ -66,7 +67,7 @@ github "Tencent/WCDB"
 在工程目录命令行执行：
 
 ```shell
-carthage update
+carthage update --use-xcframeworks
 ```
 
 > 对于不需要 bitcode 的开发者，可以指定 `--configuration WithoutBitcode`，以降低二进制的包大小。
@@ -75,20 +76,7 @@ carthage update
 
 ### 链入动态库
 
-打开工程，并将对应 iOS 或 macOS 平台的动态库，拖入工程设置的 `Build Phases` -> `Link Binary and Libraries` 中。
-
-同样在 `Build Phases` 中，选择 `+` 选项，在弹出菜单中选择 `New Run Script Phase`。在创建的脚本中添加 
-
-```shell
-carthage copy-frameworks
-```
-
-并在 `Input Files` 中添加对应 iOS 或 macOS 平台的动态库路径，如
-
-* iOS：
-	* `$(SRCROOT)/Carthage/Build/iOS/WCDBSwift.framework`
-* macOS：
-	* `$(SRCROOT)/Carthage/Build/Mac/WCDBSwift.framework`
+打开工程，并将对应 iOS 或 macOS 平台的动态库，拖入工程设置的 `General` -> `Frameworks, Libraries, and Embedded Content` 中。
 
 以下是一份 iOS 平台工程的配置示例：
 
@@ -112,11 +100,11 @@ git submodule update --init sqlcipher
 
 ### 链入工程文件
 
-将 `wcdb/swift` 目录下的 `WCDB.swift.xcodeproj` 拖入你的工程文件中，并在工程配置的 `Build Phases` -> `Target Dependencies` 中添加 `WCDBSwift`
+将 `wcdb/src` 目录下的 `WCDB.xcodeproj` 拖入你的工程文件中，并在工程配置的 `Build Phases` -> `Target Dependencies` 中添加 `WCDBSwift`
 
 ### 链入动态库
 
-同样在工程配置的 `General` -> `Enbedded Binaries` 中添加 `WCDBSwift.framework`。
+在 `Build Phases` -> `Link Binary With Librarires`中添加`WCDBSwift`。再在 `Build Phases` 中，选择 `+` 选项，在弹出菜单中选择 `New Copy Files Phase`。然后将`Destination`设置为`Frameworks`，然后添加`WCDBSwift`。
 
 以下是一个完成链入的配置示例：
 

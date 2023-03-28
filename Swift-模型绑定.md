@@ -74,15 +74,11 @@ class Sample: TableCodable {
         
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
-        static let objectRelationalMapping = TableBinding(CodingKeys.self)
         case identifier
         case description
-
-        static var columnConstraintBindings: [CodingKeys: ColumnConstraintBinding]? {
-            return [
-                identifier: ColumnConstraintBinding(isPrimary: true),
-                description: ColumnConstraintBinding(isNotNull: true, defaultTo: "defaultDescription"),
-            ]
+        static let objectRelationalMapping = TableBinding(CodingKeys.self) {
+            BindColumnConstraint(identifier, isPrimary: true)
+            BindColumnConstraint(description, isNotNull: true, defaultTo: "defaultDescription")
         }
     }
 
@@ -93,10 +89,11 @@ class Sample: TableCodable {
 
 字段约束通过 `CodingKeys` 到字段约束的字典实现，定义每个 `CodingKeys` 对应的约束。
 
-`ColumnConstraintBinding` 初始化函数的声明如下：
+`BindColumnConstraint` 的声明如下：
 
 ```swift
-ColumnConstraintBinding(
+BindColumnConstraint(
+  	_ codingKey: CodingTableKeyType,// 对应字段的枚举
     isPrimary: Bool = false, // 该字段是否为主键。字段约束中只能同时存在一个主键
     orderBy term: OrderTerm? = nil, // 当该字段是主键时，存储顺序是升序还是降序
     isAutoIncrement: Bool = false, // 当该字段是主键时，其是否支持自增。只有整型数据可以定义为自增。
@@ -158,18 +155,14 @@ class Sample: TableCodable {
         
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
-        static let objectRelationalMapping = TableBinding(CodingKeys.self)
         case identifier
         case description
         case multiIndexPart1
         case multiIndexPart2
-
-        static var indexBindings: [IndexBinding.Subfix: IndexBinding]? {
-            return [
-                "_uniqueIndex": IndexBinding(isUnique: true, indexesBy: identifier),
-                "_descendingIndex": IndexBinding(indexesBy: description.asIndex(orderBy: .descending)),
-                "_multiIndex": IndexBinding(indexesBy: multiIndexPart1, multiIndexPart2.asIndex(orderBy: .ascending))
-            ]
+        static let objectRelationalMapping = TableBinding(CodingKeys.self) {
+            BindIndex(identifier, namedWith: "_uniqueIndex", isUnique: true)
+            BindIndex(description.asIndex(orderBy: .descending), namedWith: "_descendingIndex")
+            BindIndex(multiIndexPart1, multiIndexPart2.asIndex(orderBy: .ascending), namedWith: "_multiIndex")
         }
     }
 }
@@ -177,8 +170,8 @@ class Sample: TableCodable {
 
 索引通过索引后缀与索引绑定的映射实现。
 1. 对于需要特别指明索引存储顺序的字段，可以通过 `asIndex(orderBy:)` 函数指定，如 `description.asIndex(orderBy: .descending)`。
-2. 对于具有唯一性的索引，可以通过 `isUnique:` 参数指定，如 `IndexBinding(isUnique: true, indexesBy: identifier)`。
-3. 对于由多个字段组成的联合索引，可以通过 `indexesBy:` 进行指定，如 `(indexesBy: multiIndexPart1, multiIndexPart2.asIndex(orderBy: .ascending))`
+2. 对于具有唯一性的索引，可以通过 `isUnique:` 参数指定。
+3. 对于由多个字段组成的联合索引，`BindIndex`后面可以指定多个字段，如 `BindIndex(multiIndexPart1, multiIndexPart2.asIndex(orderBy: .ascending), namedWith: "_multiIndex")`
 
 > 完整的索引名为表名+索引后缀，如：表 "sampleTable" 的索引分别为 "sampleTable_uniqueIndex"、"sampleTable_descendingIndex" 和 "sampleTable_multiIndex"。
 
@@ -209,32 +202,25 @@ class Sample: TableCodable {
         
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
-        static let objectRelationalMapping = TableBinding(CodingKeys.self)
         case identifier
         case multiPrimaryKeyPart1
         case multiPrimaryKeyPart2
         case multiUniquePart1
         case multiUniquePart2
-
-        static var tableConstraintBindings: [TableConstraintBinding.Name: TableConstraintBinding]? {
-            let multiPrimaryBinding =
-                MultiPrimaryBinding(indexesBy: multiPrimaryKeyPart1.asIndex(orderBy: .descending), multiPrimaryKeyPart2)
-            let multiUniqueBinding =
-                MultiUniqueBinding(indexesBy: multiUniquePart1, multiUniquePart2.asIndex(orderBy: .ascending))
-            return [
-                "MultiPrimaryConstraint": multiPrimaryBinding,
-                "MultiUniqueConstraint": multiUniqueBinding
-            ]
+        
+        static let objectRelationalMapping = TableBinding(CodingKeys.self) {
+            BindMultiPrimary(multiPrimaryKeyPart1.asIndex(orderBy: .descending), multiPrimaryKeyPart2)
+            BindMultiUnique(multiUniquePart1, multiUniquePart2.asIndex(orderBy: .ascending))
         }
     }
 }
 ```
 
 表约束通过约束名到表约束的映射实现。包含：
-1. `MultiPrimaryBinding`: 联合主键约束
-2. `MultiUniqueBinding`: 联合唯一约束
-3. `CheckBinding`: 检查约束
-4. `ForeignKeyBinding`: 外键约束
+1. `BindMultiPrimary`: 联合主键约束
+2. `BindMultiUnique`: 联合唯一约束
+3. `BindChecks`: 检查约束
+4. `BindForeignKey`: 外键约束
 
 约束的定义方式与索引类似。定义完成后，同样调用 `create(table:of:)` 接口即可根据这个定义创建表。
 
@@ -246,8 +232,8 @@ class Sample: TableCodable {
 //      multiPrimaryKeyPart2 INTEGER, 
 //      multiUniquePart1 INTEGER, 
 //      multiUniquePart1 INTEGER,
-//      CONSTRAINT MultiPrimaryConstraint PRIMARY KEY(multiPrimaryKeyPart1 DESC, multiPrimaryKeyPart2),
-//      CONSTRAINT MultiUniqueConstraint UNIQUE(multiUniquePart1, multiUniquePart2 ASC)
+//      CONSTRAINT PRIMARY KEY(multiPrimaryKeyPart1 DESC, multiPrimaryKeyPart2),
+//      CONSTRAINT UNIQUE(multiUniquePart1, multiUniquePart2 ASC)
 //  )
 try database.create(table: "sampleTable", of: Sample.self)
 ```
@@ -288,10 +274,10 @@ class Sample: TableCodable {
     
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
-        static let objectRelationalMapping = TableBinding(CodingKeys.self)
         case identifier
         case description
         case createDate
+        static let objectRelationalMapping = TableBinding(CodingKeys.self)
     }
 }
 
@@ -308,15 +294,13 @@ class Sample: TableCodable {
     
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
-        static let objectRelationalMapping = TableBinding(CodingKeys.self)
         case identifier
         case content = "description"
         case title
-    }
-    static var indexBindings: [IndexBinding.Subfix: IndexBinding]? {
-        return [
-            "_index": IndexBinding(indexesBy: title)
-        ]
+        
+        static let objectRelationalMapping = TableBinding(CodingKeys.self) {
+            BindIndex(title, namedWith: "_index")
+        }
     }
 }
 
@@ -327,6 +311,7 @@ try database.create(table: "sampleTable", of: Sample.self)
 1. `description` 字段通过别名的特性，被重命名为了 `content`。
 2. 已删除的 `createDate` 字段会被忽略。
 3. 对于新增的 `title` 会被添加到表中。
+4. 新增的索引`sampleTable_index`会被添加到表中。
 
 # 文件与代码模版
 

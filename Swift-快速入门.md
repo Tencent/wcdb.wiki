@@ -40,7 +40,7 @@ class Sample: TableCodable {
 ### 创建数据库对象
 
 ```swift
-let database = Database(withPath: "~/Intermediate/Directories/Will/Be/Created/sample.db")
+let database = Database(at: "~/Intermediate/Directories/Will/Be/Created/sample.db")
 ```
 
 WCDB 会在创建数据库文件的同时，创建路径中所有未创建文件夹。
@@ -49,7 +49,7 @@ WCDB 会在创建数据库文件的同时，创建路径中所有未创建文件
 
 ```swift
 // 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, description TEXT)
-try database.create(table: "sampleTable", of: Sample.self)
+database.create(table: "sampleTable", of: Sample.self)
 ```
 
 对于已进行模型绑定的类，同样只需一行代码完成。

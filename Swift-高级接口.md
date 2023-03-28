@@ -1,7 +1,8 @@
 本文将介绍 WCDB Swift 的一些高级接口，包括链式调用与联表查询、查询重定向 和 核心层接口。
 
 # 链式调用
-在[增删查改][Swift-CRUD-Interface]一章中，已经介绍了通过 `Database`、`Table` 或 `Transaction` 操作数据库的方式。它们是经过封装的便捷接口，其实质都是通过调用链式接口完成的。
+
+在[增删查改][Swift-CRUD-Interface]一章中，已经介绍了通过 `Database`和`Table` 操作数据库的方式。它们是经过封装的便捷接口，其实质都是通过调用链式接口完成的。
 
 ```swift
 let select: Select = try database.prepareSelect(of: Sample.self, fromTable: "sampleTable")
@@ -74,55 +75,157 @@ print(object.identifier)
 
 示例代码查询了 `identifier` 的最大值，然后重新定向其到 `Sample` 的 `identifier` 字段，因此可以直接以对象的形式取出该值。
 
-# 核心层接口
+# Handle 
 
-在之前的所有教程中，WCDB Swift 通过其封装的各种接口，简化了最常用的增删查改操作。但 SQL 的操作千变万化，仍会有部分功能无法通过便捷接口满足。此时则可以使用核心层接口。
-核心层接口通过 `CoreStatement`，其本质 [SQLite C 接口][SQLite-C-Function]部分接口的封装，结合[语言集成查询][Swift-WCDB-Integrated-Language-Query]可以实现几乎所有 SQL 能够完成的操作。
+在之前的所有教程中，WCDB  通过其封装的各种接口，简化了最常用的增删查改操作。但 SQL 的操作千变万化，仍会有部分功能无法通过便捷接口满足。此时则可以直接操作`Handle`和 `PreparedStatement`，来做更精细的控制。
 
-以下是通过 `CoreStatement` 获取数据的示例代码。
+`Handle`是单个数据库连接（具体见：[Database Connection Handle](SQLite-Database-Connection-Handle)）的包装，`Database`则是相当于一个数据库连接的池子。`Handle`可以通过`Database.getHandle()`方法来获取。`Handle`具备`Database`的全部建表和CRUD接口，还可以精细控制SQL的执行过程。下面是一个示例：
 
 ```swift
-// 1. 创建 Statement
-let statement = StatementSelect().select(Column.any).from("sampleTable")
+// 获取handle和建表
+let handle = try database.getHandle()
+try handle.create(table: "sampleTable", of: Sample.self)
+// 先 prepare statement, 其实是sqlite3_prepare函数的封装。
+try handle.prepare(StatementInsert()
+    .insert(intoTable: "sampleTable")
+    .columns(Sample.Properties.all)
+    .values(BindParameter.bindParameters(Sample.Properties.all.count)))
 
-// 2. 创建 CoreStatement
-let coreStatement = try database.prepare(statement)
-
-// 3. 逐步执行 CoreStatment
-while try coreStatement.step() {
-	// 4. 获取值
-    let identifier: Int? = coreStatement.value(atIndex: 0)
-    let description: String? = coreStatement.value(atIndex: 1)
-    // ...
+for i in 0..<100000 {
+    // 先 reset，其实是sqlite3_reset函数的封装。
+    handle.reset()
+    
+    //1. 可以直接使用对象来bind，会逐个属性调用sqlite3_bind系列接口
+    let obj = Sample()
+    obj.identifier = i
+    try handle.bind(Sample.Properties.all, of: obj)
+    
+    //2. 也可以逐个字段bind，更高效一点
+    handle.bind(obj.identifier, toIndex: 1)
+    handle.bind(nil, toIndex: 2)
+    
+    try handle.step()
 }
-// 5. 释放 CoreStatement。其 deinit 时也会自动释放
-// try coreStatement.finalize()
+
+//一个statement用完之后需要调用finalize，底下会调用sqlite3_finalize函数
+handle.finalize()
+
+var objs: [Sample] = []
+// prepare 新的 statement, 其实是sqlite3_prepare函数的封装。
+try handle.prepare(StatementSelect()
+    .select(Sample.Properties.all)
+    .from("SampleTable"))
+
+while try handle.step() {
+    //1. 可以直接读取对象，会逐个属性来调用sqlite3_column系列接口来读取数据，并赋值给对象
+    var obj: Sample = try handle.extractObject()
+    
+    //2. 也可以逐个字段读取，更高效一点
+    obj.identifier = Int(handle.columnValue(atIndex: 0, of: Int32.self))
+    obj.description = handle.columnValue(atIndex: 1, of: String.self)
+    
+    objs.append(obj)
+}
+
+//一个statement用完之后需要调用finalize，底下会调用sqlite3_finalize函数
+handle.finalize()
 ```
 
-以下是通过 `CoreStatement` 写入数据的示例代码。
+> 一个值得注意的点是，**`handle`是用到的时候才获取，不能长时间持有它**。
+
+# PreparedStatement
+
+使用`Handle`虽然可以精细控制 SQL 的执行过程，但是一次只能执行一个 SQL，如果需要同时执行多个，就没办法了。这时候就需要用到`PreparedStatement`。`PreparedStatement`是`sqlite3_stmt`（具体见[Prepared Statement Object][SQLite-Prepared-Statement-Object]）的封装，它保存了 SQL 的语法解析结果，用它来重复执行SQL语句的话，就可以节省SQL语句的解析耗时，提高性能，下面是示例代码：
 
 ```swift
-// 1. 创建 Statement
-let bindingParameters = Array(repeating: Expression.bindingParameter, count: 2)
-let statement = StatementInsert().insert(intoTable: "sampleTable").values(bindingParameters)
+// 获取handle和建表
+let handle = try database.getHandle()
+try handle.create(table: "sampleTable", of: Sample.self)
+try handle.create(table: "newSampleTable", of: Sample.self)
 
-// 2. 创建 CoreStatement
-let coreStatement = try database.prepare(statement)
+let selectSTMT = try handle.getOrCreatePreparedStatement(with: StatementSelect()
+    .select(Sample.Properties.all)
+    .from("SampleTable"))
+let insertSTMT = try handle.getOrCreatePreparedStatement(with: StatementInsert()
+    .insert(intoTable: "sampleTable")
+    .columns(Sample.Properties.all)
+    .values(BindParameter.bindParameters(Sample.Properties.all.count)))
 
-for i in 0..<10 {
-	// 3. 绑定值
-	coreStatement.bind(i, toIndex: 1) 
-	coreStatement.bind("\(i)", toIndex: 2)
-	// 4. 逐步执行 CoreStatement
-	try coreStatement.step()
-    // 5. 重置绑定
-    try coreStatement.reset()
+while try selectSTMT.step() {
+    //1. 可以直接读取对象，会逐个属性来调用sqlite3_column系列接口来读取数据，并赋值给对象
+    var obj: Sample = try selectSTMT.extractObject()
+    
+    //2. 也可以逐个字段读取，更高效一点
+    obj.identifier = Int(selectSTMT.columnValue(atIndex: 0, of: Int32.self))
+    obj.description = selectSTMT.columnValue(atIndex: 1, of: String.self)
+    
+    // 先 reset，其实是sqlite3_reset函数的封装。
+    insertSTMT.reset()
+    obj.identifier = obj.identifier! + 100000
+    
+    //1. 可以直接使用对象来bind，会逐个属性调用sqlite3_bind系列接口
+    try insertSTMT.bind(Sample.Properties.all, of: obj)
+    
+    //2. 也可以逐个字段bind，更高效一点
+    insertSTMT.bind(obj.identifier, toIndex: 1)
+    insertSTMT.bind(obj.description, toIndex: 2)
+    
+    try insertSTMT.step()
 }
-// 6. 释放 CoreStatement。其 deinit 时也会自动释放
-// try coreStatement.finalize()
+
+//statement用完之后可以一次性finalize，底下会调用sqlite3_finalize函数逐个释放preparedStatement的资源
+//不调用的话，handle deinit之后也会自动finalize它所创建的所有preparedStatement
+handle.finalizeAllStatement()
+```
+
+# 可中断事务
+
+在需要对数据库进行大量数据更新的场景，我们的开发习惯一般是将这些更新操作统一到子线程处理，这样可以避免阻塞主线程，影响用户体验。
+
+对于这类场景，如果只是将数据更新操作放到子线程执行，是不能完整解决问题的。因为 SQLite 的同个DB不支持并行写入，如果子线程的数据更新操作耗时太久，而主线程又有数据写入操作，比如用户在收消息的同时还会发消息，这样也会造成主线程阻塞。一种可行的做法是，将子线程的数据更新操作拆成一个个耗时很小的独立操作分别执行。但这样又会导致磁盘 IO 量大和增加子线程耗时的问题。
+
+因为SQLite读写数据库时以一个数据页为单位的，一个数据页的大小在 WCDB 中是4kb，单个数据页一般可以存多条数据，逐条数据更新容易导致同一个数据页被读写多次。为了减少磁盘写入量，只能将所有的数据更新操作放到一个事务中执行，这样又会造成主线程阻塞的问题。
+
+<div align=center><img style="display:inline-block" src="assets/common/WriteDataOneByOne.png" width = 600/></div>
+
+为了解决大事务会阻塞主线程的问题，我们在 WCDB 中开发了一种可中断事务。可中断事务把一个流程很长的事务过程看成一个循环逻辑，每次循环执行一次短时间的DB操作。操作之后根据外部传入的参数判断当前事务是否可以结束，如果可以结束的话，就直接`Commit Transaction`，将事务修改内容写入磁盘。如果事务还不可以结束，再判断主线程是否因为当前事务阻塞，没有的话就回调外部逻辑，继续执行后面的循环，直到外部逻辑处理完毕。如果检测到主线程因为当前事务阻塞，则会立即 `Commit Transaction`，先将部分修改内容写入磁盘，并唤醒主线程执行DB操作。等到主线程的DB操作执行完成之后，在重新开一个新事务，让外部可以继续执行之前中断的逻辑。可中断事务的整体逻辑如下图所示：
+
+<div align=center><img style="display:inline-block" src="assets/common/PausableTransaction.png" width = 1000/></div>
+
+下面是可中断事务的使用示例：
+
+```swift
+var objects: [Sample] = []
+for i in 0..<100000 {
+    var obj = Sample()
+    obj.identifier = i
+    objects.append(obj)
+}
+
+DispatchQueue(label: "other thread").async {
+    do {
+        var index = 0
+        try self.database.run(pauseableTransaction: { handle, stop, isNewTransaction in
+            // isNewTransaction表示第一次执行，或者事务在上次循环结束之后被中断提交了
+            if isNewTransaction {
+                //新事务先建一下表，避免事务被中断之后，表已经被其他逻辑删除
+                try handle.create(table: "sampleTable", of: Sample.self)
+            }
+            //写入一个对象，这里还可以用PreparedStatement来减少SQL解析的耗时
+            try handle.insert(objects[index], intoTable: "sampleTable")
+            
+            index += 1
+            //给stop赋值成true表示事务结束
+            stop = index >= objects.count
+        })
+    } catch {
+        print("Transaction failed with error: \(error)")
+    }
+}
 ```
 
 
 [Swift-CRUD-Interface]: Swift-%e5%a2%9e%e5%88%a0%e6%9f%a5%e6%94%b9
 [SQLite-C-Function]: http://www.sqlite.org/c3ref/funclist.html
 [Swift-WCDB-Integrated-Language-Query]: Swift-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
+[SQLite-Prepared-Statement-Object]: https://www.sqlite.org/c3ref/stmt.html

@@ -13,14 +13,11 @@ class Sample: TableCodable {
     
     enum CodingKeys: String, CodingTableKey {
         typealias Root = Sample
-        static let objectRelationalMapping = TableBinding(CodingKeys.self)
         case identifier
         case description
-
-        static var columnConstraintBindings: [CodingKeys: ColumnConstraintBinding]? {
-            return [
-                identifier: ColumnConstraintBinding(isPrimary: true),
-            ]
+        
+        static let objectRelationalMapping = TableBinding(CodingKeys.self) {
+            BindColumnConstraint(identifier, isPrimary: true)
         }
     }
 }
@@ -341,5 +338,4 @@ print(distinctDescription.stringValue) // 输出 "sample1"
 [Swift-Object-Relational-Mapping-Default]: Swift-%e6%a8%a1%e5%9e%8b%e7%bb%91%e5%ae%9a#%e5%ad%97%e6%ae%b5%e7%ba%a6%e6%9d%9f
 [Swift-Database-Table-Transaction]: Swift-%e6%95%b0%e6%8d%ae%e5%ba%93%e3%80%81%e8%a1%a8%e3%80%81%e4%ba%8b%e5%8a%a1
 [Swift-Custom-ORM-Column-Type]: Swift-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%b1%bb%e5%9e%8b
-
 

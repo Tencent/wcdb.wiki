@@ -9,7 +9,13 @@ WCDB Swift 提供的默认配置为：
 1. `PRAGMA locking_mode="NORMAL"`
 2. `PRAGMA synchronous="NORMAL"`
 3. `PRAGMA journal_mode="WAL"`
-4. `PRAGMA fullfsync=1`
+4. `PRAGMA checkpoint_fullfsync=1`
+5. `PRAGMA temp_store=1`
+6. `SQLITE_DEFAULT_PAGE_SIZE=4096`
+7. `SQLITE_DEFAULT_WAL_SYNCHRONOUS=1`
+8. `SQLITE_DEFAULT_WAL_AUTOCHECKPOINT=0`
+9. `SQLITE_DEFAULT_SYNCHRONOUS=1`
+10. `SQLITE_DEFAULT_JOURNAL_SIZE_LIMIT=4194304`
 
 # 加密
 
@@ -28,7 +34,7 @@ func setCipher(key optionalKey: Data?, // 密码
 对于在 macOS 上通过**其他方式创建的加密数据库**，在 WCDB Swift 使用时，可手动设置为 1024 以确保解密成功。更多关于 cipher_page_size 的信息，可以参考其[官方文档][SQLCipher-Pragma-Cipher-Page-Size]。
 
 ```swift
-let database = Database(withPath: filePath)
+let database = Database(at: filePath)
 let password = "password".data(using: .ascii)
 
 // 设置加密接口应在其他所有调用之前进行，否则会因无法解密而出错
@@ -49,8 +55,13 @@ try database.insert(objects: object, intoTable: "sampleTable")
 
 ```swift
 func setConfig(named name: String, // 配置名称，同名的配置会互相覆盖
+               withInvocation invocation: @escaping Config, // 数据库连接打开时的配置回调
+               withUninvocation uninvocation: Config? = nil,//数据库连接关闭时的配置函数
+               withPriority priority: ConfigPriority = ConfigPriority.default)
+
+func setConfig(named name: String, // 配置名称，同名的配置会互相覆盖
                with callback: @escaping Config, // 配置的函数
-               orderBy order: ConfigOrder) // 配置执行的顺序，顺序较小的配置优先执行。WCDB Swift 自带的配置从 0 开始。
+               orderBy order: ConfigOrder) // 配置执行的顺序，顺序较小的配置优先执行。WCDB 自带的配置从 0 开始。
 ```
 
 以下是设置配置的一个例子：
@@ -59,7 +70,7 @@ func setConfig(named name: String, // 配置名称，同名的配置会互相覆
 database.setConfig(named: "secure_delete", with: { (handle: Handle) throws in 
     let statementPragmaSecureDelete = StatementPragma().pragma(.secureDelete, to: true)
     try handle.exec()
-}, orderBy: 10)
+}, withUninvocation: nil withPriority: .low)
 ```
 
  
