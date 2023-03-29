@@ -95,7 +95,7 @@ SQLite的FTS组件有提供内置的分词器，同时还支持自定义分词�
 
 * `WCDB::BuiltinTokenizer::OneOrBinary`和`WCDB::BuiltinTokenizer::LegacyOneOrBinary`，用于FTS3，这两个分词器只是名字不一样，逻辑是一样的。
 * `WCDB::BuiltinTokenizer::Verbatim`，用于 FTS5，逻辑上和`WCDB::BuiltinTokenizer::OneOrBinary`基本一致。
-* `WCDB::BuiltinTokenizer::Pinyin`，用于 FTS5，可以实现拼音搜索。使用时需要使用`+[WCDB::Database configPinYinDict:]`接口配置汉字到拼音的映射表。
+* `WCDB::BuiltinTokenizer::Pinyin`，用于 FTS5，可以实现拼音搜索。使用时需要使用`static Database::configPinyinConverter()`接口配置汉字到拼音的映射表。
 
 `WCDB::BuiltinTokenizer::OneOrBinary`和`WCDB::BuiltinTokenizer::Verbatim`的用法和功能基本一样，上面已经有示例，这里就不再补充。下面通过例子介绍一下拼音搜索的实现方法：
 
@@ -170,7 +170,7 @@ for(std::string &query : querys) {
 现有的分词器还可以传入参数来做一些配置，需要添加参数的分词器需要使用`WCDB_CPP_VIRTUAL_TABLE_TOKENIZE_WITH_PARAMETERS`宏来配置。WCDB 实现的`WCDB::BuiltinTokenizer::OneOrBinary`和`WCDB::BuiltinTokenizer::Verbatim`两个分词器有下面三个可配置参数：
 
 * `WCDB::BuiltinTokenizer::Parameter::NeedSymbol`，WCDB的分词器默认不会对符号进行分词，所以搜索符号是搜不到的。如果需要支持搜索符号，需要配置这个参数。
-* `WCDB::BuiltinTokenizer::Parameter::SimplifyChinese`配置了之后可以支持用简体汉字来搜索繁体汉字，不过需要使用`+[WCDB::Database configTraditionalChineseDict:]`来配置简繁体汉字映射表。
+* `WCDB::BuiltinTokenizer::Parameter::SimplifyChinese`配置了之后可以支持用简体汉字来搜索繁体汉字，不过需要使用`static Database::configTraditionalChineseConverter()`来配置简繁体汉字映射表。
 * `WCDB::BuiltinTokenizer::Parameter::SkipStemming` 关闭英文单词的词性还原功能。
 
 > 这三个配置参数可以叠加配置。
