@@ -78,3 +78,9 @@ do {
   	[targetDatabase stepMigration];
 } while(!targetDatabase.isMigrated)
 ```
+
+### 加密数据库跨数据库迁移的限制
+
+跨数据库迁移时，需要将源数据库 attach 到目标数据库。源数据库如果是加密数据库，就需要在 attach 时将源数据库解密才能 attach 成功。而 SQLCipher 在 attach 加密数据库时，只支持传加密 Key 这一个参数，其他配置都是用当前进程的默认配置。如果源数据库不是按照默认配置加密的，就无法在 attach 时解密成功了。
+
+为了简化设计，当源数据库是加密数据库时，我们要求源数据库和目标数据库共用同一个加密Key，而且源数据库必须使用当前进程的默认加密配置。开发者可以使用 `+[WCTDatabase setDefaultCipherConfiguration:]`接口更改当前进程的默认加密配置，不过要处理好全局配置和其他的加密数据库的加密配置的冲突。
