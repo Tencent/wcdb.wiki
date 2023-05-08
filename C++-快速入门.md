@@ -101,7 +101,7 @@ ret &= database.updateObject(updateObject,
                              WCDB_FIELD(Sample::identifier) > 0);
 ```
 
-> 类似 `WCDB_FIELD(Sample::identifier) > 0` 的语法是 WCDB 的特性，它能通过 OC 语法来进行 SQL 操作，我们将在[语言集成查询][C++-WCDB-Integrated-Language-Query]一章中进行进一步的介绍。
+> 类似 `WCDB_FIELD(Sample::identifier) > 0` 的语法是 WCDB 的特性，它能通过 C++ 语法来进行 SQL 操作，我们将在[语言集成查询][C++-WCDB-Integrated-Language-Query]一章中进行进一步的介绍。
 
 ### 删除操作
 
