@@ -12,7 +12,7 @@ WCDB::OptionalValueArray<Sample> objects = database.getAllObjects<Sample>(myTabl
 ```swift
 // Swift
 let objects: [Sample] = try database.getObjects(fromTable: myTable, 
-                                                where: Sample.Property.identifier > 10)
+                                                where: Sample.Properties.identifier > 10)
 ```
 
 ```objective-c

@@ -77,7 +77,44 @@ cmake .. && cmake --build . -j8
 
 # Windows
 
+## 基本要求
+
+* **C++ 14** 及以上
+* **Windows XP**及以上
+
 **WCDB C++ 暂不支持 Windows，我们近期会安排支持。**
+
+## 通过 CMake 生成 Visual Studio 工程
+
+### 安装 CMake
+
+参考[CMake安装教程][https://cmake.org/install/]下载安装：
+
+### 安装 Git
+
+参考[Git官网][https://git-scm.com/book/en/v2/Getting-Started-Installing-Git]下载安装
+
+### 拉取 WCDB 源码
+
+WCDB 包含了 sqlcipher 的子模块，因此也需对其进行更新。在命令行中执行：
+
+```shell
+git clone https://github.com/Tencent/wcdb.git
+cd wcdb
+git submodule update --init sqlcipher
+```
+
+### 生成VS工程
+
+在 WCDB 代码的`tools/version`目录下，执行：
+
+```shell
+mkdir build
+cd build
+cmake ..
+```
+
+执行完之后可以在build文件夹下看到`WCDB.sln`，这就是 Virtual Studio 的工程了，用Virtual Studio打开即可编译WCDB。WCDB 公开的头文件在同目录的`export_headers`文件夹。
 
 # iOS/MacOS
 
@@ -86,10 +123,10 @@ cmake .. && cmake --build . -j8
 * **C++ 14** 及以上
 * **Xcode 12.0** 及以上
 * 系统要求
-  * **iOS 12.4** 及以上
+  * **iOS 11.0** 及以上
   * **macOS 10.13** 及以上
   * **tvOS 12.4** 及以上
-  * **watchOS 7.0** 及以上
+  * **watchOS 6.0** 及以上
 
 ## 通过 Cocoapods 安装
 

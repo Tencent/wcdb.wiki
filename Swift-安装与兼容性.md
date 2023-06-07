@@ -6,10 +6,10 @@ WCDB Swift 提供 Cocoapods、Carthage 和 源码 三种安装方式。
 * **C++ 14** 及以上
 * **Xcode 12.0** 及以上
 * 系统要求
-  * **iOS 12.4** 及以上
+  * **iOS 11.0** 及以上
   * **macOS 10.13** 及以上
   * **tvOS 12.4** 及以上
-  * **watchOS 7.0** 及以上
+  * **watchOS 6.0** 及以上
 
 # 通过 Cocoapods 安装
 
