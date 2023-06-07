@@ -88,11 +88,11 @@ cmake .. && cmake --build . -j8
 
 ### 安装 CMake
 
-参考[CMake安装教程][https://cmake.org/install/]下载安装：
+参考[CMake安装教程][CMake-Install]下载安装：
 
 ### 安装 Git
 
-参考[Git官网][https://git-scm.com/book/en/v2/Getting-Started-Installing-Git]下载安装
+参考[Git官网][Git-Install]下载安装
 
 ### 拉取 WCDB 源码
 
@@ -114,7 +114,7 @@ cd build
 cmake ..
 ```
 
-执行完之后可以在build文件夹下看到`WCDB.sln`，这就是 Virtual Studio 的工程了，用Virtual Studio打开即可编译WCDB。WCDB 公开的头文件在同目录的`export_headers`文件夹。
+执行完之后可以在build文件夹下看到`WCDB.sln`，这就是 Virtual Studio 的工程了，用Virtual Studio打开即可编译WCDB。WCDB 公开的头文件在同目录的`export_headers`文件夹，编译生成的库文件也在当前目录下的Release或者Debug文件夹。
 
 # iOS/MacOS
 
@@ -236,4 +236,5 @@ git submodule update --init sqlcipher
 [Carthage-Installation]: https://github.com/Carthage/Carthage#installing-carthage
 [Carthage-Sample]: assets/cpp/carthage_sample.png
 [Git-Clone-Sample]: assets/cpp/git_clone_sample.png
-
+[CMake-Install]:https://cmake.org/install/
+[Git-Install]:https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
