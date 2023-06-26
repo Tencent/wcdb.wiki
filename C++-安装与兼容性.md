@@ -82,8 +82,6 @@ cmake .. && cmake --build . -j8
 * **C++ 14** 及以上
 * **Windows XP**及以上
 
-**WCDB C++ 暂不支持 Windows，我们近期会安排支持。**
-
 ## 通过 CMake 生成 Visual Studio 工程
 
 ### 安装 CMake
