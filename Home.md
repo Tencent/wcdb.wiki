@@ -6,18 +6,35 @@ WCDB 是一个易用、高效、完整的移动数据库框架，它基于 SQLit
 
 ```c++
 // C++
-WCDB::OptionalValueArray<Sample> objects = database.getAllObjects<Sample>(myTable, WCDB_FIELD(Sample::identifier) > 10);
+database.insertObjects<Sample>(Sample(1, "text"), myTable);
+database.updateRow("text2", WCDB_FIELD(Sample::content), myTable, WCDB_FIELD(Sample::id) == 1);
+auto objects = database.getAllObjects<Sample>(myTable, WCDB_FIELD(Sample::id) > 0);
+database.deleteObjects(myTable, WCDB_FIELD(Sample::id) == 1);
 ```
 
 ```swift
 // Swift
-let objects: [Sample] = try database.getObjects(fromTable: myTable, 
-                                                where: Sample.Properties.identifier > 10)
+try database.insert(Sample(id:1, content:"text"), intoTable: myTable)
+try database.update(table: myTable,
+                    on: Sample.Properties.content,
+                    with: "text2"
+                    where:Sample.Properties.id == 1)
+let objects: [Sample] = try database.getObjects(fromTable: myTable,
+                                                where: Sample.Properties.id > 0)
+try database.delete(fromTable: myTable where: Sample.Properties.id == 1)
 ```
 
 ```objective-c
 // Objc
-NSArray<Sample*>* objects = [database getObjectsOfClass:Sample.class fromTable:myTable where:Sample.identifier > 10];
+[database insertObject:sample intoTable:myTable];
+[database updateTable:myTable
+          setProperty:Sample.content
+              toValue:@"text2"
+                where:Sample.id == 1];
+NSArray* objects = [database getObjectsOfClass:Sample.class
+                                     fromTable:myTable
+                                         where:Sample.id > 0];
+[database deleteFromTable:myTable where:Sample.id == 1];
 ```
 
 1. **模型绑定**。基于C++、Swift、Objc 的语法特性，使用声明式语句建立 C++、Swift、Objc 类型与数据库表之间的映射关系，从而使得开发者可以通过类对象直接操作数据库。
