@@ -1,80 +1,5 @@
 WCDB C++ 对于不同系统提供了不同安装方式。
 
-# Android
-
-## 基本要求
-
-* **C++ 14** 及以上
-
-## 通过 CMake 编译安装
-
-### 安装 NDK和CMake
-
-可参考 [NDK和CMake官方安装教程][NDK-Installation]进行安装
-
-### 拉取 WCDB 源码
-
-WCDB 包含了 sqlcipher 的子模块，因此也需对其进行更新。在命令行中执行：
-
-```shell
-git clone https://github.com/Tencent/wcdb.git
-cd wcdb
-git submodule update --init sqlcipher
-```
-
-### 编译
-
-在 WCDB 代码的`tools/version`目录下，执行：
-
-```shell
-mkdir build
-cd build
-// 如果要编译 armeabi-v7a 架构就执行
-cmake .. -DCMAKE_SYSTEM_NAME=Android -DCMAKE_SYSTEM_VERSION=21 -DCMAKE_ANDROID_ARCH_ABI=armeabi-v7a -DANDROID_NDK=/Users/qiuwenchen/Library/Android/sdk/ndk-bundle && cmake --build . -j8
-// 如果要编译 arm64-v8a 架构就执行
-cmake .. -DCMAKE_SYSTEM_NAME=Android -DCMAKE_SYSTEM_VERSION=21 -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a -DANDROID_NDK=/Users/qiuwenchen/Library/Android/sdk/ndk-bundle && cmake --build . -j8
-```
-
-执行完之后可以在build文件夹下看到`libWCDB.so`，是可链接的二进制库文件，WCDB 公开的头文件在同目录的`export_headers`文件夹。
-
-# Linux
-
-## 基本要求
-
-* **C++ 14** 及以上
-
-## 通过 CMake 编译安装
-
-### 安装 CMake
-
-可以执行下面的命令安装，或者去[CMake官网][https://cmake.org/download/]下载安装：
-
-```shell
-sudo apt install cmake
-```
-
-### 拉取 WCDB 源码
-
-WCDB 包含了 sqlcipher 的子模块，因此也需对其进行更新。在命令行中执行：
-
-```shell
-git clone https://github.com/Tencent/wcdb.git
-cd wcdb
-git submodule update --init sqlcipher
-```
-
-### 编译
-
-在 WCDB 代码的`tools/version`目录下，执行：
-
-```shell
-mkdir build
-cd build
-cmake .. && cmake --build . -j8
-```
-
-执行完之后可以在build文件夹下看到`libWCDB.so`，是可链接的二进制库文件，WCDB 公开的头文件在同目录的`export_headers`文件夹。
-
 # Windows
 
 ## 基本要求
@@ -113,6 +38,81 @@ cmake ..
 ```
 
 执行完之后可以在build文件夹下看到`WCDB.sln`，这就是 Virtual Studio 的工程了，用Virtual Studio打开即可编译WCDB。WCDB 公开的头文件在同目录的`export_headers`文件夹，编译生成的库文件也在当前目录下的Release或者Debug文件夹。
+
+# Android
+
+## 基本要求
+
+* **C++ 14** 及以上
+
+## 通过 CMake 编译安装
+
+### 安装 NDK和CMake
+
+可参考 [NDK和CMake官方安装教程][NDK-Installation]进行安装
+
+### 拉取 WCDB 源码
+
+WCDB 包含了 sqlcipher 的子模块，因此也需对其进行更新。在命令行中执行：
+
+```shell
+git clone https://github.com/Tencent/wcdb.git
+cd wcdb
+git submodule update --init sqlcipher
+```
+
+### 编译
+
+在 WCDB 代码的`tools/version`目录下，执行：
+
+```shell
+mkdir build
+cd build
+// 如果要编译 armeabi-v7a 架构就执行
+cmake .. -DCMAKE_SYSTEM_NAME=Android -DCMAKE_SYSTEM_VERSION=21 -DCMAKE_ANDROID_ARCH_ABI=armeabi-v7a -DANDROID_NDK=/Path/To/NDK && cmake --build . -j8
+// 如果要编译 arm64-v8a 架构就执行
+cmake .. -DCMAKE_SYSTEM_NAME=Android -DCMAKE_SYSTEM_VERSION=21 -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a -DANDROID_NDK=/Path/To/NDK && cmake --build . -j8
+```
+
+执行完之后可以在build文件夹下看到`libWCDB.so`，是可链接的二进制库文件，WCDB 公开的头文件在同目录的`export_headers`文件夹。
+
+# Linux
+
+## 基本要求
+
+* **C++ 14** 及以上
+
+## 通过 CMake 编译安装
+
+### 安装 CMake
+
+可以执行下面的命令安装，或者去[CMake官网][CMake-download]下载安装：
+
+```shell
+sudo apt install cmake
+```
+
+### 拉取 WCDB 源码
+
+WCDB 包含了 sqlcipher 的子模块，因此也需对其进行更新。在命令行中执行：
+
+```shell
+git clone https://github.com/Tencent/wcdb.git
+cd wcdb
+git submodule update --init sqlcipher
+```
+
+### 编译
+
+在 WCDB 代码的`tools/version`目录下，执行：
+
+```shell
+mkdir build
+cd build
+cmake .. && cmake --build . -j8
+```
+
+执行完之后可以在build文件夹下看到`libWCDB.so`，是可链接的二进制库文件，WCDB 公开的头文件在同目录的`export_headers`文件夹。
 
 # iOS/MacOS
 
@@ -235,4 +235,5 @@ git submodule update --init sqlcipher
 [Carthage-Sample]: assets/cpp/carthage_sample.png
 [Git-Clone-Sample]: assets/cpp/git_clone_sample.png
 [CMake-Install]:https://cmake.org/install/
+[CMake-download]: https://cmake.org/download/
 [Git-Install]:https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
