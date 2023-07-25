@@ -30,7 +30,7 @@ let targetDatabase = Database(at: targetPath)
 // 这个配置需要在所有targetDatabase数据操作前配置
 targetDatabase.filterMigration({ info in
     if info.table == "targetTable" {
-        info.sourceDatabase = self.recommendedPath.path
+        info.sourceDatabase = sourcePath
         info.sourceTable = "sourceTable"
     }
 })

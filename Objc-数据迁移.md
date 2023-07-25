@@ -31,7 +31,7 @@ WCTDatabase* targetDatabase = [[WCTDatabase alloc] initWithPath:targetPath];
 [targetDatabase filterMigration:^(WCTMigrationUserInfo *info) {
     if([info.table isEqualToString:@"targetSampleTable"]) {
         info.sourceTable = @"sourceSampleTable"; //配置数据迁移的源表格名
-        info.sourceDatabase = targetPath;        //配置数据迁移的源数据库路径
+        info.sourceDatabase = sourcePath;        //配置数据迁移的源数据库路径
     }
 }];
 

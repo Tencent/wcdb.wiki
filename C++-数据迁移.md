@@ -31,7 +31,7 @@ WCDB::Database targetDatabase(targetPath);
 targetDatabase.filterMigration([&](WCDB::Database::MigrationInfo &info){
     if(info.table.compare("targetSampleTable") == 0) {
         info.sourceTable = "sourceSampleTable"; //配置数据迁移的源表格名
-        info.sourceDatabase = targetPath;        //配置数据迁移的源数据库路径
+        info.sourceDatabase = sourcePath;        //配置数据迁移的源数据库路径
     }
 });
 
