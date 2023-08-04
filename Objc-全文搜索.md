@@ -51,7 +51,7 @@ english.summary = @"WCDB is an efficient, complete, easy-to-use mobile database 
 SampleFTS* chinese = [[SampleFTS alloc] init];
 chinese.identifier = 2;
 chinese.content = @"WCDB 是微信开发的跨平台数据库框架";
-english.summary = @"WCDB 是微信中使用的高效、完整、易用的移动数据库框架。它可以作为 CoreData、SQLite 和 FMDB 的替代。";
+chinese.summary = @"WCDB 是微信中使用的高效、完整、易用的移动数据库框架。它可以作为 CoreData、SQLite 和 FMDB 的替代。";
 
 ret &= [database insertObjects:@[english, chinese] intoTable:@"sampleVirtualTable"];
 ```
