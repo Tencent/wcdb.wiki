@@ -39,8 +39,6 @@ cmake ..
 
 执行完之后可以在build文件夹下看到`WCDB.sln`，这就是 Virtual Studio 的工程了，用Virtual Studio打开即可编译WCDB。WCDB 公开的头文件在同目录的`export_headers`文件夹，编译生成的库文件也在当前目录下的Release或者Debug文件夹。
 
-> 因为编译dll的检查机制更严格，而且模板比较难处理，现在WCDB只能编译成静态库，暂时不支持编译成dll。
-
 # Android
 
 ## 基本要求
