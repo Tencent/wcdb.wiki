@@ -274,7 +274,7 @@ database.createTable<Sample>("sampleTable");
 3. 对于新增的 `title` 会被添加到表中。
 4. 新增的索引`sampleTable_index`会被添加到表中。
 
-[CPPORMMacro]: https://github.com/Tencent/wcdb/blob/master/apple/cpp/orm/macro/CPPORMMacro.h
+[CPPORMMacro]: https://github.com/Tencent/wcdb/blob/master/src/cpp/orm/macro/CPPORMMacro.h
 [SQLite-CreateTable]:http://www.sqlite.org/lang_createtable.html
 [SQLite-CreateIndex]: http://www.sqlite.org/lang_createindex.html
 [ SQLite-WITHOUT ROWID Optimization]: https://www.sqlite.org/withoutrowid.html
