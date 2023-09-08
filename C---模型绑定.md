@@ -67,7 +67,7 @@ bool ret = database.createTable<Sample>("sampleTable");
 | 枚举型（`enum`及所有基于枚举型的C基本类型）                  | 整型（INTEGER） |
 | 浮点数（包括但不限于`float`、`double`等所有基于浮点型的C基本类型） | 浮点型（ REAL） |
 | 字符串（C字符串类型`const char *`，标准库字符串std::string，WCDB内部字符串类型WCDB::StringView） | 字符串（ TEXT） |
-| 二进制数组（标准库二进制数组std::vector<unsigned char>，WCDB内部二进制类型WCDB::Data） | 二进制（BLOB）  |
+| 二进制数组（标准库二进制数组std::vector&lt;unsigned char&gt;，WCDB内部二进制类型WCDB::Data） | 二进制（BLOB）  |
 
 对于没有内建支持的类型，暂不支持模型绑定，后面我们会扩展更多类型。
 
