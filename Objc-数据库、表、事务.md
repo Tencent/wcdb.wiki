@@ -1,4 +1,4 @@
-本文主要介绍 WCDB Objc 的三个基础概念：数据库 - `WCTDatabase`、表 - WCT`Table` 和 事务。
+本文主要介绍 WCDB Objc 的三个基础概念：数据库 - `WCTDatabase`、表 - `WCTTable` 和 事务。
 
 # 数据库
 
@@ -144,11 +144,11 @@ NSLog(@"%@", [database paths]);
 
 # 表
 
-`WCTTable` 指代数据库中的一个表。可以通过 `createTable:withClass:` 接口获取。
+`WCTTable` 指代数据库中的一个表。可以通过 `getTable:withClass:` 接口获取。
 
 ```objective-c
 //注意，即便表不实际存在也会返回，推荐在执行建表语句之后获取WCTTable
-WCTTable* table = [database createTable:@"sampleTable" withClass:Sample.class];
+WCTTable* table = [database getTable:@"sampleTable" withClass:Sample.class];
 ```
 
 `WCTTable`相当于指定了表名和模型绑定类的 `WCTDatabase`，其实只是 `WCTDatabase`的简化版，[增删查改][Objc-CRUD-Interface]中提到的所有接口`WCTTable`都具备，而且这些接口调用时都不需要再传表名和class对象，下面是使用示例
