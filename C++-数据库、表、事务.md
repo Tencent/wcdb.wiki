@@ -246,15 +246,17 @@ WCDB 提供了三种事务，普通事务、嵌入事务和可中断事务。
 ret = database.runTransaction([&](WCDB::Handle& handle) {
     return table.insertObjects(object);
 });
-// 嵌入事务
-ret = database.runNestedTransaction([&](WCDB::Handle& handle) {
-    return table.insertObjects(object);
+// 普通事务支持嵌套调用
+ret = database.runTransaction([&](WCDB::Handle& handle) {
+    return database.runTransaction([&](WCDB::Handle& handle) {
+    	return table.insertObjects(object);
+		});
 });
 ```
 
-普通事务和嵌入事务都可以通过返回值控制提交或者回滚事务，返回YES提交事务，返回NO则回滚事务。
+普通事务可以通过返回值控制提交或者回滚事务，返回true提交事务，返回false则回滚事务。注意回滚事务时，事务调用本身的返回值也会为false。
 
-嵌入事务在普通事务的基础上，支持嵌套调用。当外层不存在事务时，嵌入事务和普通事务没有区别。当外层存在事务时，嵌入事务会跟随外层事务的行为提交或回滚事务。
+普通事务可以互相嵌套执行，嵌套时支持只回滚嵌套事务中的局部更改内容。
 
 > `insertObjects:`、`insertOrReplaceObjects:`、`createTable:withClass:` 等 WCDB 自带的接口都使用了嵌入事务
 

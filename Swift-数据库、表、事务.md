@@ -253,25 +253,14 @@ try database.run(controllableTransaction: {
 可控事务在普通事务的基础上，可以通过返回值控制提交或回滚事务。
 
 ```swift
-// 普通事务
 try database.run(transaction: { _ in 
-    try database.run(transaction: { _ in // 出错，事务不能嵌套
-        try table.insert(objects: object)
-    })
-})
-// 嵌入事务
-try database.run(transaction: { _ in 
-    try database.run(nestedTransaction: { _ in // 嵌入事务可以嵌套
+    try database.run(controllableTransaction: { _ in // 普通事务可控事务可以互相嵌套执行
         try table.insert(objects: object)
     })
 })
 ```
 
-嵌入事务在普通事务的基础上，支持嵌套调用。
-
-当外层不存在事务时，嵌入事务和普通事务没有区别。
-
-当外层存在事务时，嵌入事务会跟随外层事务的行为提交或回滚事务。
+普通事务可控事务可以互相嵌套执行，相当于执行sqlite中的嵌套事务。
 
 > `insert(objects:intoTable:)`、`insertOrReplace(objects:intoTable:)`、`create(table:of:)` 等 WCDB Swift 自带的接口都使用了嵌入事务
 

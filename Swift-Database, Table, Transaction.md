@@ -306,23 +306,15 @@ try database.run(controllableTransaction: {
 可控事务在普通事务的基础上，可以通过返回值控制提交或回滚事务。
 
 ```swift
-// 普通事务
+// 嵌套事务
 try database.run(transaction: {
-    try database.run(transaction: { // 出错，事务不能嵌套
-        try database.insert(objects: object, intoTable: "sampleTable")
-    })
-})
-// 嵌入事务
-try database.run(transaction: {
-    try database.run(embeddedTransaction: { // 嵌入事务可以嵌套
+    try database.run(transaction: { // 普通事务可以嵌套
         try database.insert(objects: object, intoTable: "sampleTable")
     })
 })
 ```
 
-嵌入事务在普通事务的基础上，支持嵌套调用。
-
-当外层不存在事务时，嵌入事务和普通事务没有区别。
+普通事务也支持嵌套执行，相当于执行sqlite中的嵌套事务。
 
 当外层存在事务时，嵌入事务会跟随外层事务的行为提交或回滚事务。
 
