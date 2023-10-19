@@ -14,7 +14,6 @@
   * [加密与配置][C++-Cipher-And-Config]
   * [高级接口][C++-Advanced-Usage]
   * [监控与错误处理][C++-Tracing-And-Error-Handling]
-  * [自定义字段映射类型][C++-Custom-ORM-Column-Type]
   * [全文搜索][C++-Full-Text-Search]
   * [损坏、备份、修复][C++-Corruption-Backup-And-Recover]
   * [数据迁移][C++-Data-Migration]
