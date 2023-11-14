@@ -146,6 +146,8 @@ specificObject.identifier = 10;
 ret = [database insertObject:specificObject intoTable:@"sampleTable"];
 ```
 
+> WCDB没有默认实现lastInsertedRowID这个属性，要使用它就要在model中使用@synthesize lastInsertedRowID来将它实现一下，否则调用时会因为找不到属性导致闪退。
+
 # 表约束
 
 * 多主键约束以`WCDB_MULTI_PRIMARY`开头，定义了数据库的多主键，支持自定义每个主键的排序方式。
