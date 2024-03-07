@@ -23,7 +23,7 @@ NSLog(@"%d", [delete_ getChanges]); // 获取该操作删除的行数
 在链式类中，`WCTInsert`、`WCTUpdate`、`WCTDelete`和`WCTSelect`  都有其对应的增删查改接口。而 `WCTMultiSelect` 则不同。
 `WCTMultiSelect` 用于联表查询，在某些场景下可提供性能，获取更多关联数据等。以下是联表查询的示例代码：
 
-```swift
+```objective-c
 BOOL ret = [database createTable:@"sampleTable" withClass:Sample.class];
 ret &= [database createTable:@"sampleTableMulti" withClass:SampleMulti.class];
 
@@ -45,6 +45,19 @@ SampleMulti* multiSample = (SampleMulti*)[multiObject objectForKey:@"sampleTable
 该查询将 "sampleTable" 和 "sampleTableMulti" 表联合起来，取出它们中具有相等 `identifier` 值的数据。
 多表查询时，所有同名字段都需要通过 `table()` 接口指定表名，否则会因为无法确定其属于哪个表从而出错。
 查询到的 `multiObject` 是表名到对象的映射，取出后进行类型转换即可。
+
+# 查询重定向
+
+查询的数据有时候不是字段本身，但仍需将其取出为对象时，可以使用查询重定向。
+它可以将查询接口重定向到一个指定字段，从而简化操作。
+
+```objective-c
+Sample *obj = [database getObjectOnResultColumns:Sample.identifier.redirect(Sample.identifier.max())
+    fromTable:@"sampleTable" ];
+NSLog(@"max identifier: %d", obj.identifier);
+```
+
+示例代码查询了 `identifier` 的最大值，然后重新定向其到 `Sample` 的 `identifier` 字段，因此可以直接以对象的形式取出该值。
 
 # Handle 
 

@@ -87,9 +87,7 @@ class Sample: TableCodable {
 }
 ```
 
-字段约束通过 `CodingKeys` 到字段约束的字典实现，定义每个 `CodingKeys` 对应的约束。
-
-`BindColumnConstraint` 的声明如下：
+字段约束通过 `BindColumnConstraint` 配置，可以定义每个 `CodingKeys` 对应的约束。`BindColumnConstraint` 的声明如下：
 
 ```swift
 BindColumnConstraint(
@@ -114,7 +112,7 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 ### 自增属性
 
-定义了 `isPrimary:` 的字段，支持以自增的方式进行插入数据。但仍可以通过非自增的方式插入数据。
+配置了 `isPrimary` 和`isAutoIncrement`的字段，支持以自增的方式进行插入数据。但仍可以通过非自增的方式插入数据。
 
 当需要进行自增插入时，对象需设置 `isAutoIncrement` 参数为 `true`，则数据库会使用 已有数据中最大的值+1 作为主键的值。
 
@@ -142,7 +140,7 @@ try database.insert(objects: specificObject, intoTable: "sampleTable")
 
 # 索引
 
-索引是 `TableEncodable` 的一个**可选函数**，可根据需求选择实现或不实现。它用于定于针对单个或多个字段的索引，索引后的数据在能有更高的查询效率。
+索引可以通过`BindIndex`来配置，它用于定于针对单个或多个字段的索引，索引后的数据在能有更高的查询效率。
 
 以下是一个定义索引的示例代码：
 
@@ -188,7 +186,12 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 # 表约束
 
-表约束是 `TableEncodable` 的一个**可选函数**，可根据需求选择实现或不实现。它用于定于针对多个字段或表本身的约束。
+表约束可以下面这些方法来配置：
+
+1. `BindMultiPrimary`: 联合主键约束
+2. `BindMultiUnique`: 联合唯一约束
+3. `BindChecks`: 检查约束
+4. `BindForeignKey`: 外键约束
 
 以下是一个表约束的示例代码：
 
@@ -216,12 +219,6 @@ class Sample: TableCodable {
 }
 ```
 
-表约束通过约束名到表约束的映射实现。包含：
-1. `BindMultiPrimary`: 联合主键约束
-2. `BindMultiUnique`: 联合唯一约束
-3. `BindChecks`: 检查约束
-4. `BindForeignKey`: 外键约束
-
 约束的定义方式与索引类似。定义完成后，同样调用 `create(table:of:)` 接口即可根据这个定义创建表。
 
 ```swift
@@ -240,7 +237,7 @@ try database.create(table: "sampleTable", of: Sample.self)
 
 # 虚拟表映射
 
-虚拟表映射是 `TableEncodable` 的一个**可选函数**，可根据需求选择实现或不实现。它用于定于虚拟表以进行全文搜索等特性。
+虚拟表映射可以使用来`BindVirtualTable`来配置，它用于定于虚拟表以进行全文搜索等特性。
 
 普通表不需要用到虚拟表映射，因此这里暂且按下不表，我们会在[全文搜索][Swift-Full-Text-Search]一章中进行介绍。
 

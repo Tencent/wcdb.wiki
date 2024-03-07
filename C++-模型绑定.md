@@ -53,7 +53,7 @@ WCDB_CPP_ORM_IMPLEMENTATION_END
 字段映射定义完成后，调用 `createTable` 接口即可根据这个定义创建表。
 
 ```c++
-// 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(id INTEGER, description TEXT, db_offset INTEGER)
+// 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(id INTEGER, content TEXT, db_offset INTEGER)
 bool ret = database.createTable<Sample>("sampleTable");
 ```
 
@@ -68,6 +68,8 @@ bool ret = database.createTable<Sample>("sampleTable");
 | 浮点数（包括但不限于`float`、`double`等所有基于浮点型的C基本类型） | 浮点型（ REAL） |
 | 字符串（C字符串类型`char *`，标准库字符串`std::string`，WCDB内部字符串类型`WCDB::StringView`） | 字符串（ TEXT） |
 | 二进制数组（标准库二进制数组`std::vector<unsigned char>`，WCDB内部二进制类型`WCDB::Data`） | 二进制（BLOB）  |
+
+**上面提到的类型的`std::optional`和`std::shared_ptr`类型也支持绑定为DB字段。**
 
 对于没有内建支持的类型，暂不支持模型绑定，后面我们会扩展更多类型。
 

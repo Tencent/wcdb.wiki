@@ -2,7 +2,7 @@
 
 # 插入操作
 
-插入操作有 "insert" 和 "insertOrReplace" 两个接口。故名思义，前者只是单纯的插入数据，当数据出现冲突时会失败，而后者在主键冲突等约束冲突出现时，新数据会覆盖旧数据。
+插入操作有 `insert`、`insertOrReplace`、`insertOrIgnore` 三个接口。故名思义，第一个只是单纯的插入数据，当数据出现冲突时会失败，而后两个在主键冲突等约束冲突出现时，`insertOrReplace`会把新数据会覆盖旧数据，`insertOrIgnore`则是会忽略冲突数据，而不产生错误。
 
 以已经完成[模型绑定][Swift-Object-Relational-Mapping]的类 `Sample` 为例：
 
@@ -33,6 +33,9 @@ try database.insert(objects: object, intoTable: "sampleTable") // 插入失败�
 
 sample.description = "insertOrReplace"
 try database.insertOrReplace(objects: object, intoTable: "sampleTable") // 插入成功，且 description 的内容会被替换为 "insertOrReplace"
+
+sample.description = "insertOrIgnore"
+try database.insertOrIgnore(objects: object, intoTable: "sampleTable") // 插入成功，但 description 的内容不会变更，还是"insertOrReplace"
 ```
 
 > 关于自增插入，可参考[模型绑定 - 自增属性][Swift-Object-Relational-Mapping-Auto-Increment]一章。
@@ -64,7 +67,7 @@ try database.insert(objects: object, on: Sample.Properties.identifier, intoTable
 这个例子中，指定了只插入 `identifier` 字段，因此其他没有指定的字段，会使用 [模型绑定中定义的默认值][Swift-Object-Relational-Mapping-Default] 或 空 来代替。这里 `description` 没有定义默认值，因此其数据为空。
 
 > 插入是最常用且比较容易操作卡顿的操作，因此 WCDB Swift 对其进行了特殊处理。
-> 当插入的对象数大于 1 时，WCDB Swift 会自动开启[事务][Swift-Database-Table-Transaction]，进行批量化地插入，以获得更新的性能。
+> 当插入的对象数大于 1 时，WCDB Swift 会自动开启[事务][Swift-Database-Table-Transaction]，进行批量化地插入，以获得更好的性能。
 
 # 删除操作
 
@@ -192,7 +195,7 @@ try database.update(table: "sampleTable"
 
 ### 对象查找操作
 
-"getObjects" 和 "getObject" 都是对象查找的接口，他们直接返回已进行模型绑定的对象。它们的函数原型为：
+`getObjects` 和 `getObject` 都是对象查找的接口，他们直接返回已进行模型绑定的对象。它们的函数原型为：
 
 ```swift
 func getObjects<Object: TableDecodable>(

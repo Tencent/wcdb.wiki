@@ -44,6 +44,19 @@ SampleMulti multiSample = multiObject.value().objectAtTable<SampleMulti>("sample
 多表查询时，所有同名字段都需要通过 `table()` 接口指定表名，否则会因为无法确定其属于哪个表从而出错。
 查询到的 `multiObject` 是表名到对象的映射，取出后进行类型转换即可。
 
+# 查询重定向
+
+查询的数据有时候不是字段本身，但仍需将其取出为对象时，可以使用查询重定向。
+它可以将查询接口重定向到一个指定字段，从而简化操作。
+
+```c++
+WCDB::Optional<Sample> obj = self.database->getFirstObjectWithFields<Sample>("sampleTable",
+     WCDB_FIELD(Sample::identifier).redirect(WCDB_FIELD(Sample::identifier).max()));
+printf("max identifier: %d", obj.value().identifier);
+```
+
+示例代码查询了 `identifier` 的最大值，然后重新定向其到 `Sample` 的 `identifier` 字段，因此可以直接以对象的形式取出该值。
+
 # Handle 
 
 在之前的所有教程中，WCDB  通过其封装的各种接口，简化了最常用的增删查改操作。但 SQL 的操作千变万化，仍会有部分功能无法通过便捷接口满足。此时则可以直接操作`WCDB::Handle`和 `WCDB::PreparedStatement`，来做更精细的控制。

@@ -28,10 +28,9 @@ WCTDatabase* targetDatabase = [[WCTDatabase alloc] initWithPath:targetPath];
 // 数据迁移配置
 // targetDatabase中的所有表格都调用这个回调，需要迁移的表格需要配置 sourceTable 和 sourceDatabase
 // 这个配置需要在所有targetDatabase数据操作前配置
-[targetDatabase filterMigration:^(WCTMigrationUserInfo *info) {
+[targetDatabase addMigration:sourcePath withFilter:^(WCTMigrationUserInfo *info) {
     if([info.table isEqualToString:@"targetSampleTable"]) {
         info.sourceTable = @"sourceSampleTable"; //配置数据迁移的源表格名
-        info.sourceDatabase = sourcePath;        //配置数据迁移的源数据库路径
     }
 }];
 
@@ -39,6 +38,8 @@ WCTDatabase* targetDatabase = [[WCTDatabase alloc] initWithPath:targetPath];
 // 目标表格使用的ORM类要和源表一致
 ret &= [targetDatabase createTable:@"targetSampleTable" withClass:Sample.class];
 ```
+
+> WCDB 还支持配置迁移源表中的部分数据，实现方法是在 `WCTMigrationUserInfo` 的`filterCondition`属性上配置一个筛选部分数据的表达式，借用这个功能可以将同个表的数据拆分到不同的表。
 
 配置好之后，就可以认为数据迁移已经瞬间完成，可以直接使用目标表格来操作源表的数据，示例代码如下：
 
@@ -67,7 +68,6 @@ NSLog(@"%@", contents); // 输出 oldContent1，newContent3
 可以使用`-[WCTDatabase enableAutoMigration:]`接口配置自动迁移，WCDB 会每隔两秒使用大概0.01秒迁移一次数据，直到数据迁移完成；也可以使用`-[WCTDatabase stepMigration]`接口手动迁移，自己控制数据迁移的节奏。可以使用`-[WCTDatabase setNotificationWhenMigrated:]`接口注册迁移进度的监听，每次迁移完一个表格都会回调。下面是迁移过程的使用示例：
 
 ```objective-c
-[targetDatabase close];
 NSLog(@"%d", targetDatabase.isMigrated); // 输出 0
 
 [targetDatabase setNotificationWhenMigrated:^(WCTDatabase *database, WCTMigrationBaseInfo *info) {
@@ -81,6 +81,6 @@ do {
 
 ### 加密数据库跨数据库迁移的限制
 
-跨数据库迁移时，需要将源数据库 attach 到目标数据库。源数据库如果是加密数据库，就需要在 attach 时将源数据库解密才能 attach 成功。而 SQLCipher 在 attach 加密数据库时，只支持传加密 Key 这一个参数，其他配置都是用当前进程的默认配置。如果源数据库不是按照默认配置加密的，就无法在 attach 时解密成功了。
+跨数据库迁移时，需要将源数据库 attach 到目标数据库。源数据库如果是加密数据库，就需要在 attach 时将源数据库解密才能 attach 成功。开发者可以在调用`-[WCTDatabase addMigration:withSourceCipher:withFilter:]`方法时将源数据库的密码一并传入。
 
-为了简化设计，当源数据库是加密数据库时，我们要求源数据库和目标数据库共用同一个加密Key，而且源数据库必须使用当前进程的默认加密配置。开发者可以使用 `+[WCTDatabase setDefaultCipherConfiguration:]`接口更改当前进程的默认加密配置，不过要处理好全局配置和其他的加密数据库的加密配置的冲突。
+一个需要注意的点是， SQLCipher 在 attach 加密数据库时，只支持传加密 Key 这一个参数，其他配置都是用当前进程的默认配置。如果源数据库不是按照默认配置加密的，就无法在 attach 时解密成功了。所以源数据库必须使用当前进程的默认加密配置。开发者可以使用 `+[WCTDatabase setDefaultCipherConfiguration:]`接口更改当前进程的默认加密配置，不过要处理好全局配置和其他的加密数据库的加密配置的冲突。

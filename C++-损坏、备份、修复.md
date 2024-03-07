@@ -20,9 +20,11 @@ database.setNotificationWhenCorrupted([](WCDB::Database &db){
 
 在有备份的情况，修复工具的能力将大大提升。在数据库内的数据发生变化时，元数据备份有可能会过期。因此对于一些关键的保存易失性数据的数据库，建议使用`Database::enableAutoBackup()`接口开启数据库自动备份功能，这样 WCDB 可以在有数据更新之后自动更新备份的内容，让备份不会过期。
 
-> 备份会带来额外的 IO 消耗，但是基本不会对数据库的读写性能产生影响。备份的文件会保存在数据库所在的目录之下，文件名为数据库的文件名后面添加`-first.material`或`-last.material`。
+> 备份会带来额外的 IO 消耗，但是基本不会对数据库的读写性能产生影响。备份的文件会保存在数据库所在的目录之下，文件名为数据库的文件名后面添加`-incremental.material`、`-first.material`或`-last.material`。
 
 除了自动备份的接口，WCDB 也提供了手动备份的接口`Database::backup()`，不过不推荐使用。
+
+如果需要指定只备份部分表格的内容，还可以使用`Database::filterBackup()`来配置。
 
 # 数据修复
 
@@ -36,6 +38,7 @@ std::async(std::launch::async, [&](){
     double score = database.retrieve([](double progress, double increment){
         // view.updateProgress(progress);
         printf("Reparing progress: %f", progress);
+        return true; //如果返回false则中止修复逻辑
     });
     printf("Database repair %s with score %f", score > 0 ? "succeeded" : "failed", score);
     // view.stopLoading();

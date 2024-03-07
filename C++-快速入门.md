@@ -62,7 +62,7 @@ WCDB 会在创建数据库文件的同时，创建路径中所有未创建文件
 ### 创建数据库表
 
 ```c++
-// 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, description TEXT)
+// 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, content TEXT)
 bool ret = database.createTable<Sample>("sampleTable");
 ```
 

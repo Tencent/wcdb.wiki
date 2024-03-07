@@ -4,23 +4,23 @@ WCDB 内建了全文搜索的支持，对中文、日文等非空格分割的语
 
 # 虚拟表映射
 
-虚拟表是 SQLite 的一个特性，可以更自由地自定义数据库操作的行为。在[模型绑定][C++-Object-Relational-Mapping]一章，我们提到了虚拟表映射，但没有具体介绍。而在全文搜索中，它是不可或缺的一部分。
+虚拟表是 SQLite 的一个特性，可以更自由地自定义数据库操作的行为。在[模型绑定][C++-Object-Relational-Mapping]一章，我们提到了虚拟表映射，但没有具体介绍。而在全文搜索中，它是不可或缺的一部分。下面是全文搜索的虚拟表映射的配置示例：
 
 ```c++
 // SampleFTS.hpp
 class SampleFTS {
 public:
     int identifier;
-    std::string content;
     std::string summary;
+    std::string description;
     WCDB_CPP_ORM_DECLARATION(SampleFTS)
 };
 
 // SampleFTS.cpp
 WCDB_CPP_ORM_IMPLEMENTATION_BEGIN(SampleFTS)
 WCDB_CPP_SYNTHESIZE(identifier)
-WCDB_CPP_SYNTHESIZE(content)
 WCDB_CPP_SYNTHESIZE(summary)
+WCDB_CPP_SYNTHESIZE(description)
 
 WCDB_CPP_UNINDEXED(identifier) //设置identifier列不建立fts索引
 WCDB_CPP_VIRTUAL_TABLE_MODULE(WCDB::Module::FTS5) //设置fts版本
@@ -43,13 +43,13 @@ bool ret = database.createVirtualTable<SampleFTS>("sampleVirtualTable"); // 数�
 ```c++
 SampleFTS english;
 english.identifier = 1;
-english.content = "WCDB is a cross-platform database framework developed by WeChat.";
-english.summary = "WCDB is an efficient, complete, easy-to-use mobile database framework used in the WeChat application. It can be a replacement for Core Data, SQLite & FMDB.";
+english.summary = "WCDB is a cross-platform database framework developed by WeChat.";
+english.description = "WCDB is an efficient, complete, easy-to-use mobile database framework used in the WeChat application. It can be a replacement for Core Data, SQLite & FMDB.";
 
 SampleFTS chinese;
 chinese.identifier = 2;
-chinese.content = "WCDB 是微信开发的跨平台数据库框架";
-chinese.summary = "WCDB 是微信中使用的高效、完整、易用的移动数据库框架。它可以作为 CoreData、SQLite 和 FMDB 的替代。";
+chinese.summary = "WCDB 是微信开发的跨平台数据库框架";
+chinese.description = "WCDB 是微信中使用的高效、完整、易用的移动数据库框架。它可以作为 CoreData、SQLite 和 FMDB 的替代。";
 
 ret &= database.insertObjects<SampleFTS>({english, chinese}, "sampleVirtualTable");
 ```
@@ -62,14 +62,14 @@ ret &= database.insertObjects<SampleFTS>({english, chinese}, "sampleVirtualTable
 
 ```c++
 WCDB::Optional<SampleFTS> objectMatchFrame = database.getFirstObject<SampleFTS>("sampleVirtualTable",
-                                                                                WCDB_FIELD(SampleFTS::content).match("frame*"));
+                                                                                WCDB_FIELD(SampleFTS::summary).match("frame*"));
 
-printf("%s", objectMatchFrame.value().content.c_str()); // 输出 "WCDB is a cross-platform database framework developed by WeChat."
+printf("%s", objectMatchFrame.value().summary.c_str()); // 输出 "WCDB is a cross-platform database framework developed by WeChat."
 
 // 词形还原特性，通过 "efficiency" 也可以搜索到 "efficient"
 WCDB::Optional<SampleFTS> objectMatchEffiency = database.getFirstObject<SampleFTS>("sampleVirtualTable",
-                                                                                   WCDB_FIELD(SampleFTS::summary).match("efficiency"));
-printf("%s", objectMatchEffiency.value().summary.c_str()); // 输出 "WCDB is an efficient, complete, easy-to-use mobile database framework used in the WeChat application. It can be a replacement for Core Data, SQLite & FMDB."
+                                                                                   WCDB_FIELD(SampleFTS::description).match("efficiency"));
+printf("%s", objectMatchEffiency.value().description.c_str()); // 输出 "WCDB is an efficient, complete, easy-to-use mobile database framework used in the WeChat application. It can be a replacement for Core Data, SQLite & FMDB."
 ```
 
 > SQLite 分词必须从首字母查起，如"frame*"，而类似"*amework"这样从单词中间查起是不支持的。
@@ -83,8 +83,8 @@ WCDB::Column tableColumn = WCDB::Column("sampleVirtualTable");
 
 WCDB::OptionalValueArray<SampleFTS> objects = database.getAllObjects<SampleFTS>("sampleVirtualTable", tableColumn.match(@"SQLite"));
 
-printf("%s", objects.value()[0].summary.c_str()); // 输出 "WCDB is an efficient, complete, easy-to-use mobile database framework used in the WeChat application. It can be a replacement for Core Data, SQLite & FMDB."
-printf("%s", objects.value()[1].summary.c_str()); // 输出 "WCDB 是微信中使用的高效、完整、易用的移动数据库框架。它可以作为 CoreData、SQLite 和 FMDB 的替代。"
+printf("%s", objects.value()[0].description.c_str()); // 输出 "WCDB is an efficient, complete, easy-to-use mobile database framework used in the WeChat application. It can be a replacement for Core Data, SQLite & FMDB."
+printf("%s", objects.value()[1].description.c_str()); // 输出 "WCDB 是微信中使用的高效、完整、易用的移动数据库框架。它可以作为 CoreData、SQLite 和 FMDB 的替代。"
 ```
 
 # 分词器
@@ -163,7 +163,7 @@ for(std::string &query : querys) {
 }
 ```
 
-> 使用了拼音分词器之后，无法再用原内容来搜索，只能搜索拼音。如果需要支持原文搜索的话，需要再另外建一个FTS表来支持。在两个表的情况下，可以使用`WCDB_CPP_VIRTUAL_TABLE_EXTERNAL_CONTENT`来配置只保存一份原文，减小空间占用，原理见[SQLite External Content Tables][SQLite-External-Content-Tables]。
+> 使用了拼音分词器之后，无法再用原内容来搜索，只能搜索拼音。如果需要支持原文搜索的话，需要再另外建一个FTS表来支持。在两个表的情况下，可以使用`WCDB_CPP_VIRTUAL_TABLE_EXTERNAL_CONTENT`来配置只保存一份原文，减小空间占用，原理见[SQLite External Content Table][SQLite-External-Content-Table]。
 
 ### 分词器配置参数
 

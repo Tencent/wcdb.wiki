@@ -54,7 +54,7 @@ WCDB_SYNTHESIZE_COLUMN(offset, "db_offset")
 字段映射定义完成后，调用 `createTable:withClass:` 接口即可根据这个定义创建表。
 
 ```objective-c
-// 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(id INTEGER, description TEXT, db_offset INTEGER)
+// 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(id INTEGER, content TEXT, db_offset INTEGER)
 BOOL ret = [database createTable:@"sampleTable" withClass:Sample.class];
 ```
 

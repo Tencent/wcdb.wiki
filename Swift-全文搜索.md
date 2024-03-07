@@ -4,25 +4,35 @@ WCDB  内建了全文搜索的支持，对中文、日文等非空格分割的�
 
 # 虚拟表映射
 
-虚拟表是 SQLite 的一个特性，可以更自由地自定义数据库操作的行为。在[模型绑定][Swift-Object-Relational-Mapping]一章，我们提到了虚拟表映射，但没有具体介绍。而在全文搜索中，它是不可或缺的一部分。
+虚拟表是 SQLite 的一个特性，可以更自由地自定义数据库操作的行为。在[模型绑定][Swift-Object-Relational-Mapping]一章，我们提到了虚拟表映射，但没有具体介绍。而在全文搜索中，它是不可或缺的一部分。下面是全文搜索的虚拟表映射的配置示例：
 
 ```swift
-class SampleFTS: TableCodable {
+final class SampleFTS: TableCodable {
+    var identifier: Int = 0
     var summary: String? = nil
     var description: String? = nil
         
     enum CodingKeys: String, CodingTableKey {
         typealias Root = SampleFTS
+        case identifier
         case summary
         case description
         static let objectRelationalMapping = TableBinding(CodingKeys.self) {
-            BindVirtualTable(withModule: .FTS5, and: BuiltinTokenizer.Verbatim)
+            BindVirtualTable(withModule: .FTS5, //设置fts版本
+                             and: BuiltinTokenizer.Verbatim) //设置分词器
+            //设置identifier列不建立fts索引
+            BindColumnConstraint(identifier, isNotIndexed: true)
         }
     }
 }
 
+// 注册本数据库需要用到的分词器
+database.add(tokenizer: BuiltinTokenizer.Verbatim)
+// 创建虚表
 try database.create(virtualTable: "sampleVirtualTable", of: SampleFTS.self)
 ```
+
+全文搜索的虚拟表映射一般只需定义模块和分词器即可，这里还使用FTS专用的列约束`BindColumnConstraint(:isNotIndexed:)`设置`identifier`这个不参与全文搜索的列不建索引，这样可以节省空间。定义完成后，先调用`add(tokenizer:)`接口往数据库中注册分词器，**这个操作要在使用到这个分词器之前执行**。定义完成后，调用 `create(virtualTable:of:)` 接口，则会根据字段映射和虚拟表映射创建虚拟表。
 
 全文搜索的虚拟表映射一般只需定义模块和分词器即可。而若无特殊需求，使用 FTS3 和 WCDB 分词器即可。
 定义完成后，调用 `create(virtualTable:of:)` 接口，则会根据字段映射和虚拟表映射创建虚拟表。
@@ -33,10 +43,12 @@ try database.create(virtualTable: "sampleVirtualTable", of: SampleFTS.self)
 
 ```swift
 let english = SampleFTS()
+english.identifier = 1
 english.summary = "WCDB is a cross-platform database framework developed by WeChat."
 english.description = "WCDB is an efficient, complete, easy-to-use mobile database framework used in the WeChat application. It can be a replacement for Core Data, SQLite & FMDB."
 
 let chinese = SampleFTS()
+chinese.identifier = 2
 chinese.summary = "WCDB 是微信开发的跨平台数据库框架"
 chinese.description = "WCDB 是微信中使用的高效、完整、易用的移动数据库框架。它可以作为 CoreData、SQLite 和 FMDB 的替代。"
 
@@ -55,7 +67,7 @@ print(objectMatchFrame.summary) // 输出 "WCDB is a cross-platform database fra
 
 // 词形还原特性，通过 "efficiency" 也可以搜索到 "efficient"
 let objectMatchEffiency: Sample? = try database.getObject(from: "sampleVirtualTable", where: SampleFTS.Properties.description.match("efficiency"))
-print(objectMatchEffiency.summary) // 输出 "WCDB is an efficient, complete, easy-to-use mobile database framework used in the WeChat application. It can be a replacement for Core Data, SQLite & FMDB."
+print(objectMatchEffiency.description) // 输出 "WCDB is an efficient, complete, easy-to-use mobile database framework used in the WeChat application. It can be a replacement for Core Data, SQLite & FMDB."
 ```
 
 > SQLite 分词必须从首字母查起，如"frame*"，而类似"*amework"这样从单词中间查起是不支持的。
@@ -137,7 +149,7 @@ for query in querys {
 }
 ```
 
-> 使用了拼音分词器之后，无法再用原内容来搜索，只能搜索拼音。如果需要支持原文搜索的话，需要再另外建一个FTS表来支持。在两个表的情况下，可以使用`WCDB_VIRTUAL_TABLE_EXTERNAL_CONTENT`来配置只保存一份原文，减小空间占用，原理见[SQLite External Content Tables][SQLite-External-Content-Tables]。
+> 使用了拼音分词器之后，无法再用原内容来搜索，只能搜索拼音。如果需要支持原文搜索的话，需要再另外建一个FTS表来支持。在两个表的情况下，可以在`BindVirtualTable`中配置external content table来只保存一份原文，减小空间占用，原理见[SQLite External Content Table][SQLite-External-Content-Table]。
 
 ### 分词器配置参数
 

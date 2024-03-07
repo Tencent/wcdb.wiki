@@ -19,19 +19,20 @@ WCDB Swift 提供的默认配置为：
 
 # 加密
 
-> SQLite 支持的配置列表可参考其[官方文档][SQLite-Pragma]。
-
 加密功能可通过 `setCipher(key:pageSize:)` 接口开启，其函数原型为：
 
 ```swift
 // 该接口等同于配置 PRAGMA cipher="YourPassword"，PRAGMA cipher_page_size=4096
 func setCipher(key optionalKey: Data?, // 密码
-               pageSize: Int = 4096) // 加密页大小
+               pageSize: Int = 4096,   // 加密页大小
+               cipherVersion: CipherVersion = .defaultVerion) // 创建数据库的SQLCipher的主版本
 ```
 
-其中，`pageSize` 是加密的页大小参数，SQLCipher 在 iOS 上默认使用 4096，macOS 上默认使用 1024。而 WCDB Swift 则在所有平台上都适用 4096，以获得更好的性能。开发者一般不需要做特别的修改。
+其中，`pageSize` 是加密的页大小参数，SQLCipher 在 iOS 上默认使用 4096，macOS 上默认使用 1024。而 WCDB Swift 则在所有平台上都适用 4096，以获得更好的性能。开发者一般不需要做特别的修改。对于在 macOS 上通过**其他方式创建的加密数据库**，在 WCDB Swift 使用时，可手动设置为 1024 以确保解密成功。更多关于 cipher_page_size 的信息，可以参考其[官方文档][SQLCipher-Pragma-Cipher-Page-Size]。
 
-对于在 macOS 上通过**其他方式创建的加密数据库**，在 WCDB Swift 使用时，可手动设置为 1024 以确保解密成功。更多关于 cipher_page_size 的信息，可以参考其[官方文档][SQLCipher-Pragma-Cipher-Page-Size]。
+`cipherVersion`是创建数据库的 SQLCipher 的主版本，现在 SQLCipher 的主版本到 4 了，也是WCDB现在使用的默认版本。之前WCDB 1.x 版本使用的 SQLCipher 主版本是 3。不同的主版本使用的加密配置也是不一样的，要根据数据库创建时所用的SQLCipher版本来配置，才能打开数据库。更多关于 cipher_compatibility 的信息，可以参考其[官方文档][SQLCipher-Pragma-Cipher-Compatibility]。
+
+> 如果开发者也不清楚实际的配置，可以通过`canOpen`接口来尝试多种配置。
 
 ```swift
 let database = Database(at: filePath)
@@ -40,6 +41,7 @@ let password = "password".data(using: .ascii)
 // 设置加密接口应在其他所有调用之前进行，否则会因无法解密而出错
 database.setCipher(key: password)
 
+assert(database.canOpen(), "Failed to decrypt database")
 try database.insert(objects: object, intoTable: "sampleTable")
 ```
 
@@ -58,10 +60,6 @@ func setConfig(named name: String, // 配置名称，同名的配置会互相覆
                withInvocation invocation: @escaping Config, // 数据库连接打开时的配置回调
                withUninvocation uninvocation: Config? = nil,//数据库连接关闭时的配置函数
                withPriority priority: ConfigPriority = ConfigPriority.default)
-
-func setConfig(named name: String, // 配置名称，同名的配置会互相覆盖
-               with callback: @escaping Config, // 配置的函数
-               orderBy order: ConfigOrder) // 配置执行的顺序，顺序较小的配置优先执行。WCDB 自带的配置从 0 开始。
 ```
 
 以下是设置配置的一个例子：
@@ -69,7 +67,7 @@ func setConfig(named name: String, // 配置名称，同名的配置会互相覆
 ```swift
 database.setConfig(named: "secure_delete", with: { (handle: Handle) throws in 
     let statementPragmaSecureDelete = StatementPragma().pragma(.secureDelete, to: true)
-    try handle.exec()
+    try handle.exec(statementPragmaSecureDelete)
 }, withUninvocation: nil withPriority: .low)
 ```
 

@@ -9,7 +9,7 @@ APP发展早期的数据库库表设计常有考虑不足的情况，一个容�
 
 为了解决数据迁移的中间状态问题，WCDB 就提出了一个新概念。由 WCDB 来解决兼容问题，让开发者可以 **以迁移已经完成为假定前提** 进行开发。同时因为是框架层代码，天然就是 code once, run everywhere，所以开发也不需要花费时间在迁移的灰度上，也无需考虑数据迁移的中间状态。下面是数据迁移功能的配置示例：
 
-```objective-c
+```swift
 // 创建源数据库和源表
 let sourceDatabase = Database(at: sourcePath)
 try sourceDatabase.create(table: "sourceTable", of: Sample.self)
@@ -28,9 +28,8 @@ let targetDatabase = Database(at: targetPath)
 // 数据迁移配置
 // targetDatabase中的所有表格都调用这个回调，需要迁移的表格需要配置 sourceTable 和 sourceDatabase
 // 这个配置需要在所有targetDatabase数据操作前配置
-targetDatabase.filterMigration({ info in
+targetDatabase.addMigration(sourcePath: sourcePath)({ info in
     if info.table == "targetTable" {
-        info.sourceDatabase = sourcePath
         info.sourceTable = "sourceTable"
     }
 })
@@ -40,9 +39,11 @@ targetDatabase.filterMigration({ info in
 try targetDatabase.create(table: "targetTable", of: Sample.self)
 ```
 
+> WCDB 还支持配置迁移源表中的部分数据，实现方法是在 `addMigration` 的回调参数的`filterCondition`属性上配置一个筛选部分数据的表达式，借用这个功能可以将同个表的数据拆分到不同的表。
+
 配置好之后，就可以认为数据迁移已经瞬间完成，可以直接使用目标表格来操作源表的数据，示例代码如下：
 
-```objective-c
+```swift
 // 使用目标表格更新数据
 try targetDatabase.update(table: "targetTable",
                           on: Sample.Properties.description,
@@ -76,8 +77,7 @@ XCTAssertEqual(descriptions[1].stringValue, "newContent3")
 
 可以使用`Database.setAutoMigration(enable:)`接口配置自动迁移，WCDB 会每隔两秒使用大概0.01秒迁移一次数据，直到数据迁移完成；也可以使用`Database.stepMigration()`接口手动迁移，自己控制数据迁移的节奏。可以使用`Database.setNotification(whenMigrated:)`接口注册迁移进度的监听，每次迁移完一个表格都会回调。下面是迁移过程的使用示例：
 
-```objective-c
-targetDatabase.close()
+```swift
 XCTAssertEqual(targetDatabase.isMigrated(), false)
 
 var migratedTable: String? = nil
@@ -98,6 +98,6 @@ XCTAssertEqual(migratedTable ?? "", "sourceTable")
 
 ### 加密数据库跨数据库迁移的限制
 
-跨数据库迁移时，需要将源数据库 attach 到目标数据库。源数据库如果是加密数据库，就需要在 attach 时将源数据库解密才能 attach 成功。而 SQLCipher 在 attach 加密数据库时，只支持传加密 Key 这一个参数，其他配置都是用当前进程的默认配置。如果源数据库不是按照默认配置加密的，就无法在 attach 时解密成功了。
+跨数据库迁移时，需要将源数据库 attach 到目标数据库。源数据库如果是加密数据库，就需要在 attach 时将源数据库解密才能 attach 成功。开发者可以在调用`Database.addMigration(sourcePath:sourceCipher:_:)`方法时将源数据库的密码一并传入。
 
-为了简化设计，当源数据库是加密数据库时，我们要求源数据库和目标数据库共用同一个加密Key，而且源数据库必须使用当前进程的默认加密配置。开发者可以使用 `class Database.setDefaultCipherConfiguration(_:)`接口更改当前进程的默认加密配置，不过要处理好全局配置和其他的加密数据库的加密配置的冲突。
+一个需要注意的点是， SQLCipher 在 attach 加密数据库时，只支持传加密 Key 这一个参数，其他配置都是用当前进程的默认配置。如果源数据库不是按照默认配置加密的，就无法在 attach 时解密成功了。所以源数据库必须使用当前进程的默认加密配置。开发者可以使用 `class Database.setDefaultCipherConfiguration(_:)`接口更改当前进程的默认加密配置，不过要处理好全局配置和其他的加密数据库的加密配置的冲突。

@@ -2,7 +2,7 @@
 
 # 插入操作
 
-插入操作有 "insertObject" 和 "insertOrReplaceObject" 两类接口。故名思义，前者只是单纯的插入数据，当数据出现冲突时会失败，而后者在主键冲突等约束冲突出现时，新数据会覆盖旧数据。
+插入操作有 `insertObject`、`insertOrReplaceObject`、 `insertOrIgnoreObject`三类接口。故名思义，第一个只是单纯的插入数据，当数据出现冲突时会失败，而后两个在主键冲突等约束冲突出现时，`insertOrReplaceObject`会把新数据会覆盖旧数据，`insertOrIgnoreObject`则是会忽略冲突的数据，而不产生错误。
 
 以已经完成[模型绑定][Objc-Object-Relational-Mapping]的类 `Sample` 为例：
 
@@ -37,11 +37,14 @@ ret = [database insertObject:object intoTable:@"sampleTable"];// 插入失败，
 
 object.content = @"insertOrReplace";
 ret = [database insertOrReplaceObject:object intoTable:@"sampleTable"];// 插入成功，且 content 的内容会被替换为 "insertOrReplace"
+
+object.content = @"insertOrIgnore";
+ret = [database insertOrIgnoreObject:object intoTable:@"sampleTable"];// 插入成功，但 content 的内容不会变更，还是"insertOrReplace"
 ```
 
 > 关于自增插入，可参考[模型绑定 - 自增属性][Objc-Object-Relational-Mapping-Auto-Increment]一章。
 
-需要插入的对象多时，还可以使用批量插入。当插入的对象数大于 1 时，WCDB 会自动开启[事务][Objc-Database-Table-Transaction]，进行批量化地插入，以获得更新的性能。
+需要插入的对象多时，还可以使用批量插入。当插入的对象数大于 1 时，WCDB 会自动开启[事务][Objc-Database-Table-Transaction]，进行批量化地插入，以获得更好的性能。
 
 ```objective-c
 Sample* object2 = [[Sample alloc] init];
@@ -139,7 +142,7 @@ ret = [database updateTable:@"sampleTable"
 ### 对象查询操作
 
  `getObjectOfClass:fromTable:`和 `getObjectsOfClass:fromTable:` 都是对象查找的接口，他们直接返回已进行模型绑定的对象，它们后面都可以接`where`、`orders`、`limit`、`offset`以指定查找范围。
-而 `getObjectOfClass` 等价于 `limit: 1` 时的 `getObjectsOfClass` 接口。不同的是，它直接返回 `Object` 对象，而不是一个数组，使用上更便捷。
+而 `getObjectOfClass` 等价于 `limit`为1 时的 `getObjectsOfClass` 接口。不同的是，它直接返回 `Object` 对象，而不是一个数组，使用上更便捷。
 以下是对象查找操作的示例代码：
 
 ```objective-c

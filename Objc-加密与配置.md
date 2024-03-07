@@ -19,20 +19,18 @@ WCDB 提供的默认配置为：
 
 # 加密
 
-> SQLite 支持的配置列表可参考其[官方文档][SQLite-Pragma]。
-
-加密功能可通过下面两个接口开启：
+加密功能可通过 `setCipherKey` 方法开启，它有多个版本，其中参数最多的版本为：
 
 ```objective-c
-// 该接口等同于配置 PRAGMA cipher="YourPassword"，PRAGMA cipher_page_size=4096
--[WCTDatabase setCipherKey:]
-//可以指定cipher_page_size
--[WCTDatabase setCipherKey:andCipherPageSize:]
+// 该接口等同于配置 PRAGMA cipher="xxx"，PRAGMA cipher_page_size=xxx, PRAGMA cipher_compatibility=xxx
+-[WCTDatabase setCipherKey:andCipherPageSize:andCipherViersion:]
 ```
 
-其中，`pageSize` 是加密的页大小参数，SQLCipher 在 iOS 上默认使用 4096，macOS 上默认使用 1024。而 WCDB 则在所有平台上都s使用 4096，以获得更好的性能。开发者一般不需要做特别的修改。
+其中，`pageSize` 是加密的页大小参数，SQLCipher 在 iOS 上默认使用 4096，macOS 上默认使用 1024。而 WCDB 则在所有平台上都s使用 4096，以获得更好的性能。开发者一般不需要做特别的修改。对于在 macOS 上通过**其他方式创建的加密数据库**，在 WCDB 使用时，可手动设置为 1024 以确保解密成功。更多关于 cipher_page_size 的信息，可以参考其[官方文档][SQLCipher-Pragma-Cipher-Page-Size]。
 
-对于在 macOS 上通过**其他方式创建的加密数据库**，在 WCDB 使用时，可手动设置为 1024 以确保解密成功。更多关于 cipher_page_size 的信息，可以参考其[官方文档][SQLCipher-Pragma-Cipher-Page-Size]。
+`cipherVersion`是创建数据库的 SQLCipher 的主版本，现在 SQLCipher 的主版本到 4 了，也是WCDB现在使用的默认版本。之前WCDB 1.x 版本使用的 SQLCipher 主版本是 3。不同的主版本使用的加密配置也是不一样的，要根据数据库创建时所用的 SQLCipher 版本来配置，才能打开数据库。更多关于 cipher_compatibility 的信息，可以参考其[官方文档][SQLCipher-Pragma-Cipher-Compatibility]。
+
+> 如果开发者也不清楚实际的配置，可以通过`canOpen`接口来尝试多种配置。
 
 ```objective-c
 WCTDatabase* database = [[WCTDatabase alloc] initWithPath:filePath];
@@ -41,6 +39,7 @@ NSData* password = [@"password" dataUsingEncoding:NSUTF8StringEncoding];
 // 设置加密接口应在其他所有调用之前进行，否则会因无法解密而出错
 [database setCipherKey:password];
 
+NSAssert([database canOpen], @"Failed to decrypt database");
 BOOL ret = [database insertObject:object intoTable:@"sampleTable"];
 ```
 

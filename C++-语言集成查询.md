@@ -4,7 +4,7 @@
 WCDB::OptionalValueArray<Sample> objects = database.getAllObjects<Sample>("sampleTable", WCDB_FIELD(Sample::identifier) > 1);
 ```
 
-其中 `where` 参数 `WCDB_FIELD(Sample::identifier) > 1` 就是语言集成查询的其中一个写法。其虽然是 `identifier` 和数字 1 的比较，但其结果并不为 `Bool` 值，而是 `WCDB::Expression`。该 `WCDB::Expression` 作为 SQL 的 `where` 参数，用于数据库查询。
+其中第二个参数 `WCDB_FIELD(Sample::identifier) > 1` 就是语言集成查询的其中一个写法。其虽然是 `identifier` 和数字 1 的比较，但其结果并不为 `Bool` 值，而是 `WCDB::Expression`。该 `WCDB::Expression` 作为 SQL 的 `where` 参数，用于数据库查询。
 
 语言集成查询基于 SQLite 的 SQL 语法实现。**只要是 SQL 支持的语句，都能使用语言集成查询完成**。也因此，语言集成查询具有和 SQL 语法一样的复杂性，本文不可能将所有涉及的接口和类都介绍一遍。而是结合 WCDB，介绍常用的类型，并在最后说明如何将已有 SQL 转换为语言集成查询的写法。
 
@@ -129,9 +129,9 @@ const WCDB::Field& field = WCDB_FIELD(Sample::identifier);
     WCDB::OptionalValueArray<Sample> objects = database.getAllObjectsWithFields<Sample>("sampleTable", field);
 ```
 
-而  `Field` 就是存储了数据库字段和模型绑定字段的映射关系。
+而  `Field` 就是存储了数据库字段和模型绑定字段的映射关系，而且还可以分离这个映射，具体用法可参考[高级用法一章的查询重定向][C++-Advanced-Usage-Query-Redirection]。
 
-基于模型绑定，开发者可以完全摆脱通过字符串创建 `Column`，更便捷地操作数据库。
+基于模型绑定，开发者可以完全摆脱通过字符串创建 `Column`，更便捷地操作数据库。**`Field` 是继承了`Column`来实现的**，WINQ中所有使用`Column`的地方都可以使用`Field`  。
 
 ```c++
 WCDB::StatementSelect select = 
@@ -143,11 +143,11 @@ printf("%s", select.getDescription().data());// 输出 "SELECT identifier FROM s
 
 `Expression` 可以算是 SQL 里最复杂的一个了。它在许多语句中都出现，比如[查询语句的 `where`、`groupBy`、`having`、`limit`、`offset`][SQLite-Syntax-Select]，[更新语句的 `value`、`where`、`limit`、`offset`][SQLite-Syntax-Update]等等。同时，它的[完整定义][SQLite-Syntax-Expression]也很长，甚至还包含了递归。
 
-从单个 `Expression` 的语法角度来看，它支持从数字、字符串、字段创建。而 WCDB 将其扩展为支持所有字段映射类型，包括[内建的类型][C++-Object-Relational-Mapping-Builtin-Column-Codable-Type]和[自定义的类型][C++-Custom-ORM-Column-Type]。
+从单个 `Expression` 的语法角度来看，它支持从数字、字符串、字段创建。而 WCDB 将其扩展为支持所有字段映射类型，包括[内建的类型][C++-Object-Relational-Mapping-Builtin-Column-Type]和[自定义的类型][C++-Custom-ORM-Column-Type]。
 
 ```c++
 WCDB::Expression expressionInt = WCDB::Expression(1);
-WCDB::Expression expressionDouble = WCDB::Expression( 2.0);
+WCDB::Expression expressionDouble = WCDB::Expression(2.0);
 WCDB::Expression expressionString = WCDB::Expression("3");
 WCDB::Expression expressionColumn = WCDB::Expression(WCDB::Column( "identifier"));
 ```
@@ -199,7 +199,7 @@ printf("%s", expression.getDescription().data());
 * `ExpressionBinaryOperable`二元运算符；
 * `ExpressionInOperable` in操作，包括一系列in和notIn操作；
 * `ExpressionBetweenOperable`between操作
-* `ExpressionCollateOperable`给`Expression`指定字符串比对函数，具体见[Colation][SQLite-Colation]。
+* `ExpressionCollateOperable`给`Expression`指定字符串比对函数，具体见[Collation][SQLite-Collation]。
 * `CoreFunctionOperable`给`Expression`调用SQLite内置函数，包括`abs`、`hex`、`length`等，具体见[Core Function][SQLite-Core-Function]。
 * `AggregateFunctionOperable`给`Expression`调用SQLite内置聚合函数，包括`avg`、`count`、`max`、`min`等，具体见[Aggregate Function][SQLite-Aggregate-Function]。
 * `FTSFunctionOperable`给`Expression`调用FTS函数，包括`highlight`、`matchinfo`等。
@@ -217,12 +217,12 @@ printf("%s", select.getDescription().data()); // 输出 "SELECT identifier FROM 
 
 `Statement` 在前文已经接触到不少了，如查询 `StatementSelect`、插入 `StatementInsert` 等。它是一个最基本的完整可被执行的 SQL 语句。
 
-SQLite 共包含 [27 种 `Statement`][SQLite-Syntax-Statement]，WCDB 都支持了。根据语法规则创建的 `Statement`，可以通过`HandleOperation::execute()` 函数直接执行，也可以使用`WCDB::Database`和`WCDB::Table`下面的这些接口获取执行`Statement`的结果，
+SQLite 共包含 [27 种 `Statement`][SQLite-Syntax-Statement]，WCDB 都支持了。根据语法规则创建的 `Statement`，可以通过`HandleOperation::execute()` 函数直接执行，也可以使用`Database`、`Handle`和`Table`下面的这些接口获取执行`Statement`的结果，
 
-* `getValueFromStatement:`执行`Statement`并获取一个结果。
-* `getOneRowFromStatement:`执行`Statement`并获取一行结果，结果为一维数组。
-* `getOneColumnFromStatement:`执行`Statement`并获取一列结果，结果为一维数组。
-* `getAllRowsFromStatement:`执行`Statement`并获取多行结果，以二维数组的方式返回。
+* `getValueFromStatement`执行`Statement`并获取一个结果。
+* `getOneRowFromStatement`执行`Statement`并获取一行结果，结果为一维数组。
+* `getOneColumnFromStatement`执行`Statement`并获取一列结果，结果为一维数组。
+* `getAllRowsFromStatement`执行`Statement`并获取多行结果，以二维数组的方式返回。
 
 试考虑，表中的数据可以想象为一个矩阵的存在，假设其数据如下：
 
@@ -258,7 +258,7 @@ WCDB::OptionalValue distinctContentCount = database.getValueFromStatement(WCDB::
 printf("%lld", distinctContentCount.value().intValue());// 输出 2
 ```
 
-还可以通过 `StatementOperation::prepare()` 创建 `WCDB::PreparedStatement` 对象，来精细控制`Statement`的执行过程，这个我们会在[高级接口的Handle][C++-Advanced-Usage-Handle]一节详细介绍。
+`Statement` 还可以通过 `StatementOperation::prepare()` 创建 `WCDB::PreparedStatement` 对象，来精细控制`Statement`的执行过程，这个我们会在[高级接口的Handle][C++-Advanced-Usage-Handle]一节详细介绍。
 
 # SQL 到语言集成查询
 
@@ -273,7 +273,7 @@ printf("%lld", distinctContentCount.value().intValue());// 输出 2
 以如下 SQL 为例：
 
 ```sql
-SELECT identifier.min() FROM sampleTable WHERE (identifier > 0 || identifier / 2 == 0 ) && description NOT NULL ORDER BY identifier ASC LIMIT 1, 100
+SELECT min(identifier) FROM sampleTable WHERE (identifier > 0 || identifier / 2 == 0 ) && description NOT NULL ORDER BY identifier ASC LIMIT 1, 100
 ```
 
 ### 归类
@@ -289,7 +289,7 @@ WCDB::StatementSelect statementSelect = WCDB::StatementSelect()
 根据 [`StatementSelect` 的语法规则][SQLite-Syntax-Select]，按关键词（即语法中的大写字母）进行断句：
 
 ```sql
-SELECT identifier.min() 
+SELECT min(identifier) 
 FROM sampleTable 
 WHERE (identifier > 0 || identifier / 2 == 0 ) && description NOT NULL 
 ORDER BY identifier ASC 
@@ -320,18 +320,31 @@ statementSelect.order(WCDB_FIELD(Sample::identifier).asOrder(WCTOrderedAscending
 statementSelect.limit(1, 100)
 ```
 
+### 根据 SQL 语法结构图拼装 WINQ
+
+SQLite的官网给出了它支持的全部SQL语法的结构图，还是以最复杂的[select语句](SQLite-Syntax-Select)为例：
+
+<div align=center><img style="display:inline-block" src="assets/common/Select-STMT.png" width = 500/></div>
+
+WINQ的整体设计思路是把整个select语句包装成一个`StatementSelect`对象，把图中的**圆角方框**的连接点包装成`StatementSelect`对象的成员函数，如：`with`、`select`、`from`、`where`、`groupby`、`having`、`orderBy`、`limit`等等这些函数。
+
+图中**直角方框**的内容则是设计成`StatementSelect`对象的成员函数的入参。一些简单的入参则是支持使用基础类型，比如`from`函数可以传入一个字符串表示表名，一些复杂的入参则是继续包装成一个对象，比如前面提到的`ResultColumn`和`Expression`，其他的还有`CommonTableExpression`、`Join`、`WindowDef`等等这些对象。
+
+所以在编写复杂SQL语句时，可以先找到对应的`Statement`对象，然后找到需要调用的方法，最后再根据方法需要的入参传入具体值。按照这个思路，可以根据SQL的语法结构图编写出所有SQLite支持的SQL语句。
+
 [SQLite-Syntax]: http://www.sqlite.org/lang.html
 [SQLite-Syntax-Insert]: http://www.sqlite.org/lang_insert.html
 [SQLite-Syntax-Select]: http://www.sqlite.org/lang_select.html
-[SQLite-Colation]:https://www.sqlite.org/datatype3.html#collation
+[SQLite-Collation]:https://www.sqlite.org/datatype3.html#collation
 [SQLite-Core-Function]:https://www.sqlite.org/lang_corefunc.html
 [SQLite-Aggregate-Function]:https://www.sqlite.org/lang_aggfunc.html
 [WINQ-Column-Result]: assets/swift/winq_column_result.png
-[Swift-Advanced-Usage-Query-Redirection]: Swift-%e9%ab%98%e7%ba%a7%e6%8e%a5%e5%8f%a3#%e6%9f%a5%e8%af%a2%e9%87%8d%e5%ae%9a%e5%90%91
+[C++-Advanced-Usage-Query-Redirection]: C++-%e9%ab%98%e7%ba%a7%e6%8e%a5%e5%8f%a3#%e6%9f%a5%e8%af%a2%e9%87%8d%e5%ae%9a%e5%90%91
 [SQLite-Syntax-Update]: http://www.sqlite.org/lang_update.html
 [SQLite-Syntax-Expression]: http://www.sqlite.org/lang_expr.html
 [C++-Object-Relational-Mapping-Builtin-Column-Type]: C++-%e6%a8%a1%e5%9e%8b%e7%bb%91%e5%ae%9a#%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%9a%84%e7%b1%bb%e5%9e%8b
 [C++-Custom-ORM-Column-Type]: C++-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%b1%bb%e5%9e%8b
 [SQLite-Syntax-Expression-Bind-Parameter]: http://www.sqlite.org/lang_expr.html#Parameters
 [SQLite-Syntax-Statement]: http://www.sqlite.org/syntax/sql-stmt.html
-[[C++-Advanced-Usage-Handle]: C++-%e9%ab%98%e7%ba%a7%e6%8e%a5%e5%8f%a3#Handle
+[C++-Advanced-Usage-Handle]: C++-%e9%ab%98%e7%ba%a7%e6%8e%a5%e5%8f%a3#Handle
+[C++-Object-Relational-Mapping-Builtin-Column-Codable-Type]: 

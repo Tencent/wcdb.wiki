@@ -97,13 +97,13 @@ printf("%d", database.isOpened()); // 输出 0
 
 #### 关闭数据库与线程安全
 
-某些情况下，开发者需要确保数据库完全关闭后才能进行操作，如移动文件操作。
+某些情况下，开发者需要确保数据库完全关闭后才能进行操作，如将数据库整体zip打包发送。
 
-数据库是二进制文件，移动文件的过程中若数据发生了变化，则移动后的文件数据可能会不完整、损坏。因此，WCDB 支持往 `close` 接口中传一个回调，数据库关闭成功之后会调用。
+数据库是二进制文件，zip打包的过程中若数据发生了变化，则打包后的文件数据可能会不完整、损坏。因此，WCDB 支持往 `close` 接口中传一个回调，数据库关闭成功之后会调用。
 
 ```c++
 database.close([&]() {
-    database.moveFiles(otherDirectory);
+    //执行独占的数据库操作，如zip压缩打包
 });
 ```
 
@@ -133,13 +133,9 @@ database.close([&](){
     printf("%lu", database.getFilesSize().value());
 });
 // 删除所有与该数据库相关的文件
-database.close([&](){
-    database.removeFiles();
-});
+database.removeFiles();
 // 将所有与该数据库相关的文件移动到另一个目录
-database.close([&](){
-    database.moveFiles(otherDirectory);
-});
+database.moveFiles(otherDirectory);
 ```
 
 # 表
@@ -254,18 +250,17 @@ ret = database.runTransaction([&](WCDB::Handle& handle) {
 });
 ```
 
-普通事务可以通过返回值控制提交或者回滚事务，返回true提交事务，返回false则回滚事务。注意回滚事务时，事务调用本身的返回值也会为false。
+普通事务可以通过返回值控制提交或者回滚事务，返回true提交事务，返回false则回滚事务。
+
+> 注意回滚事务时，事务调用本身的返回值也会为false。
 
 普通事务可以互相嵌套执行，嵌套时支持只回滚嵌套事务中的局部更改内容。
 
-> `insertObjects:`、`insertOrReplaceObjects:`、`createTable:withClass:` 等 WCDB 自带的接口都使用了嵌入事务
-
-> WCDB  也提供了 `beginTransaction`、`commitOrRollbackTransaction` 和 `rollbackTransaction` 接口用于分步执行事务，可参考[相关接口文档][C++-API-Reference-Transaction]
+> `insertObjects`、`insertOrReplaceObjects`、`insertOrIgnoreObjects`、`createTable` 等 WCDB 自带的接口都使用了嵌入事务
 
 关于可中断事务，因为使用较为复杂，后面在[高级接口][C++-Advanced-Usage]中会有介绍。
 
 [C++-CRUD-Interface]: C++-%e5%a2%9e%e5%88%a0%e6%9f%a5%e6%94%b9
 [C++-Advanced-Usage]: C++-%E9%AB%98%E7%BA%A7%E6%8E%A5%E5%8F%A3
 [C++-API-Reference-Close-OnClosed]: https://tencent.github.io/wcdb/references/apple_swift/Classes/Database.html#/s:9WCDBSwift8DatabaseC5closeyyyKc8onClosed_tKF
-[C++-API-Reference-Transaction]: https://tencent.github.io/wcdb/references/apple_swift/Instance%20Methods.html#/s:9WCDBSwift8DatabaseC3runyyyKc11transaction_tKF
 [C++-WCDB-Integrated-Language-Query]: C++-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2

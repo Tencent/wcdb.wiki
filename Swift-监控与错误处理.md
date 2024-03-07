@@ -10,18 +10,18 @@
 
 ```swift
 //全局监控
-Database.globalTrace(ofPerformance: { (path, handleId, sql, cost) in
-    print("The handle with id \(handleId) at path \(path) takes \(cost) seconds to execute sql \(sql)");
+Database.globalTrace(ofPerformance: { (tag, path, handleId, sql, info) in
+    print("The handle with id \(handleId) at path \(path) takes \(info.costInNanoseconds) nanoseconds to execute sql \(sql)");
 })
 //监控单个数据库
-database.trace(ofPerformance: { (path, handleId, sql, cost) in
-    print("The handle with id \(handleId) at path \(path) takes \(cost) seconds to execute sql \(sql)");
+database.trace(ofPerformance: { (tag, path, handleId, sql, info) in
+    print("The handle with id \(handleId) at path \(path) takes \(info.costInNanoseconds) nanoseconds to execute sql \(sql)");
 })
 ```
 
-性能数据会以 事务 为单位体现在监控中。对于没有手动启用事务的操作，单次操作就是一个事务。
+监控回调的 `info`参数中还可以获取到当前SQL语句执行时读写到的各个类型的文件页的数量，可以进一步分析耗时的原因。
 
-> WCDB Swift 默认不开启性能监控。
+> 性能监控会影响数据库性能，WCDB 默认不开启性能监控。
 
 ### SQL 监控
 
@@ -29,18 +29,20 @@ database.trace(ofPerformance: { (path, handleId, sql, cost) in
 
 ```swift
 //全局监控
-Database.globalTrace(ofSQL: { (path, handleId, sql) in
+Database.globalTrace(ofSQL: { (tag, path, handleId, sql, info) in
     print("The handle with id \(handleId) at path \(path) executed sql \(sql)");
 })
 //监控单个数据库
-database.trace(ofSQL: { (path, handleId, sql) in
+database.trace(ofSQL: { (tag, path, handleId, sql, info) in
     print("The handle with id \(handleId) at path \(path) executed sql \(sql)");
 })
 ```
 
 每一条执行的 SQL 都会毫无遗漏的在监控中体现。**对于熟悉 SQLite 的开发者，可以通过该接口确认操作执行的 SQL 与期望是否一致**。
 
-> WCDB Swift 默认不开启 SQL 监控。
+监控回调中的 `info`参数在调用`setFullSQLTrace(enable:)`方法开启全监控模式之后，会携带 SQL 执行的绑定参数，插入的数据的rowid，更新、删除、查询到的数据条数等执行的细节数据，更方便开发者了解数据的变化过程。
+
+> SQL监控会带来性能消耗，WCDB 默认不开启 SQL 监控。
 
 ### 错误监控
 
@@ -65,7 +67,7 @@ database.trace(ofError: { (error: WCDBError) in
 
 错误监控其实也作为 WCDB 的**日志输出接口**，输出一些数据库的内部关键状态，只不过传出的 `Error` 的 `level`为`Notice`、`Ignore`或`Debug`。
 
-> WCDB 默认开启错误监控，以便于开发者发现错误。上述示例代码就是 WCDB  内错误监控的默认实现。
+> 我们推荐开发者开启错误监控，以便于发现错误。
 
 ### 错误处理
 
@@ -75,7 +77,8 @@ database.trace(ofError: { (error: WCDBError) in
 do {
     try database.insert(objects: object, intoTable: "non-existent-table")
 }catch let error as WCDB.WCDBError {
-    print(error)
+    // 可以输出一些业务数据相关的错误日志
+    // error推荐在监控回调中统一输出到日志
 }
 ```
 

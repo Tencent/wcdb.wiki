@@ -65,7 +65,7 @@ print(database2.isOpened) // 输出 true。WCDB Swift 同一路径的数据库�
 
 ### 关闭数据库
 
-与打开数据库相对应，**关闭数据库一般情况下也不需要开发者手动调用**。当没有指向 `Database` 所共享的 `Core` 时，**数据库会自动关闭**，并回收内存。
+与打开数据库相对应，**关闭数据库一般情况下也不需要开发者手动调用**。当同个路径下的`Database`对象全部释放时，**数据库会自动关闭**，并回收内存。
 
 ```swift
 do {
@@ -101,13 +101,13 @@ print(database.isOpened) // 输出 false
 
 #### 关闭数据库与线程安全
 
-某些情况下，开发者需要确保数据库完全关闭后才能进行操作，如移动文件操作。
+某些情况下，开发者需要确保数据库完全关闭后才能进行操作，如将数据库整体zip打包发送。
 
-数据库是二进制文件，移动文件的过程中若数据发生了变化，则移动后的文件数据可能会不完整、损坏。因此，WCDB Swift 提供了 `close:` 接口。
+数据库是二进制文件，zip打包的过程中若数据发生了变化，则打包后的文件数据可能会不完整、损坏。因此，WCDB Swift 提供了 `close` 接口。
 
 ```swift
 try database.close(onClosed: {
-    try database.moveFiles(toDirectory: otherDirectory)
+    //执行独占的数据库操作，如zip压缩打包
 })
 ```
 
@@ -138,13 +138,9 @@ try database.close(onClosed: {
     print(filesSize)
 })
 // 删除所有与该数据库相关的文件
-try database.close(onClosed: {
-    try database.removeFiles()
-})
+try database.removeFiles()
 // 将所有与该数据库相关的文件移动到另一个目录
-try database.close(onClosed: {
-    try database.moveFiles(toDirectory: otherDirectory)
-})
+try database.moveFiles(toDirectory: otherDirectory)
 ```
 
 # 表

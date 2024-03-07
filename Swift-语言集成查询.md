@@ -14,8 +14,8 @@ let objects: [Sample] = try database.getObjects(fromTable: "sampleTable", where:
 
 ```swift
 let identifierColumn = Column(named: "identifier")
-let statementInsert = StatementInsert().insert(intoTable: "sampleTable", 
-                                               with: identifierColumn)
+let statementInsert = StatementInsert().insert(intoTable: "sampleTable")
+                                       .columns(identifierColumn)
                                        .values(1)
 print(statementInsert.description) // 输出 "INSERT INTO sampleTable(identifier) VALUES(1)"
 ```
@@ -66,7 +66,7 @@ func select(distinct: Bool = false,
 ) -> StatementSelect 
 ```
 
-基于 `Convertible` 协议，`select` 接口的参数也为 `ResultColumnConvertible`，即所有可转换为 `ResultColumn` 的类型，都能作为 `select` 函数的参数。
+基于 `Convertible` 协议，`select` 接口的参数为 `ResultColumnConvertible`，即所有可转换为 `ResultColumn` 的类型，都能作为 `select` 函数的参数。
 
 在 SQL 语法中，`Expression` 是能转换为 `ResultColumn` 的类型；而 `Column` 是能转换为 `Expression` 的类型，因此其也同时是能转换为 `ResultColumn` 的类型。
 
@@ -74,8 +74,8 @@ func select(distinct: Bool = false,
 // WCDB Swift 内部的代码示例
 protocol ExpressionConvertible: ResultColumnConvertible { /* ... */ }
 
-struct Column: ExpressionConvertible { /* ... */ }
-struct Expression: ResultColumnConvertible { /* ... */ }
+class Column: ExpressionConvertible { /* ... */ }
+class Expression: ResultColumnConvertible { /* ... */ }
 ```
 
 因此，原来的 `select` 语句可以直接简写为：
@@ -116,9 +116,9 @@ let property = Sample.Properties.identifier.asProperty()
 let objects: [Sample] = try database.getObjects(on: property, fromTable: "sampleTable")
 ```
 
-而 `CodingKeys` 和 `Property` 就是存储了数据库字段和模型绑定字段的映射关系。不同的是，后者可以分离这个映射，具体用法可参考[高级用法一章的查询重定向][Swift-Advanced-Usage-Query-Redirection]。
+而 `CodingKeys` 和 `Property` 就是存储了数据库字段和模型绑定字段的映射关系，而且还可以分离这个映射，具体用法可参考[高级用法一章的查询重定向][Swift-Advanced-Usage-Query-Redirection]。
 
-基于模型绑定，开发者可以完全摆脱通过字符串创建 `Column`，更便捷地操作数据库。
+基于模型绑定，开发者可以完全摆脱通过字符串创建 `Column`，更便捷地操作数据库。**`Property` 实现了`ColumnConvertible`协议**，WINQ中所有使用`Column`的地方都可以使用`Field`  。
 
 ```swift
 let statementSelect = StatementSelect().select(Sample.Properties.identifier).from("sampleTable")
@@ -131,7 +131,7 @@ print(statementSelect.description) // 输出 "SELECT identifier FROM sampleTable
 
 `Expression` 可以算是 SQL 里最复杂的一个了。它在许多语句中都出现，比如[查询语句的 `where`、`groupBy`、`having`、`limit`、`offset`][SQLite-Syntax-Select]，[更新语句的 `value`、`where`、`limit`、`offset`][SQLite-Syntax-Update]等等。同时，它的[完整定义][SQLite-Syntax-Expression]也很长，甚至还包含了递归。
 
-从单个 `Expression` 的语法角度来看，它支持从数字、字符串、二进制、字段创建。而 WCDB Swift 将其扩展为支持所有字段映射类型，包括[内建的类型][Swift-Object-Relational-Mapping-Builtin-Column-Codable-Type]和[自定义的类型][Swift-Custom-ORM-Column-Type]。
+从单个 `Expression` 的语法角度来看，它支持从数字、字符串、二进制、字段创建。而 WCDB Swift 将其扩展为支持所有字段映射类型，包括[内建的类型][Swift-Object-Relational-Mapping-Builtin-Column-Type]和[自定义的类型][Swift-Custom-ORM-Column-Type]。
 
 ```swift
 let expressionInt = Expression(with: 1)
@@ -194,7 +194,53 @@ print(statementSelect.description) // 输出 "SELECT identifier FROM sampleTable
 
 `Statement` 在前文已经接触到不少了，如查询 `StatementSelect`、插入 `StatementInsert` 等。它是一个最基本的完整可被执行的 SQL 语句。
 
-SQLite 共包含 [27 种 `Statement`][SQLite-Syntax-Statement]，WCDB Swift 基本都支持。根据语法规则创建的 `Statement`，可以通过基础类的 `exec(:)` 函数直接执行，可以通过 `getOrCreatePreparedStatement(:)` 创建 `PreparedStatement` 对象做进一步的操作。我们会在[高级接口的Handle][Swift-Advanced-Usage-Handle]一节详细介绍。
+SQLite 共包含 [27 种 `Statement`][SQLite-Syntax-Statement]，WCDB Swift 基本都支持。根据语法规则创建的 `Statement`，可以通过基础类的 `exec(:)` 函数直接执行，也可以使用`Database`和`Table`下面的这些接口获取执行`Statement`的结果，
+
+* `getValue(from:)`执行`Statement`并获取一个结果。
+* `getRow(from:)`执行`Statement`并获取一行结果，结果为一维数组。
+* `getColumn(from:)`系列接口执行`Statement`并获取一列结果，结果为一维数组，支持返回多种基础类型的数组。
+* `getRows(from:)`执行`Statement`并获取多行结果，以二维数组的方式返回。
+
+试考虑，表中的数据可以想象为一个矩阵的存在，假设其数据如下：
+
+| identifier | content   |
+| ---------- | --------- |
+| 1          | "sample1" |
+| 2          | "sample1" |
+| 3          | "sample2" |
+| 4          | "sample2" |
+| 5          | "sample2" |
+
+以下是使用`Statement`进行查询操作的示例代码：
+
+```swift
+// 获取所有内容
+let allRows = try database.getRows(from: 
+    StatementSelect().select(Sample.Properties.all).from("sampleTable"))
+print(allRows[2][0].intValue) //输出3
+
+// 获取第二行
+let secondRow = try database.getRow(from:
+    StatementSelect().select(Sample.Properties.all).from("sampleTable"))
+print(secondRow![0].intValue) //输出2
+
+// 获取第二行 content 列的值
+let contentColumn = try database.getColumn(from: 
+    StatementSelect().select(Sample.Properties.content).from("sampleTable"))
+print(contentColumn[3]) //输出 "sample2"
+
+// 获取 identifier 的最大值
+let maxId = try database.getValue(from: 
+    StatementSelect().select(Sample.Properties.identifier.max()).from("sampleTable"))
+print(maxId!.intValue) //输出5
+
+// 获取不同的 content 数
+let distinctContentCount = try database.getValue(from:
+    StatementSelect().select(Sample.Properties.content.count().distinct()).from("sampleTable"))
+print(distinctContentCount!.intValue) //输出2
+```
+
+还可以通过 `getOrCreatePreparedStatement(:)` 创建 `PreparedStatement` 对象做进一步的操作。我们会在[高级接口的Handle][Swift-Advanced-Usage-Handle]一节详细介绍。
 
 # SQL 到语言集成查询
 
@@ -209,7 +255,7 @@ SQLite 共包含 [27 种 `Statement`][SQLite-Syntax-Statement]，WCDB Swift 基�
 以如下 SQL 为例：
 
 ```sql
-SELECT identifier.min() FROM sampleTable WHERE (identifier > 0 || identifier / 2 == 0 ) && description NOT NULL ORDER BY identifier ASC LIMIT 1, 100
+SELECT min(identifier) FROM sampleTable WHERE (identifier > 0 || identifier / 2 == 0 ) && description NOT NULL ORDER BY identifier ASC LIMIT 1, 100
 ```
 
 ### 归类
@@ -225,7 +271,7 @@ let statementSelect = StatementSelect()
 根据 [`StatementSelect` 的语法规则][SQLite-Syntax-Select]，按关键词（即语法中的大写字母）进行断句：
 
 ```sql
-SELECT identifier.min() 
+SELECT min(identifier) 
 FROM sampleTable 
 WHERE (identifier > 0 || identifier / 2 == 0 ) && description NOT NULL 
 ORDER BY identifier ASC 
@@ -247,7 +293,7 @@ statementSelect.from("sampleTable")
 `WHERE` 的参数虽然较复杂，但也都能找到对应的函数：
 
 ```swift
-statementSelect.where((Sample.Properties.identifier > 0 || Sample.Properties.identifier / 2 == 0) && Sample.Properties.description.isNotNull())
+statementSelect.where((Sample.Properties.identifier > 0 || Sample.Properties.identifier / 2 == 0) && Sample.Properties.description.notNull())
 ```
 
 其他语句也同理：
@@ -256,6 +302,18 @@ statementSelect.where((Sample.Properties.identifier > 0 || Sample.Properties.ide
 statementSelect.order(by: Sample.Properties.identifier.asOrder(by: .ascending))
 statementSelect.limit(from: 1, to: 100)
 ```
+
+### 根据 SQL 语法结构图拼装 WINQ
+
+SQLite的官网给出了它支持的全部SQL语法的结构图，还是以最复杂的[select语句](SQLite-Syntax-Select)为例：
+
+<div align=center><img style="display:inline-block" src="assets/common/Select-STMT.png" width = 500/></div>
+
+WINQ的整体设计思路是把整个select语句包装成一个`StatementSelect`对象，把图中的**圆角方框**的连接点包装成`StatementSelect`对象的方法，如：`with`、`select`、`from`、`where`、`groupby`、`having`、`orderBy`、`limit`等等这些方法。
+
+图中**直角方框**的内容则是设计成`StatementSelect`对象的方法的入参。一些简单的入参则是支持使用基础类型，比如`from`方法可以传入一个字符串表示表名，一些复杂的入参则是继续包装成一个对象，比如前面提到的`ResultColumn`和`Expression`，其他的还有`CommonTableExpression`、`Join`、`WindowDef`等等这些对象。
+
+所以在编写复杂SQL语句时，可以先找到对应的`Statement`对象，然后找到需要调用的方法，最后再根据方法需要的入参传入具体值。按照这个思路，可以根据SQL的语法结构图编写出所有SQLite支持的SQL语句。
 
 [SQLite-Syntax]: http://www.sqlite.org/lang.html
 [SQLite-Syntax-Insert]: http://www.sqlite.org/lang_insert.html
@@ -269,3 +327,4 @@ statementSelect.limit(from: 1, to: 100)
 [SQLite-Syntax-Expression-Bind-Parameter]: http://www.sqlite.org/lang_expr.html#Parameters
 [SQLite-Syntax-Statement]: http://www.sqlite.org/syntax/sql-stmt.html
 [Swift-Advanced-Usage-Handle]: Swift-%e9%ab%98%e7%ba%a7%e6%8e%a5%e5%8f%a3#Handle
+[Swift-Object-Relational-Mapping-Builtin-Column-Codable-Type]: 

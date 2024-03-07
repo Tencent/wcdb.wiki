@@ -2,7 +2,7 @@
 
 # 插入操作
 
-插入操作有 `insertObjects` 和 `insertOrReplaceObjects` 两个接口。故名思义，前者只是单纯的插入数据，当数据出现冲突时会失败，而后者在主键冲突等约束冲突出现时，新数据会覆盖旧数据。下面是 `insertObjects` 的函数原型， `insertOrReplaceObjects` 函数与此相同，只是名字不同：
+插入操作有 `insertObjects` 、 `insertOrReplaceObjects`、`insertOrIgnoreObjects` 三个接口。故名思义，第一个只是单纯的插入数据，当数据出现冲突时会失败。而后面两个在主键冲突等约束冲突出现时， `insertOrReplaceObjects`会把新数据会覆盖旧数据，`insertOrIgnoreObjects`则是会跳过插入冲突数据，但不产生错误。下面是 `insertObjects` 的函数原型， 另外两个函数与此相同，只是名字不同：
 
 ```c++
 template<class ObjectType>
@@ -39,11 +39,14 @@ ret &= database.insertObjects<Sample>(object, "sampleTable");// 插入失败，�
 
 object.content = "insertOrReplace";
 ret &= database.insertOrReplaceObjects<Sample>(object, "sampleTable");// 插入成功，且 content 的内容会被替换为 "insertOrReplace"
+
+object.content = "insertOrIgnore";
+ret &= database.insertOrIgnoreObjects<Sample>(object, "sampleTable");// 插入成功，且 content 的内容不会被更改，还是"insertOrReplace"
 ```
 
 > 关于自增插入，可参考[模型绑定 - 自增属性][C++-Object-Relational-Mapping-Auto-Increment]一章。
 
-需要插入的对象多时，还可以使用批量插入。当插入的对象数大于 1 时，WCDB 会自动开启[事务][C++-Database-Table-Transaction]，进行批量化地插入，以获得更新的性能。
+需要插入的对象多时，还可以使用批量插入。当插入的对象数大于 1 时，WCDB 会自动开启[事务][C++-Database-Table-Transaction]，进行批量化地插入，以获得更好的性能。
 
 ```c++
 Sample object2(2, "insert2");
@@ -56,7 +59,7 @@ ret &= database.insertObjects<Sample>({object2, object3}, "sampleTable");
 
 ```c++
 Sample object4(4, "insert4");
-// 部分插入，没有指定 WCDB_FIELD(Sample::content), "insert4"这个内容没有写入数据库
+// 部分插入，没有指定 WCDB_FIELD(Sample::content), "insert4"这个内容没有写入数据库，content字段的值为空
 ret = database.insertObjects<Sample>(object4, "sampleTable", WCDB_FIELD(Sample::identifier));
 ```
 
@@ -172,7 +175,7 @@ ret = database.updateRow({2, "update"},
 ### 对象查询操作
 
  `getFirstObject`和 `getAllObjects` 都是对象查找的接口，他们直接返回已进行模型绑定的对象或结构体，它们都可以使用`where`、`orders`、`limit`、`offset`参数来指定查询范围。
-而 `getFirstObject` 等价于 `limit: 1` 时的 `getAllObjects` 接口。不同的是，它直接返回 `Object` 对象，而不是一个数组，使用上更便捷。 `getFirstObject`的原型如下，`getAllObjects`的原型与此相同：
+而 `getFirstObject` 等价于 `limit`为 1 时的 `getAllObjects` 接口。不同的是，它直接返回 `Object` 对象，而不是一个数组，使用上更便捷。 `getFirstObject`的原型如下，`getAllObjects`的原型与此相同：
 
 ```c++
 template<class ObjectType>

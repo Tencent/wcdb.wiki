@@ -97,13 +97,13 @@ NSLog(@"%d", database.isOpened); // 输出 0
 
 #### 关闭数据库与线程安全
 
-某些情况下，开发者需要确保数据库完全关闭后才能进行操作，如移动文件操作。
+某些情况下，开发者需要确保数据库完全关闭后才能进行操作，如将数据库整体zip打包发送。
 
-数据库是二进制文件，移动文件的过程中若数据发生了变化，则移动后的文件数据可能会不完整、损坏。因此，WCDB 提供了 `close:` 接口。
+数据库是二进制文件，zip打包的过程中若数据发生了变化，则打包后的文件数据可能会不完整、损坏。因此，WCDB 提供了 `close:` 接口。
 
 ```objective-c
 [database close:^{
-  [database moveFilesToDirectory:otherDirectory];
+  //执行独占的数据库操作，如zip压缩打包
 }];
 ```
 
@@ -133,13 +133,9 @@ NSLog(@"%@", [database paths]);
   NSLog(@"%lu", [database getFilesSize].value());
 }];
 // 删除所有与该数据库相关的文件
-[database close:^{
-  [database removeFiles];
-}];
+[database removeFiles];
 // 将所有与该数据库相关的文件移动到另一个目录
-[database close:^{
-  [database moveFilesToDirectory:otherDirectory];
-}];
+[database moveFilesToDirectory:otherDirectory];
 ```
 
 # 表
@@ -250,7 +246,9 @@ WCDB 提供了三种事务，普通事务、嵌入事务和可中断事务。
 }];
 ```
 
-普通事务可以通过返回值控制提交或者回滚事务，返回YES提交事务，返回NO则回滚事务。注意回滚事务时，事务调用本身的返回值也会为NO。
+普通事务可以通过返回值控制提交或者回滚事务，返回YES提交事务，返回NO则回滚事务。
+
+> 注意回滚事务时，事务调用本身的返回值也会为NO。
 
 普通事务可以互相嵌套执行，嵌套时支持只回滚嵌套事务中的局部更改内容。
 

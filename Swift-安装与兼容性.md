@@ -11,6 +11,18 @@ WCDB Swift 提供 Cocoapods、Carthage 和 源码 三种安装方式。
   * **tvOS 12.4** 及以上
   * **watchOS 6.0** 及以上
 
+# 通过 Swift Package Manager 安装
+
+打开自己的 Xcode 工程之后，点击右上角 `File`->`Add Package Dependencies...`，然后再按照下图的操作顺序，分别在右上角输入WCDB的Github地址，选择版本号，最后添加依赖。
+
+> WCDB 从 2.1.0版本开始支持 Swift Package Manager，以前的版本不支持。
+
+![SwiftPM-Example][SwiftPM-Example]
+
+上面点击`Add Package`之后会需要一点时间从 Github 上拉取 WCDB 的代码，拉完之后就会弹出下面这个界面，开发者可以选择依赖静态库或者动态库，推荐依赖动态库：
+
+![SwiftPM-Example2][SwiftPM-Example2]
+
 # 通过 Cocoapods 安装
 
 ### 安装 Cocoapods 工具
@@ -114,6 +126,8 @@ git submodule update --init sqlcipher
 
 在需要使用 WCDB Swift 的源代码文件头通过 `import WCDBSwift` 引入即可。
 
+[SwiftPM-Example]:assets/swift/SwiftPM_example.png
+[SwiftPM-Example2]: assets/swift/SwiftPM_example2.png
 [Cocoapods-Installation]: https://guides.cocoapods.org/using/getting-started.html#installation
 [Carthage-Installation]: https://github.com/Carthage/Carthage#installing-carthage
 [Carthage-Sample]: assets/swift/carthage_sample.png

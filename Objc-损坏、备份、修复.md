@@ -20,9 +20,11 @@ WCDB 提供了数据库损坏的监测机制，可以使用`-[WCTDatabase setNot
 
 在有备份的情况，修复工具的能力将大大提升。在数据库内的数据发生变化时，元数据备份有可能会过期。因此对于一些关键的保存易失性数据的数据库，建议使用`-[WCTDatabase enableAutoBackup:]`接口开启数据库自动备份功能，这样 WCDB 可以在有数据更新之后自动更新备份的内容，让备份不会过期。
 
-> 备份会带来额外的 IO 消耗，但是基本不会对数据库的读写性能产生影响。备份的文件会保存在数据库所在的目录之下，文件名为数据库的文件名后面添加`-first.material`或`-last.material`。
+> 备份会带来额外的 IO 消耗，但是基本不会对数据库的读写性能产生影响。备份的文件会保存在数据库所在的目录之下，文件名为数据库的文件名后面添加`-incremental.material`、`-first.material`或`-last.material`。
 
 除了自动备份的接口，WCDB 也提供了手动备份的接口`-[WCTDatabase backup]`，不过不推荐使用。
+
+如果需要指定只备份部分表格的内容，还可以使用`-[WCTDatabase filterBackup:]`来配置。
 
 # 数据修复
 
@@ -36,6 +38,7 @@ dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
     double score = [database retrieve:^(double percentage, double increment) {
         // [view updateProgress: percentage];
         NSLog(@"Reparing progress: %f", percentage);
+        return YES; //如果返回 NO 则中止修复逻辑
     }];
     NSLog(@"Database repair %@ with score %f", score > 0 ? @"succeeded" : @"failed", score);
     dispatch_async(dispatch_get_main_queue(), ^{
