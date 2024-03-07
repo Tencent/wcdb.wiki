@@ -1,4 +1,4 @@
-WCDB 是一个易用、高效、完整的移动数据库框架，它基于 SQLite 和 SQLCipher 开发，在微信中应用广泛，且支持在 C++、Swift、Objc 三种语言环境中使用。
+WCDB 是一个易用、高效、完整的移动数据库框架，它基于 SQLite 和 SQLCipher 开发，在微信中应用广泛，且支持在 C++、Java、Kotlin、Swift、Objc 五种语言环境中使用。
 
 # 易用性
 
@@ -10,6 +10,22 @@ database.insertObjects<Sample>(Sample(1, "text"), myTable);
 database.updateRow("text2", WCDB_FIELD(Sample::content), myTable, WCDB_FIELD(Sample::id) == 1);
 auto objects = database.getAllObjects<Sample>(myTable, WCDB_FIELD(Sample::id) > 0);
 database.deleteObjects(myTable, WCDB_FIELD(Sample::id) == 1);
+```
+
+```java
+// Java
+database.insertObject(new Sample(1, "text"), DBSample.allFields(), myTable);
+database.updateValue("text2", DBSample.content, myTable, DBSample.id.eq(1));
+List<Sample> objects = database.getAllObjects(DBSample.allFields(), myTable, DBSample.id.gt(0));
+database.deleteObjects(myTable, DBSample.id.eq(1));
+```
+
+```kotlin
+// Kotlin
+database.insertObject<Sample>(Sample(1, "text"), DBSample.allFields(), myTable)
+database.updateValue("text2", DBSample.content, myTable, DBSample.id.eq(1))
+val objects = database.getAllObjects<Sample>(DBSample.allFields(), myTable, DBSample.id.gt(0))
+database.deleteObjects(myTable, DBSample.id.eq(1))
 ```
 
 ```swift
@@ -59,13 +75,11 @@ WCDB 总结实践中常见的问题，为数据库开发提供更完整、全面
 
 # 兼容性
 
-WCDB 支持 C++、Swift、Objc 三种语言进行开发，但是这三种语言在底层是共享同一套逻辑的，整体架构如下图所示：
+WCDB 支持 C++、Java、Kotlin、Swift、Objc 五种语言进行开发，但是这五种语言在底层是共享同一套逻辑的，整体架构如下图所示：
 
 <div align=center><img style="display:inline-block" src="assets/common/CodeStructure.png" width = 600/></div>
 
 在这个架构下，不同语言版本的WCDB可以拥有同样的接口结构和接口能力，开发者在一个项目中只要用一个WCDB就可以满足不同语言的开发需求，不同语言的数据库逻辑不会产生冲突。一些如错误监听之类的全局接口，可以做到一处配置，同时作用于不同语言的数据库，可以节省代码，统一数据库管理逻辑。
-
-接下来我们会给WCDB添加更多语言的接口，比如 **Java** 、**Kotlin**、**Flutter**，让 WCDB 可以应用到更多平台，提高跨平台能力。
 
 # 安装与使用
 

@@ -17,6 +17,26 @@
   * [全文搜索][C++-Full-Text-Search]
   * [损坏、备份、修复][C++-Corruption-Backup-And-Recover]
   * [数据迁移][C++-Data-Migration]
+  * [数据压缩][C++-Data-Compression]
+
+## Java/Kotlin
+
+* 欢迎使用 WCDB
+  * [安装与兼容性][Java|Kotlin-Installation-And-Compatibility]
+* 基础教程
+  * [快速入门][Java|Kotlin-A-WCDB-Swift-Tour]
+  * [模型绑定][Java|Kotlin-Object-Relational-Mapping]
+  * [增删查改][Java|Kotlin-CRUD-Interface]
+  * [数据库、表、事务][Java|Kotlin-Database-Table-Transaction]
+  * [语言集成查询][Java|Kotlin-WCDB-Language-Integrated-Query]
+* 进阶教程
+  * [加密与配置][Java|Kotlin-Cipher-And-Config]
+  * [高级接口][Java|Kotlin-Advanced-Usage]
+  * [监控与错误处理][Java|Kotlin-Tracing-And-Error-Handling]
+  * [全文搜索][Java|Kotlin-Full-Text-Search]
+  * [损坏、备份、修复][Java|Kotlin-Corruption-Backup-And-Recover]
+  * [数据迁移][Java|Kotlin-Data-Migration]
+  * [数据压缩][Java|Kotlin-Data-Compression]
 
 ## Swift
 
@@ -36,6 +56,7 @@
   * [全文搜索][Swift-Full-Text-Search]
   * [损坏、备份、修复][Swift-Corruption-Backup-And-Recover]
   * [数据迁移][Swift-Data-Migration]
+  * [数据压缩][Swift-Data-Compression]
 
 ## Objective-C
 
@@ -55,24 +76,12 @@
   * [全文搜索][Objc-Full-Text-Search]
   * [损坏、备份、修复][Objc-Corruption-Backup-And-Recover]
   * [数据迁移][Objc-Data-Migration]
+  * [数据压缩][Objc-Data-Compression]
 
-Java
----------
-* [接入和迁移](Android%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%BF%81%E7%A7%BB)
-* [接入Room ORM][android-room]
-* [数据库修复](Android%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BF%AE%E5%A4%8D)
-* [Benchmark](Android-Benchmark)
+## 其他
 
-API 文档
----------
-* [Android API][Android-API]
-
-## 常见问题
-
-* [常见问题解答][FAQ]
 * [隐私政策][wcdb-privacy]
 
-[About-WCDB]: %E5%85%B3%E4%BA%8E%20WCDB
 [C++-Installation-And-Compatibility]: C++-%e5%ae%89%e8%a3%85%e4%b8%8e%e5%85%bc%e5%ae%b9%e6%80%a7
 [C++-A-WCDB-C++-Tour]: C++-%e5%bf%ab%e9%80%9f%e5%85%a5%e9%97%a8
 [C++-WCDB-Language-Integrated-Query]: C++-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
@@ -89,6 +98,23 @@ API 文档
 
 [C++-Benchmark-And-Performance]: C++-Benchmark%20%E4%B8%8E%E6%80%A7%E8%83%BD
 [C++-Data-Migration]: C++-%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB
+[C++-Data-Compression]: C++-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9
+[Java|Kotlin-Installation-And-Compatibility]: Java|Kotlin-%e5%ae%89%e8%a3%85%e4%b8%8e%e5%85%bc%e5%ae%b9%e6%80%a7
+[Java|Kotlin-A-WCDB-Swift-Tour]: Java|Kotlin-%e5%bf%ab%e9%80%9f%e5%85%a5%e9%97%a8
+[Java|Kotlin-WCDB-Language-Integrated-Query]: Java|Kotlin-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
+[Java|Kotlin-Object-Relational-Mapping]: Java|Kotlin-%e6%a8%a1%e5%9e%8b%e7%bb%91%e5%ae%9a
+[Java|Kotlin-CRUD-Interface]: Java|Kotlin-%e5%a2%9e%e5%88%a0%e6%9f%a5%e6%94%b9
+[Java|Kotlin-Database-Table-Transaction]: Java|Kotlin-%e6%95%b0%e6%8d%ae%e5%ba%93%e3%80%81%e8%a1%a8%e3%80%81%e4%ba%8b%e5%8a%a1
+
+[Java|Kotlin-Cipher-And-Config]: Java|Kotlin-%e5%8a%a0%e5%af%86%e4%b8%8e%e9%85%8d%e7%bd%ae
+[Java|Kotlin-Advanced-Usage]: Java|Kotlin-%e9%ab%98%e7%ba%a7%e6%8e%a5%e5%8f%a3
+[Java|Kotlin-Tracing-And-Error-Handling]: Java|Kotlin-%e7%9b%91%e6%8e%a7%e4%b8%8e%e9%94%99%e8%af%af%e5%a4%84%e7%90%86
+[Java|Kotlin-Full-Text-Search]: Java|Kotlin-%e5%85%a8%e6%96%87%e6%90%9c%e7%b4%a2
+[Java|Kotlin-Corruption-Backup-And-Recover]: Java|Kotlin-%e6%8d%9f%e5%9d%8f%e3%80%81%e5%a4%87%e4%bb%bd%e3%80%81%e4%bf%ae%e5%a4%8d
+[Java|Kotlin-Custom-ORM-Column-Type]: Java|Kotlin-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%b1%bb%e5%9e%8b
+
+[Java|Kotlin-Data-Migration]: Java|Kotlin-%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB
+[Java|Kotlin-Data-Compression]:Java|Kotlin-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9
 [Swift-Installation-And-Compatibility]: Swift-%e5%ae%89%e8%a3%85%e4%b8%8e%e5%85%bc%e5%ae%b9%e6%80%a7
 [Swift-A-WCDB-Swift-Tour]: Swift-%e5%bf%ab%e9%80%9f%e5%85%a5%e9%97%a8
 [Swift-WCDB-Language-Integrated-Query]: Swift-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
@@ -103,8 +129,8 @@ API 文档
 [Swift-Corruption-Backup-And-Recover]: Swift-%e6%8d%9f%e5%9d%8f%e3%80%81%e5%a4%87%e4%bb%bd%e3%80%81%e4%bf%ae%e5%a4%8d
 [Swift-Custom-ORM-Column-Type]: Swift-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%b1%bb%e5%9e%8b
 
-[Swift-Benchmark-And-Performance]: Swift-Benchmark%20%E4%B8%8E%E6%80%A7%E8%83%BD
 [Swift-Data-Migration]: Swift-%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB
+[Swift-Data-Compression]:Swift-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9
 [Objc-Installation-And-Compatibility]: Objc-%e5%ae%89%e8%a3%85%e4%b8%8e%e5%85%bc%e5%ae%b9%e6%80%a7
 [Objc-A-WCDB-Objc-Tour]: Objc-%e5%bf%ab%e9%80%9f%e5%85%a5%e9%97%a8
 [Objc-WCDB-Language-Integrated-Query]: Objc-%e8%af%ad%e8%a8%80%e9%9b%86%e6%88%90%e6%9f%a5%e8%af%a2
@@ -118,14 +144,5 @@ API 文档
 [Objc-Corruption-Backup-And-Recover]: Objc-%e6%8d%9f%e5%9d%8f%e3%80%81%e5%a4%87%e4%bb%bd%e3%80%81%e4%bf%ae%e5%a4%8d
 [Objc-Custom-ORM-Column-Type]: Objc-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%ad%97%e6%ae%b5%e6%98%a0%e5%b0%84%e7%b1%bb%e5%9e%8b
 [Objc-Data-Migration]:Objc-%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB
-[Porting-FMDB-to-WCDB]: %e4%bb%8eFMDB%e8%bf%81%e7%a7%bb%e5%88%b0WCDB
-[FAQ]: %e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98
-
-
-[Apple-Objc-API]: https://tencent.github.io/wcdb/references/apple_objc/
-[Apple-Swift-API]: https://tencent.github.io/wcdb/references/apple_swift/
-[Android-API]: https://tencent.github.io/wcdb/references/android/
-
-[android-room]: https://github.com/Tencent/wcdb/wiki/Android-WCDB-%E4%BD%BF%E7%94%A8-Room-ORM-%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%91%E5%AE%9A
-
+[Objc-Data-Compression]:Objc-%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9
 [wcdb-privacy]: https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/GepveGs4q4eAgpoh
