@@ -53,7 +53,7 @@ NSArray* objects = [database getObjectsOfClass:Sample.class
 [database deleteFromTable:myTable where:Sample.id == 1];
 ```
 
-1. **模型绑定**。基于C++、Swift、Objc 的语法特性，使用声明式语句建立 C++、Swift、Objc 类型与数据库表之间的映射关系，从而使得开发者可以通过类对象直接操作数据库。
+1. **模型绑定**。基于C++、Java、Kotlin、Swift、Objc 的语法特性，使用声明式语句建立 C++、Swift、Objc 类型与数据库表之间的映射关系，从而使得开发者可以通过类对象直接操作数据库。
 2. **范型与类型推导**。WCDB 的接口与 C++、Swift、Objc 的语法相结合，使复杂的数据库操作可以以简明的方式表达出来。因此，代码不仅易于编写，而且更易于阅读和维护。
 3. **语言集成查询**。深度结合 C++、Swift、Objc 和 SQL 的语法，使得纯字符串的 SQL 可以以代码的形式表达出来。结合代码提示及纠错，极大地提高了开发效率。
 
