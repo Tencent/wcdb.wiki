@@ -49,7 +49,7 @@ class Sample {
 * 对于字段名与 SQLite 的保留关键字冲突的字段，同样可以使用别名进行映射，如 `offset` 是 SQLite 的关键字，就需要`@WCDBField(columnName = "db_offset")`。
 * 对于不需要写入数据库的字段，则不需要用`WCDBField`注解标记，比如`debugContent`字段。
 
-字段映射定义完成后，调用 `createTable(String, TableBinding<T>)` 接口即可根据这个定义创建表。
+**字段映射定义完成后，先编译一下让注解生效**，再调用 `createTable(String, TableBinding<T>)` 接口即可根据这个定义创建表。下面示例中所用到的`DBSample`相关内容，都是apt或ksp根据字段映射配置生成的内容。
 
 ```java
 // 以下代码等效于 SQL：CREATE TABLE IF NOT EXISTS sampleTable(identifier INTEGER, description TEXT)

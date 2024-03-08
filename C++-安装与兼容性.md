@@ -29,7 +29,7 @@ git submodule update --init sqlcipher
 
 ### 生成VS工程
 
-在 WCDB 代码的`tools/version`目录下，执行：
+在 WCDB 代码的`src`目录下，执行：
 
 ```shell
 mkdir build
@@ -63,7 +63,7 @@ git submodule update --init sqlcipher
 
 ### 编译
 
-在 WCDB 代码的`tools/version`目录下，执行：
+在 WCDB 代码的`src`目录下，执行：
 
 ```shell
 mkdir build
@@ -104,7 +104,7 @@ git submodule update --init sqlcipher
 
 ### 编译
 
-在 WCDB 代码的`tools/version`目录下，执行：
+在 WCDB 代码的`src`目录下，执行：
 
 ```shell
 mkdir build
