@@ -39,6 +39,8 @@ targetDatabase.addMigration(sourcePath, WCDB::Data(), [&](WCDB::Database::Migrat
 ret &= targetDatabase.createTable<Sample>("targetSampleTable");
 ```
 
+> WCDB 还支持配置迁移源表中的部分数据，实现方法是在 `MigrationInfo` 的`filterCondition`属性上配置一个筛选部分数据的表达式，借用这个功能可以将同个表的数据拆分到不同的表。
+
 配置好之后，就可以认为数据迁移已经瞬间完成，可以直接使用目标表格来操作源表的数据，示例代码如下：
 
 ```c++
