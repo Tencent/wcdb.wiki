@@ -1,4 +1,4 @@
-WCDB Swift 提供 Cocoapods、Carthage 和 源码 三种安装方式。
+WCDB Swift 提供Swift Package Manager、Cocoapods、Carthage 和 源码 四种安装方式。
 
 # 基本要求
 
