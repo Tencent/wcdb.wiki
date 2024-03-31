@@ -24,11 +24,11 @@ database.setCompression([](WCDB::Database::CompressionInfo &info){
     
     // 2. 配置使用注册的字典来压缩 content 字段
     // 字典需要使用 Database::trainDict 函数来训练，并使用 Database::registerZSTDDict 函数来提前注册
-    info.addZSTDDictCompressProperty(WCDB_FIELD(Sample::content), dictId);
+    info.addZSTDDictCompressField(WCDB_FIELD(Sample::content), dictId);
     
     // 3. 配置使用多种字典来压缩 content 字段
     // 其中 identifier 字段为 0 时使用 dictId1 对应的字典，为 1 时使用 dictId2，其他情况使用 dictId3。
-    info.addZSTDDictCompressProperty(WCDB_FIELD(Sample::content), WCDB_FIELD(Sample::identifier), {
+    info.addZSTDDictCompressField(WCDB_FIELD(Sample::content), WCDB_FIELD(Sample::identifier), {
         {0, dictId1},
         {1, dictId2},
         {WCDB::Database::DictDefaultMatchValue, dictId3}
