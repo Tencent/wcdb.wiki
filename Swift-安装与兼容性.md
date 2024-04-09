@@ -107,7 +107,7 @@ WCDB Swift 包含了 sqlcipher 的子模块，因此也需对其进行更新。�
 ```shell
 git clone https://github.com/Tencent/wcdb.git
 cd wcdb
-git submodule update --init sqlcipher
+git submodule update --init sqlcipher zstd
 ```
 
 ### 链入工程文件
