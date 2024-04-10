@@ -93,7 +93,7 @@ carthage update --use-xcframeworks
 
 ### 获取 WCDB Objc 源码
 
-WCDB 包含了 sqlcipher 的子模块，因此也需对其进行更新。在命令行中执行：
+WCDB 包含了  sqlcipher 和 zstd 的子模块，因此也需对其进行更新。在命令行中执行：
 
 ```shell
 git clone https://github.com/Tencent/wcdb.git

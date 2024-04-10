@@ -19,7 +19,7 @@ WCDB C++ 对于不同系统提供了不同安装方式。
 
 ### 拉取 WCDB 源码
 
-WCDB 包含了 sqlcipher 的子模块，因此也需对其进行更新。在命令行中执行：
+WCDB 包含了  sqlcipher 和 zstd 的子模块，因此也需对其进行更新。在命令行中执行：
 
 ```shell
 git clone https://github.com/Tencent/wcdb.git
@@ -53,7 +53,7 @@ cmake ..
 
 ### 拉取 WCDB 源码
 
-WCDB 包含了 sqlcipher 的子模块，因此也需对其进行更新。在命令行中执行：
+WCDB 包含了  sqlcipher 和 zstd 的子模块，因此也需对其进行更新。在命令行中执行：
 
 ```shell
 git clone https://github.com/Tencent/wcdb.git
@@ -94,7 +94,7 @@ sudo apt install cmake
 
 ### 拉取 WCDB 源码
 
-WCDB 包含了 sqlcipher 的子模块，因此也需对其进行更新。在命令行中执行：
+WCDB 包含了  sqlcipher 和 zstd 的子模块，因此也需对其进行更新。在命令行中执行：
 
 ```shell
 git clone https://github.com/Tencent/wcdb.git
@@ -205,12 +205,12 @@ carthage update --use-xcframeworks
 
 ### 获取 WCDB C++ 源码
 
-WCDB 包含了 sqlcipher 的子模块，因此也需对其进行更新。在命令行中执行：
+WCDB 包含了  sqlcipher 和 zstd 的子模块，因此也需对其进行更新。在命令行中执行：
 
 ```shell
 git clone https://github.com/Tencent/wcdb.git
 cd wcdb
-git submodule update --init sqlcipher
+git submodule update --init sqlcipher zstd
 ```
 
 ### 链入工程文件
@@ -228,6 +228,38 @@ git submodule update --init sqlcipher
 ### 引入 WCDB C++
 
 需要使用 WCDB C++的源代码文件头通过 `#import <WCDBCpp/WCDBCpp.h>` 引入即可。**由于WCDB是基于Objective-C++，因此需要将引用WCDB的源文件后缀`.m`改为`.mm`**。
+
+## 通过 CMake 编译安装
+
+### 安装 CMake
+
+可以执行下面的命令安装，或者去[CMake官网][CMake-download]下载安装：
+
+```shell
+brew install cmake
+```
+
+### 拉取 WCDB 源码
+
+WCDB 包含了 sqlcipher 和 zstd 的子模块，因此也需对其进行更新。在命令行中执行：
+
+```shell
+git clone https://github.com/Tencent/wcdb.git
+cd wcdb
+git submodule update --init sqlcipher zstd
+```
+
+### 编译
+
+在 WCDB 代码的`src`目录下，执行：
+
+```shell
+mkdir build
+cd build
+cmake .. && cmake --build . -j8
+```
+
+执行完之后可以在build文件夹下看到`WCDB.framework`，可以直接使用。
 
 [NDK-Installation]:https://developer.android.com/studio/projects/install-ndk?hl=zh-cn
 [Cocoapods-Installation]: https://guides.cocoapods.org/using/getting-started.html#installation
