@@ -28,11 +28,11 @@ public protocol ColumnCodableBase {
 }
 
 public protocol ColumnEncodable: Encodable, ColumnCodableBase {
-    func archivedValue() -> FundamentalValue // 将该类型转换为基础类型
+    func archivedValue() -> Value // 将该类型转换为基础类型
 }
 
 public protocol ColumnDecodable: Decodable, ColumnCodableBase {
-    init?(with value: FundamentalValue) // 将基础类型转换为该类型
+    init?(with value: Value) // 将基础类型转换为该类型
 }
 ```
 
@@ -51,7 +51,7 @@ class MyClass: ColumnCodable {
         return .BLOB
     }
 
-    required init?(with value: FundamentalValue) {
+    required init?(with value: Value) {
         let data = value.dataValue
         guard data.count > 0 else {
             return nil
@@ -63,13 +63,13 @@ class MyClass: ColumnCodable {
         variable2 = dictionary["variable2"] as? String ?? ""
     }
 
-    func archivedValue() -> FundamentalValue {
+    func archivedValue() -> Value {
         guard let data = try? JSONEncoder().encode([
             "variable1": variable1,
             "variable2": variable2]) else {
-            return FundamentalValue(data)
+            return Value(data)
         }
-        return FundamentalValue(nil)
+        return Value(nil)
     }
 }
 ```
