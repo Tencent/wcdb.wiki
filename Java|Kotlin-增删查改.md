@@ -399,7 +399,7 @@ print(allRows[2][0].int) // 输出 3
 val secondRow = database.getOneRow(DBSample.allFields(),"sampleTable", DBSample.id.order(Order.Desc), 1)
 print(secondRow[0]) // 输出 3
 
-// 获取第二行 content 列的值
+// 获取第三行 content 列的值
 val contentColumn = database.getOneColumn(DBSample.content, "sampleTable")
 print(contentColumn[2].text) // 输出 sample2
 // 直接获取第二行 content 列的字符串值，性能更好

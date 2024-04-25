@@ -264,7 +264,7 @@ WCDB::OptionalOneRow secondRow = database.selectOneRow(Sample::allFields(),
                                                        1);
 printf("%lld", secondRow.value()[0].intValue()); // 输出 3
 
-// 获取第二行 content 列的值
+// 获取第三行 content 列的值
 WCDB::OptionalOneColumn contentColumn = database.selectOneColumn(WCDB_FIELD(Sample::content), "sampleTable");
 printf("%s", contentColumn.value()[2].textValue().data()); // 输出 sample2
 
