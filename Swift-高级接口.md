@@ -48,9 +48,9 @@ let multiSelect = try database.prepareMultiSelect(
             Sample.Properties.description.in(table: "sampleTable"),
             SampleMulti.Properties.identifier.in(table: "sampleTableMulti"),
             SampleMulti.Properties.description.in(table: "sampleTableMulti"),
-        fromTables: tables，
-        where: Sample.Properties.identifier.in(table: "sampleTable") == SampleMulti.Properties.identifier.in(table: "sampleTableMulti")
-)
+        fromTables: tables)
+    .where(Sample.Properties.identifier.in(table: "sampleTable") == 
+           SampleMulti.Properties.identifier.in(table: "sampleTableMulti"))
 while let multiObject = try multiSelect.nextMultiObject() {
     let sample = multiObject["sampleTable"] as? Sample
     let sampleMulti = multiObject["sampleTableMulti"] as? SampleMulti
