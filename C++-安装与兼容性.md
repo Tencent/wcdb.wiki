@@ -49,7 +49,7 @@ cmake ..
 
 ### 安装 NDK和CMake
 
-可参考 [NDK和CMake官方安装教程][NDK-Installation]进行安装
+可参考 [NDK][NDK-Installation]和[CMake官方安装教程][CMake-Install]进行安装
 
 ### 拉取 WCDB 源码
 
@@ -72,6 +72,43 @@ cd build
 cmake .. -DCMAKE_SYSTEM_NAME=Android -DCMAKE_SYSTEM_VERSION=21 -DCMAKE_ANDROID_ARCH_ABI=armeabi-v7a -DANDROID_NDK=/Path/To/NDK && cmake --build . -j8
 // 如果要编译 arm64-v8a 架构就执行
 cmake .. -DCMAKE_SYSTEM_NAME=Android -DCMAKE_SYSTEM_VERSION=21 -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a -DANDROID_NDK=/Path/To/NDK && cmake --build . -j8
+```
+
+执行完之后可以在build文件夹下看到`libWCDB.so`，是可链接的二进制库文件，WCDB 公开的头文件在同目录的`export_headers`文件夹。
+
+# OpenHarmony OS
+
+## 基本要求
+
+* **C++ 14** 及以上
+
+## 通过 CMake 编译安装
+
+### 安装 OpenHarmony SDK和CMake
+
+可参考 [OpenHarmony SDK][OpenHarmony SDK]和[CMake官方安装教程][CMake-Install]进行安装
+
+### 拉取 WCDB 源码
+
+WCDB 包含了  sqlcipher 和 zstd 的子模块，因此也需对其进行更新。在命令行中执行：
+
+```shell
+git clone https://github.com/Tencent/wcdb.git
+cd wcdb
+git submodule update --init sqlcipher zstd
+```
+
+### 编译
+
+在 WCDB 代码的`src`目录下，执行：
+
+```shell
+mkdir build
+cd build
+// 如果要编译 arm64-v8a 架构就执行
+cmake .. -DCMAKE_TOOLCHAIN_FILE=/path/to/your/ohos.toolchain.cmake -DOHOS_ARCH=arm64-v8a && cmake --build . -j8
+// 如果要编译 x86_64 架构就执行
+cmake .. -DCMAKE_TOOLCHAIN_FILE=/path/to/your/ohos.toolchain.cmake -DOHOS_ARCH=x86_64 && cmake --build . -j8
 ```
 
 执行完之后可以在build文件夹下看到`libWCDB.so`，是可链接的二进制库文件，WCDB 公开的头文件在同目录的`export_headers`文件夹。
@@ -262,6 +299,7 @@ cmake .. && cmake --build . -j8
 执行完之后可以在build文件夹下看到`WCDB.framework`，可以直接使用。
 
 [NDK-Installation]:https://developer.android.com/studio/projects/install-ndk?hl=zh-cn
+[OpenHarmony SDK]:https://gitee.com/openharmony-sig/oh-inner-release-management/blob/master/Release-Testing-Version.md
 [Cocoapods-Installation]: https://guides.cocoapods.org/using/getting-started.html#installation
 [Carthage-Installation]: https://github.com/Carthage/Carthage#installing-carthage
 [Carthage-Sample]: assets/cpp/carthage_sample.png
