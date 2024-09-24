@@ -87,7 +87,7 @@ database.createTable("sampleTable", DBSample)
 
 对于已进行模型绑定的类，同样只需一行代码完成。
 
-> 这里的`DBSample`是APT/KSP为配置了`@WCDBTableCoding`注解的ORM类生成的对应的DB工具类。
+> 这里的`DBSample`是APT/KSP为配置了`@WCDBTableCoding`注解的ORM类生成的对应的DB工具类，写好ORM类之后，编译一下就可以生成。
 
 # 操作数据
 基本的增删查改同样是 **One line of code**
